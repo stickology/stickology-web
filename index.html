@@ -2462,7 +2462,7 @@ document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.c
   else if(a==='buka'){var Ux=USAHA[g];if(G.usaha[g]||building(g)||G.uang<Ux.c)return;G.uang-=Ux.c;startJob(g,'u',40,1)}
   else if(a==='uup'){var U2=G.usaha[g],Uy=USAHA[g];if(!U2||U2.lv>=3||building(g))return;var cu=Uy.up[U2.lv-1];if(G.uang<cu)return;G.uang-=cu;startJob(g,'u',40,U2.lv+1)}
   else if(a==='uambil'){var U3=G.usaha[g];if(!U3)return;var v3=Math.round(U3.kas);G.uang+=v3;U3.kas=0;sfx('coin2')}
-  else if(a==='tukar'){if(!spendBer(1))return;G.uang+=375000;toast('+Rp500rb')}
+  else if(a==='tukar'){if(!spendBer(1))return;G.uang+=375000;toast('+Rp375rb')}
   else if(a==='snd'){G.snd=G.snd?0:1}else if(a==='mus'){G.mus=G.mus?0:1}
   else if(a==='tips'){openSheet('tips');return}
   else if(a==='reset'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Yakin? Ketuk lagi buat mulai ulang';return}G=fresh();PEOPLE=[];ICONS=[];STAFFMV={};OCC={};BUBS=[];VIEW=1;rebuildLayers();closeSheet();toast('Mulai dari awal!')}
