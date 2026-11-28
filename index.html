@@ -2158,14 +2158,14 @@ function staffIdle(k){return !STAFFMV[k]}
 function staffPos(k){var m=STAFFMV[k];return m?{x:m.x,z:m.z}:{x:STAFFPOS[k][0],z:STAFFPOS[k][1]}}
 function taskPos(ic){if(ic.k==='wc')return{x:4.3,z:0};if(ic.p&&ic.k!=='rusak'&&ic.k!=='mouse')return{x:ic.p.x,z:ic.p.z};var s=SLOTS[ic.s];return s?{x:s.cx,z:s.cz}:null}
 function staffSend(k,ic){var tp=taskPos(ic);if(!tp)return;var cur=staffPos(k);STAFFMV[k]={x:cur.x,z:cur.z,tx:tp.x,tz:tp.z,ic:ic,back:false}}
-var USAHA={konter:{n:'Konter pulsa & voucher',ic:'📱',c:1500000,up:[1200000,2000000],lv:1,inc:[6000,9000,13000],d:'Jual pulsa, kuota & voucher game. Kecil tapi stabil.'},
-  ps:{n:'Rental PS',ic:'🎮',c:3000000,up:[2500000,4000000],lv:2,inc:[12000,18000,26000],d:'Sewa PlayStation per jam. Bocil suka. Kadang stik rusak.',ev:'stik'},
-  laundry:{n:'Laundry kiloan',ic:'🧺',c:4000000,up:[3000000,5000000],lv:3,inc:[15000,22000,32000],d:'Cuci-setrika kiloan. Kalau cucian numpuk, pemasukan setengah.',ev:'cucian'},
-  kos:{n:'Kos-kosan',ic:'🏠',c:6000000,up:[5000000,8000000],lv:3,inc:[30000,50000,75000],d:'Kamar kos di seberang warnet: 4 kamar per lantai, sampai 3 lantai. Kadang penghuni telat bayar.',ev:'telat'}};
+var USAHA={konter:{n:'Konter pulsa & voucher',ic:'📱',c:1500000,up:[1200000,2000000],lv:1,inc:[4500,6750,9750],d:'Jual pulsa, kuota & voucher game. Kecil tapi stabil.'},
+  ps:{n:'Rental PS',ic:'🎮',c:3000000,up:[2500000,4000000],lv:2,inc:[9000,13500,19500],d:'Sewa PlayStation per jam. Bocil suka. Kadang stik rusak.',ev:'stik'},
+  laundry:{n:'Laundry kiloan',ic:'🧺',c:4000000,up:[3000000,5000000],lv:3,inc:[11250,16500,24000],d:'Cuci-setrika kiloan. Kalau cucian numpuk, pemasukan setengah.',ev:'cucian'},
+  kos:{n:'Kos-kosan',ic:'🏠',c:6000000,up:[5000000,8000000],lv:3,inc:[22500,37500,56250],d:'Kamar kos di seberang warnet: 4 kamar per lantai, sampai 3 lantai. Kadang penghuni telat bayar.',ev:'telat'}};
 var SEWA_DP=500000,SEWA_HARI=150000,BELI_SEWA=4500000;
 var HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 var G;var LSK='jw_save_v1';
-function fresh(){return{uang:3000000,ber:5,rating:3.0,energi:20,emax:20,day:1,min:8*60,premanCd:0,premanAda:0,premanJatah:0,pcs:{0:1,1:1,2:1},rusak:{},virus:{},mouse:{},games:{web:1,ff:1},tarif:5000,mie:10,minum:10,wc:0,kasir:0,xp:0,lv:1,padam:0,
+function fresh(){return{uang:3000000,ber:3,rating:3.0,energi:20,emax:20,day:1,min:8*60,premanCd:0,premanAda:0,premanJatah:0,pcs:{0:1,1:1,2:1},rusak:{},virus:{},mouse:{},games:{web:1,ff:1},tarif:3500,mie:10,minum:10,wc:0,kasir:0,xp:0,lv:1,padam:0,
   staff:{},usaha:{},inv:{},idx:{depo:1,emas:1,reksa:1,saham:1,kripto:1,stklg:1,wrnt:1},pidx:{depo:1,emas:1,reksa:1,saham:1,kripto:1,stklg:1,wrnt:1},hist:{},berita:'',bld:{lebar:0,vip:0,lt2:0,fas:{},cat:'krem',lantai:'keramik',neon:0,hias:{}},jobs:[],
   hari:{sewa:0,kantin:0,keluar:0,tamu:0,kabur:0},kemarin:null,mis:{tamu:0,kantin:0,fix:0,got:[0,0,0]},rame:0,log:[],sp:0,snd:1,mus:1}}
 function load(){try{var s=JSON.parse(localStorage.getItem(LSK));if(s&&s.pcs){var f=fresh(),o=Object.assign(f,s);o.bld=Object.assign(fresh().bld,s.bld||{});o.idx=Object.assign(fresh().idx,s.idx||{});o.pidx=Object.assign(fresh().pidx,s.pidx||{});o.hist=Object.assign(fresh().hist,s.hist||{});Object.keys(INV).forEach(function(k){if(!(o.idx[k]>0))o.idx[k]=1;if(!(o.pidx[k]>0))o.pidx[k]=1});o.bld.fas=o.bld.fas||{};o.bld.hias=o.bld.hias||{};o.jobs=o.jobs||[];o.staff=o.staff||{};o.usaha=o.usaha||{};o.inv=o.inv||{};o.idx=Object.assign(fresh().idx,s.idx||{});o.pidx=Object.assign(fresh().pidx,s.pidx||{});o.hist=o.hist||{};o.mouse=o.mouse||{};return o}}catch(e){}return fresh()}
@@ -2212,7 +2212,7 @@ function steal(p){var cctv=G.bld.fas.cctv,seated=p.st==='main',what;
   if(p.noticed){addIcon(p,'maling',-1);toast('🚨 Maling! '+(cctv?'Kerekam CCTV: ':'')+'nyolong '+what+'. Ketuk buat nangkep!');sfx('alert');say(p,'Kabur!! 🏃')}}
 function catchThief(p,by){if(p.caught)return;p.caught=1;ICONS=ICONS.filter(function(i){return i.p!==p});
   if(p.loot&&p.loot.k==='kasir')G.kasir+=p.loot.v;if(p.loot&&p.loot.k==='mouse'){delete G.mouse[p.loot.v];ICONS=ICONS.filter(function(i){return !(i.k==='mouse'&&i.s===p.loot.v)})}
-  G.uang+=50000;rate(3);say(p,'Ampun bang! 🙏',2.5);p.sp=1.2;p.st='pulang';p.path=routeOut().slice(-2);toast((by==='satpam'?'👮 Satpam':'💪 Kamu')+' nangkep maling! Barang balik + hadiah Rp50rb');sfx('up');logm('Maling ketangkep '+(by==='satpam'?'satpam':'kamu'))}
+  G.uang+=37500;rate(3);say(p,'Ampun bang! 🙏',2.5);p.sp=1.2;p.st='pulang';p.path=routeOut().slice(-2);toast((by==='satpam'?'👮 Satpam':'💪 Kamu')+' nangkep maling! Barang balik + hadiah Rp37,5rb');sfx('up');logm('Maling ketangkep '+(by==='satpam'?'satpam':'kamu'))}
 function say(p,txt,dur){BUBS=BUBS.filter(function(b){return b.p!==p});BUBS.push({p:p,t:txt,life:dur||2.6});if(visible(p))babble(p.pitch,txt.length)}
 function usable(k){var s=SLOTS[k];return G.pcs[k]&&slotOpen(s)&&!OCC[k]&&!G.rusak[k]&&!G.mouse[k]}
 function freeSlot(t){var T=TIPE[t],best=-1,bs=-1;Object.keys(G.pcs).forEach(function(k){k=+k;if(!usable(k)||G.pcs[k]<T.minLv)return;var s=SLOTS[k],sc=G.pcs[k]+((t==='sultan'||t==='gamer')&&(s.area==='vip'||s.area.indexOf('lt')===0)?5:0)+(t==='mhs'||t==='bocil'?(s.area==='vip'?-9:0):0);if(sc>bs){bs=sc;best=k}});return best}
@@ -2226,19 +2226,19 @@ function arrive(p){var T=TIPE[p.t];if(!p.thief)G.hari.tamu++;
 function sit(p,s){p.slot=s;OCC[s]=p.id;p.st='kePC';p.path=routeToPC(s).slice();say(p,SLOTS[s].area==='vip'?'Ke VIP ah 😎':SLOTS[s].area.indexOf('lt')===0?'Naik ke lantai '+SLOTS[s].area.slice(2)+'!':pick(TALK.masuk));sfx('bell')}
 function leave(p,dr,angry){p.st='pulang';p.path=routeOut();if(angry){G.hari.kabur++;rate((dr||-4)*.4)}}
 function rate(d){G.rating=Math.max(1,Math.min(5,G.rating+d/100))}
-function finish(p){if(p.thief){steal(p);return}var s=p.slot,lv=G.pcs[s]||1,pay=G.tarif*p.played*PCLV[lv].m*AREA_M[SLOTS[s].area]*(G.tour&&SLOTS[s].area==='lt2'?1.5:1);if(p.t==='sultan'&&p.hap>60)pay+=20000;pay=Math.round(pay/500)*500;
+function finish(p){if(p.thief){steal(p);return}var s=p.slot,lv=G.pcs[s]||1,pay=G.tarif*p.played*PCLV[lv].m*AREA_M[SLOTS[s].area]*(G.tour&&SLOTS[s].area==='lt2'?1.5:1);if(p.t==='sultan'&&p.hap>60)pay+=15000;pay=Math.round(pay/500)*500;
   delete OCC[s];delete G.virus[s];p.st='bayar';p.path=routeFromPC(s);p.pay=pay;ICONS=ICONS.filter(function(ic){return ic.p!==p})}
 function payAt(p){G.kasir+=p.pay;G.hari.sewa+=p.pay;G.xp+=p.t==='sultan'?6:3;G.mis.tamu++;var happy=p.hap>=55;rate(happy?(2.5+(G.bld.fas.ac?1:0)+beauty()*.3):-3);say(p,happy?pick(TALK.pulang):pick(TALK.kesal));sfx('coin');FX.push({x:COUNTER[0]+.4,z:2.8,y:1.4,t:'+'+rp(p.pay),life:1.2});levelCheck();leave(p)}
-function levelCheck(){var need=40+G.lv*30;if(G.xp>=need){G.xp-=need;G.lv++;addBer(1);toast('Naik ke Level '+G.lv+'! +1 💎');sfx('up');logm('Naik ke level '+G.lv)}}
+function levelCheck(){var need=40+G.lv*30;if(G.xp>=need){G.xp-=need;G.lv++;if(G.lv%2===0)addBer(1);toast('Naik ke Level '+G.lv+'!'+(G.lv%2===0?' +1 💎':''));sfx('up');logm('Naik ke level '+G.lv)}}
 /* ---- ikon ---- */
 function addIcon(p,k,s){if(ICONS.some(function(i){return i.p===p&&i.k===k&&i.s===s}))return;ICONS.push({p:p,k:k,s:s,life:(['rusak','mouse','maling','telat','stik','cucian'].indexOf(k)>=0)?999:22})}
 var ICN={lapar:'🍜',haus:'🥤',virus:'⚠️',rusak:'🔧',wc:'🧽',mouse:'🖱️',maling:'🚨',telat:'💸',stik:'🎮',cucian:'🧺'};
 function tapIcon(ic,staff){var cost=staff?0:({lapar:1,haus:1,virus:2,rusak:2,wc:2,mouse:1,maling:1,telat:1,stik:1,cucian:2}[ic.k]||1);
   if(ic.k==='maling'){if(G.energi<1){toast('Energi habis!');return}G.energi-=1;catchThief(ic.p,'kamu');return}
-  if(ic.k==='telat'||ic.k==='stik'||ic.k==='cucian'){var uk=ic.s.split(':')[1],U=G.usaha[uk];if(!U)return;if(ic.k==='stik'){if(G.uang<30000){toast('Uang kurang (Rp30rb)');return}G.uang-=30000;G.hari.keluar+=30000}if(G.energi<cost){toast('Energi habis!');return}G.energi-=cost;if(ic.k==='telat'){U.kas+=100000;FX.push({x:USPOS[uk][0],z:USPOS[uk][1],y:3,t:'+Rp100rb',life:1.2})}U.ev=null;sfx('pop');ICONS=ICONS.filter(function(x){return x!==ic});ui();return}
+  if(ic.k==='telat'||ic.k==='stik'||ic.k==='cucian'){var uk=ic.s.split(':')[1],U=G.usaha[uk];if(!U)return;if(ic.k==='stik'){if(G.uang<30000){toast('Uang kurang (Rp30rb)');return}G.uang-=30000;G.hari.keluar+=30000}if(G.energi<cost){toast('Energi habis!');return}G.energi-=cost;if(ic.k==='telat'){U.kas+=75000;FX.push({x:USPOS[uk][0],z:USPOS[uk][1],y:3,t:'+Rp75rb',life:1.2})}U.ev=null;sfx('pop');ICONS=ICONS.filter(function(x){return x!==ic});ui();return}
   if(G.energi<cost){toast('Energi habis! Tunggu bentar atau isi pakai 💎');sfx('no');return}
-  if(ic.k==='lapar'){if(G.mie<=0){toast('Stok mie habis! Beli di Manajemen → Kantin');sfx('no');return}G.mie--;G.kasir+=10000;G.hari.kantin+=10000;ic.p.hap=Math.min(100,ic.p.hap+12);G.mis.kantin++;FX.push({x:ic.p.x,z:ic.p.z,y:ic.p.y+1.6,t:'+Rp10rb',life:1})}
-  else if(ic.k==='haus'){if(G.minum<=0){toast('Stok minuman habis!');sfx('no');return}G.minum--;G.kasir+=5000;G.hari.kantin+=5000;ic.p.hap=Math.min(100,ic.p.hap+8);G.mis.kantin++;FX.push({x:ic.p.x,z:ic.p.z,y:ic.p.y+1.6,t:'+Rp5rb',life:1})}
+  if(ic.k==='lapar'){if(G.mie<=0){toast('Stok mie habis! Beli di Manajemen → Kantin');sfx('no');return}G.mie--;G.kasir+=7500;G.hari.kantin+=7500;ic.p.hap=Math.min(100,ic.p.hap+12);G.mis.kantin++;FX.push({x:ic.p.x,z:ic.p.z,y:ic.p.y+1.6,t:'+'+rp(7500),life:1})}
+  else if(ic.k==='haus'){if(G.minum<=0){toast('Stok minuman habis!');sfx('no');return}G.minum--;G.kasir+=3750;G.hari.kantin+=3750;ic.p.hap=Math.min(100,ic.p.hap+8);G.mis.kantin++;FX.push({x:ic.p.x,z:ic.p.z,y:ic.p.y+1.6,t:'+'+rp(3750),life:1})}
   else if(ic.k==='virus'){delete G.virus[ic.s];G.mis.fix++;if(ic.p)ic.p.hap=Math.min(100,ic.p.hap+5)}
   else if(ic.k==='rusak'){if(G.uang<-500000){toast('Kas minus terlalu banyak!');return}G.uang-=25000;G.hari.keluar+=25000;delete G.rusak[ic.s];G.mis.fix++}
   else if(ic.k==='mouse'){if(G.uang<-500000){toast('Kas minus terlalu banyak!');return}G.uang-=20000;G.hari.keluar+=20000;delete G.mouse[ic.s];G.mis.fix++}
@@ -2256,7 +2256,7 @@ Object.keys(STAFFMV).forEach(function(k){var m=STAFFMV[k],dx=m.tx-m.x,dz=m.tz-m.
   FX.forEach(function(f){f.life-=dt});FX=FX.filter(function(f){return f.life>0});
   if(Math.random()<dt/20&&G.energi<G.emax)G.energi++;
   ICONS.forEach(function(ic){ic.age=(ic.age||0)+dt;var S2=G.staff;if((ic.k==='lapar'||ic.k==='haus')&&S2.pelayan&&ic.age>3&&(stokFor(ic)>0)&&staffIdle('pelayan'))staffSend('pelayan',ic);else if((ic.k==='virus'||ic.k==='rusak'||ic.k==='mouse')&&S2.teknisi&&ic.age>5&&(ic.k==='virus'||G.uang>=50000)&&staffIdle('teknisi'))staffSend('teknisi',ic);else if(ic.k==='wc'&&S2.ob&&ic.age>4&&staffIdle('ob'))staffSend('ob',ic)})}
-function minute(){var B=G.bld,h=Math.floor(G.min/60),base=h<10?.035:h<15?.06:h<22?.09:.05,tf=Math.max(.3,Math.min(1.6,1.6-(G.tarif-3000)/7000*1.1)),open=Object.keys(G.pcs).filter(function(k){return slotOpen(SLOTS[k])}).length,cap=open+3;
+function minute(){var B=G.bld,h=Math.floor(G.min/60),base=h<10?.035:h<15?.06:h<22?.09:.05,tf=Math.max(.3,Math.min(1.6,1.6-(G.tarif-2200)/5000*1.1)),open=Object.keys(G.pcs).filter(function(k){return slotOpen(SLOTS[k])}).length,cap=open+3;
   var mult=(G.rating/3)*tf*(G.rame>0?2:1)*(B.fas.musala?1.1:1)*(B.fas.parkir?1.2:1)*(1+beauty()*.03)*(B.lebar?1.15:1)*evMult();
   if(G.min<23*60+30&&PEOPLE.filter(function(p){return p.st!=='pulang'}).length<cap&&Math.random()<base*mult)spawn();
   if(G.rame>0)G.rame--;
@@ -2373,9 +2373,9 @@ document.getElementById('jw-money').onclick=function(){audioInit();if(G.kasir<=0
 var $=function(id){return document.getElementById(id)};
 function toast(t){var e=$('jw-toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
 function tgl(){var d=new Date(2026,0,1+G.day);return HARI[d.getDay()]+', '+d.getDate()+' Jan'}
-var NOTIF=[{d:'28 Nov 2026',t:'Rel kiri-kanan disejajarkan',x:'Rel tombol kiri dinaikkan lagi, rel kanan diturunkan sedikit supaya sejajar dengan rel kiri, dan ukuran tombol kanan disamakan dengan tombol kiri.'},{d:'28 Nov 2026',t:'Gedung warnet diperbesar',x:'Menara warnet kini lebih lebar mengikuti luas lantai dasar (Ruang VIP dan perluasan ruko), jadi tidak ada lagi plot kosong di samping gedung. Tiap lantai ikut membesar, PC dan pelanggan tetap di posisinya.'},{d:'28 Nov 2026',t:'Lonceng pengumuman pindah ke atas',x:'Tombol lonceng kini ada di kanan atas kartu HUD, sejajar "Bab 2 · 0/3", dan badge jumlah tetap tampil.'},{d:'28 Nov 2026',t:'Gelembung donasi pindah ke bawah',x:'Gelembung "baru top up" kini muncul di bawah, tepat di atas dock bawah, supaya tidak menutupi area main.'},{d:'28 Nov 2026',t:'Rel tombol kiri dinaikkan',x:'Rel tombol kiri (Peringkat, Pamer, Investasi, Kawasan, Main, dan tombol event) digeser ke atas supaya tombol paling bawah tidak mepet dock bawah dan semua tombol tampil utuh.'},{d:'28 Nov 2026',t:'Riwayat top up kini tampil di profil',x:'Riwayat top up kini tampil di profil: tanggal, nominal Rp, dan berlian yang diterima, paling baru di atas.'},{d:'28 Nov 2026',t:'Nama yang top up kini muncul di gelembung',x:'Nama pemain yang top up pakai kode JW kini muncul di gelembung baru top up. Donasi biasa tanpa kode tetap tidak muncul di gelembung.'},{d:'28 Nov 2026',t:'Tombol zoom dihapus',x:'Tombol zoom + dan − dihapus dari layar supaya tidak menutupi tombol Peringkat. Zoom tetap bisa pakai dua jari (pinch).'},{d:'28 Nov 2026',t:'Kamera bisa digeser lebih jauh',x:'Batas geser kamera diperluas, jadi usaha sampingan di seberang jalan bisa dilihat utuh dengan zoom-out dan geser.'},{d:'28 Nov 2026',t:'Tombol zoom diperbaiki',x:'Tombol zoom + dan − kini pindah ke kiri atas, tidak lagi tertutup label usaha sampingan atau dock bawah.'},{d:'28 Nov 2026',t:'Zoom bisa lebih jauh',x:'Zoom-out kamera kini bisa lebih jauh, jadi usaha sampingan di seberang jalan dan seluruh warnet bisa terlihat sekaligus.'},{d:'28 Nov 2026',t:'Koin baru di Investasi: STKLG & WRNT',x:'Stickology Coin (STKLG) dan Warnet Coin (WRNT) kini bisa dibeli dan dijual di menu Investasi, harganya bergerak seperti koin lainnya.'},{d:'28 Nov 2026',t:'Lonceng Pemberitahuan tidak lagi menutupi jumlah diamond',x:'Tombol lonceng di top bar dipindah ke bawah supaya jumlah diamond di HUD terlihat utuh.'},{d:'28 Nov 2026',t:'Leaderboard kini bisa dilihat sampai rank 1000',x:'Peringkat di menu Peringkat kini bisa di-scroll sampai rank 1000, bukan cuma sampai rank 300.'},{d:'28 Nov 2026',t:'Usaha sampingan pindah ke seberang warnet',x:'Kos-kosan, Rental PS, Konter Pulsa, dan Laundry kini buka di lahan seberang jalan, menghadap warnet.'},{d:'28 Nov 2026',t:'Perbaikan tampilan lantai & hadiah diamond misi sudah masuk',x:'Tampilan lantai sudah diperbaiki dan hadiah diamond dari misi kini masuk dengan benar.'},{d:'28 Nov 2026',t:'Perbaikan tinggi lantai 2 dan 3',x:'Tinggi lantai 2 dan 3 sudah diperbaiki supaya tampilan bangunan lebih rapi.'},{d:'28 Nov 2026',t:'Update besar: 5 lantai baru, 6 game baru, dan event preman',x:'Tambah 5 lantai baru, 6 game baru (Roblok, Minekraf, PES-an, Pabji, Valoran, Gensin Impek), dan event preman.'}];function notifUnread(){var s=0;try{s=+localStorage.getItem('jw-notif-seen')||0}catch(e){}return Math.max(0,NOTIF.length-Math.max(G.notifSeen||0,s))}function notifHtml(){var h='<p>Update terbaru Juragan Warnet, paling baru di atas.</p>';NOTIF.forEach(function(n){h+='<div class="row"><span style="font-size:24px">🔔</span><span><b>'+n.t+'</b><br><small>'+n.d+' · '+n.x+'</small></span></div>'});return h}function ui(){$('jw-uang').textContent=rp(G.uang).replace('Rp','');$('jw-rat').textContent=G.rating.toFixed(1).replace('.',',');$('jw-en').style.width=(G.energi/G.emax*100)+'%';$('jw-ent').textContent=G.energi+'/'+G.emax;$('jw-tgl').textContent=tgl();$('jw-jam').textContent=jam();$('jw-ber').textContent=G.ber;$('jw-lvn').textContent='🏠 '+(G.namaW||'Warnet')+' · '+lvName();
+var NOTIF=[{d:'29 Nov 2026',t:'Ekonomi game disesuaikan',x:'Hadiah diamond gratis dikurangi sekitar setengah supaya top-up lebih menarik, dan pendapatan koin pelanggan turun sekitar 25-30% supaya progres lebih panjang. Harga top-up dan harga upgrade tidak berubah, dan check-in harian serta hadiah kecil tetap jalan.'},{d:'28 Nov 2026',t:'Rel kiri-kanan disejajarkan',x:'Rel tombol kiri dinaikkan lagi, rel kanan diturunkan sedikit supaya sejajar dengan rel kiri, dan ukuran tombol kanan disamakan dengan tombol kiri.'},{d:'28 Nov 2026',t:'Gedung warnet diperbesar',x:'Menara warnet kini lebih lebar mengikuti luas lantai dasar (Ruang VIP dan perluasan ruko), jadi tidak ada lagi plot kosong di samping gedung. Tiap lantai ikut membesar, PC dan pelanggan tetap di posisinya.'},{d:'28 Nov 2026',t:'Lonceng pengumuman pindah ke atas',x:'Tombol lonceng kini ada di kanan atas kartu HUD, sejajar "Bab 2 · 0/3", dan badge jumlah tetap tampil.'},{d:'28 Nov 2026',t:'Gelembung donasi pindah ke bawah',x:'Gelembung "baru top up" kini muncul di bawah, tepat di atas dock bawah, supaya tidak menutupi area main.'},{d:'28 Nov 2026',t:'Rel tombol kiri dinaikkan',x:'Rel tombol kiri (Peringkat, Pamer, Investasi, Kawasan, Main, dan tombol event) digeser ke atas supaya tombol paling bawah tidak mepet dock bawah dan semua tombol tampil utuh.'},{d:'28 Nov 2026',t:'Riwayat top up kini tampil di profil',x:'Riwayat top up kini tampil di profil: tanggal, nominal Rp, dan berlian yang diterima, paling baru di atas.'},{d:'28 Nov 2026',t:'Nama yang top up kini muncul di gelembung',x:'Nama pemain yang top up pakai kode JW kini muncul di gelembung baru top up. Donasi biasa tanpa kode tetap tidak muncul di gelembung.'},{d:'28 Nov 2026',t:'Tombol zoom dihapus',x:'Tombol zoom + dan − dihapus dari layar supaya tidak menutupi tombol Peringkat. Zoom tetap bisa pakai dua jari (pinch).'},{d:'28 Nov 2026',t:'Kamera bisa digeser lebih jauh',x:'Batas geser kamera diperluas, jadi usaha sampingan di seberang jalan bisa dilihat utuh dengan zoom-out dan geser.'},{d:'28 Nov 2026',t:'Tombol zoom diperbaiki',x:'Tombol zoom + dan − kini pindah ke kiri atas, tidak lagi tertutup label usaha sampingan atau dock bawah.'},{d:'28 Nov 2026',t:'Zoom bisa lebih jauh',x:'Zoom-out kamera kini bisa lebih jauh, jadi usaha sampingan di seberang jalan dan seluruh warnet bisa terlihat sekaligus.'},{d:'28 Nov 2026',t:'Koin baru di Investasi: STKLG & WRNT',x:'Stickology Coin (STKLG) dan Warnet Coin (WRNT) kini bisa dibeli dan dijual di menu Investasi, harganya bergerak seperti koin lainnya.'},{d:'28 Nov 2026',t:'Lonceng Pemberitahuan tidak lagi menutupi jumlah diamond',x:'Tombol lonceng di top bar dipindah ke bawah supaya jumlah diamond di HUD terlihat utuh.'},{d:'28 Nov 2026',t:'Leaderboard kini bisa dilihat sampai rank 1000',x:'Peringkat di menu Peringkat kini bisa di-scroll sampai rank 1000, bukan cuma sampai rank 300.'},{d:'28 Nov 2026',t:'Usaha sampingan pindah ke seberang warnet',x:'Kos-kosan, Rental PS, Konter Pulsa, dan Laundry kini buka di lahan seberang jalan, menghadap warnet.'},{d:'28 Nov 2026',t:'Perbaikan tampilan lantai & hadiah diamond misi sudah masuk',x:'Tampilan lantai sudah diperbaiki dan hadiah diamond dari misi kini masuk dengan benar.'},{d:'28 Nov 2026',t:'Perbaikan tinggi lantai 2 dan 3',x:'Tinggi lantai 2 dan 3 sudah diperbaiki supaya tampilan bangunan lebih rapi.'},{d:'28 Nov 2026',t:'Update besar: 5 lantai baru, 6 game baru, dan event preman',x:'Tambah 5 lantai baru, 6 game baru (Roblok, Minekraf, PES-an, Pabji, Valoran, Gensin Impek), dan event preman.'}];function notifUnread(){var s=0;try{s=+localStorage.getItem('jw-notif-seen')||0}catch(e){}return Math.max(0,NOTIF.length-Math.max(G.notifSeen||0,s))}function notifHtml(){var h='<p>Update terbaru Juragan Warnet, paling baru di atas.</p>';NOTIF.forEach(function(n){h+='<div class="row"><span style="font-size:24px">🔔</span><span><b>'+n.t+'</b><br><small>'+n.d+' · '+n.x+'</small></span></div>'});return h}function ui(){$('jw-uang').textContent=rp(G.uang).replace('Rp','');$('jw-rat').textContent=G.rating.toFixed(1).replace('.',',');$('jw-en').style.width=(G.energi/G.emax*100)+'%';$('jw-ent').textContent=G.energi+'/'+G.emax;$('jw-tgl').textContent=tgl();$('jw-jam').textContent=jam();$('jw-ber').textContent=G.ber;$('jw-lvn').textContent='🏠 '+(G.namaW||'Warnet')+' · '+lvName();
   $('jw-b-mis').hidden=!misReady()&&!ciReady();$('jw-evp').hidden=!G.ev;if(G.ev)$('jw-evp').textContent=G.ev.n+(G.tour?' · 🏆 TURNAMEN':'');$('jw-b-hp').hidden=!G.log.length||G.logSeen===G.log.length;$('jw-b-notif').hidden=notifUnread()===0;$('jw-b-notif').textContent=notifUnread();$('jw-b-akun').hidden=!(NET.guest&&NET.guest());if(sheet)renderSheet()}
-var MISI=[{t:'Layani 12 pelanggan',k:'tamu',n:12,rw:{uang:150000}},{t:'Jual 6 makanan/minuman',k:'kantin',n:6,rw:{uang:100000}},{t:'Benerin 2 masalah PC',k:'fix',n:2,rw:{ber:1}}];
+var MISI=[{t:'Layani 12 pelanggan',k:'tamu',n:12,rw:{uang:112500}},{t:'Jual 6 makanan/minuman',k:'kantin',n:6,rw:{uang:75000}},{t:'Benerin 2 masalah PC',k:'fix',n:2,rw:{uang:75000}}];
 function misReady(){return MISI.some(function(m,i){return !G.mis.got[i]&&G.mis[m.k]>=m.n})}
 var sheet=null,sarg=null,stab=null;
 function openSheet(k,a){sheet=k;sarg=a;if(k==='notif'){G.notifSeen=NOTIF.length;try{localStorage.setItem('jw-notif-seen',NOTIF.length)}catch(e){}save();ui()}if(k==='man'&&!stab)stab='bangun';$('jw-sheet').hidden=false;renderSheet(true);sfx('pop')}
@@ -2393,7 +2393,7 @@ function renderSheet(force){if(!sheet)return;var h='',t='';
     if(stab==='bangun'){h+=bangunHtml()}else if(stab==='pegawai'){h+=pegawaiHtml()}else if(stab==='usaha'){h+=usahaHtml()}else if(stab==='hias'){h+=hiasHtml()+(typeof temaHtml==='function'?temaHtml():'')}else if(stab==='pc'){h+='<p>Ketuk PC di peta buat upgrade. Ketuk tanda + buat beli PC baru.</p>';SLOTS.forEach(function(s,i){if(!slotOpen(s))return;var lv=G.pcs[i],pp=pcPrice(s);h+='<div class="row"><span>'+(s.area==='lt2'?'🏟️':s.area==='vip'?'👑':'')+'PC '+(i+1)+'</span><b>'+(lv?PCLV[lv].n+(G.rusak[i]?' · 🔧':''):'—')+'</b>'+(lv?(lv<PCLV.length-1?B('⬆ '+rp(UPC[lv+1]),'up',i,'sm',G.uang<UPC[lv+1]):'<i>maks</i>'):B('Beli '+rp(pp),'beli',i,'sm go',G.uang<pp))+'</div>'})}
     else if(stab==='game'){h+='<p>Pelanggan datang buat main game tertentu. Kalau nggak ada, mereka pulang.</p>';Object.keys(GAMES).forEach(function(k){var g=GAMES[k];h+='<div class="row"><span>🎮</span><b>'+g.n+'</b>'+(G.games[k]?'<i>✅ Terpasang</i>':B('Install '+rp(g.c),'game',k,'sm go',G.uang<g.c))+'</div>'})}
     else if(stab==='kantin'){h+=kantinHtml()}
-    else{h+='<p>Tarif dasar per jam. Makin murah, makin rame. PC bagus dapat tarif lebih (×1,2 sampai ×2).</p><div class="big">'+rp(G.tarif)+'/jam</div><div class="tarif">'+[3000,4000,5000,6000,8000,10000].map(function(v){return B(rp(v),'tarif',v,'sm'+(G.tarif===v?' go':''))}).join('')+'</div>'}}
+    else{h+='<p>Tarif dasar per jam. Makin murah, makin rame. PC bagus dapat tarif lebih (×1,2 sampai ×2).</p><div class="big">'+rp(G.tarif)+'/jam</div><div class="tarif">'+[2000,3000,3500,4500,6000,7000].map(function(v){return B(rp(v),'tarif',v,'sm'+(G.tarif===v?' go':''))}).join('')+'</div>'}}
   else if(sheet==='lap'){t='📋 Laporan';var R=G.kemarin,c=G.hari;h='<h4>Hari ini ('+tgl()+')</h4><div class="kv"><span>Sewa PC</span><b>'+rpF(c.sewa)+'</b><span>Kantin</span><b>'+rpF(c.kantin)+'</b><span>Pengeluaran lain</span><b>-'+rpF(c.keluar)+'</b><span>Pelanggan datang</span><b>'+c.tamu+'</b><span>Pulang kecewa</span><b>'+c.kabur+'</b><span>Uang di kasir</span><b>'+rpF(G.kasir)+'</b></div>';
     if(R)h+='<h4>Kemarin (hari ke-'+R.day+')</h4>'+repHtml(R);else h+='<p>Laporan harian muncul tiap warnet tutup jam 24.00.</p>'}
   else if(sheet==='menu'){t='📜 Menu';h=(JW_SITE?'<button class="btn" data-net="keluar">🚪 Keluar ke web Stickology</button>':'')+(NET.akunHtml?NET.akunHtml():'')+B((G.snd?'🔊 Efek suara: nyala':'🔇 Efek suara: mati'),'snd','','')+B((G.mus?'🎵 Musik: nyala':'🎵 Musik: mati'),'mus','','')+B('💡 Cara main','tips','','')+B('🔄 Mulai ulang dari awal','reset','','bad')+'<p class="note">Versi coba. Progres disimpan di HP ini.</p>'}
@@ -2462,7 +2462,7 @@ document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.c
   else if(a==='buka'){var Ux=USAHA[g];if(G.usaha[g]||building(g)||G.uang<Ux.c)return;G.uang-=Ux.c;startJob(g,'u',40,1)}
   else if(a==='uup'){var U2=G.usaha[g],Uy=USAHA[g];if(!U2||U2.lv>=3||building(g))return;var cu=Uy.up[U2.lv-1];if(G.uang<cu)return;G.uang-=cu;startJob(g,'u',40,U2.lv+1)}
   else if(a==='uambil'){var U3=G.usaha[g];if(!U3)return;var v3=Math.round(U3.kas);G.uang+=v3;U3.kas=0;sfx('coin2')}
-  else if(a==='tukar'){if(!spendBer(1))return;G.uang+=500000;toast('+Rp500rb')}
+  else if(a==='tukar'){if(!spendBer(1))return;G.uang+=375000;toast('+Rp500rb')}
   else if(a==='snd'){G.snd=G.snd?0:1}else if(a==='mus'){G.mus=G.mus?0:1}
   else if(a==='tips'){openSheet('tips');return}
   else if(a==='reset'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Yakin? Ketuk lagi buat mulai ulang';return}G=fresh();PEOPLE=[];ICONS=[];STAFFMV={};OCC={};BUBS=[];VIEW=1;rebuildLayers();closeSheet();toast('Mulai dari awal!')}
@@ -2495,7 +2495,7 @@ function addBer(n){n=Math.round(n);if(n<=0)return;G.ber+=n;if(NET.earn)NET.earn(
 function spendBer(n,why){if(G.ber<n){toast('Berlian kurang 💎');sfx('no');return false}G.ber-=n;if(NET.spend)NET.spend(n,why);return true}
 function topupHtml(){if(NET.topupHtml)return NET.topupHtml();return'<div class="topup"><b>💎 '+G.ber+' berlian</b><p>Top up berlian lewat Saweria (Rp100 = 1 💎, bonus 2× top up pertama) cuma bisa di situs Stickology. Di sini berlian didapat dari check-in harian, misi, dan naik level.</p></div>'}
 /* ---- check-in harian (hari asli WIB) ---- */
-var CI=[{uang:100000},{ber:1},{uang:250000},{uang:300000},{ber:1},{uang:500000},{ber:3}];
+var CI=[{uang:75000},{ber:1},{uang:187500},{uang:225000},{uang:300000},{uang:375000},{ber:2}];
 function wibDay(){return Math.floor((Date.now()+7*3600e3)/864e5)}
 function ciReady(){return !G.ci||G.ci.d!==wibDay()}
 function ciStreak(){if(!G.ci)return 0;return G.ci.d>=wibDay()-1?G.ci.s:0}
@@ -2520,7 +2520,7 @@ function regHtml(){G.reg=G.reg||{};return REGS.map(function(R){var L=G.reg[R.n]|
 /* ---- turnamen ---- */
 function startTour(){if(!G.bld.lt2||G.tour)return;if(G.uang<500000){toast('Uang kurang (Rp500rb)');return}if(G.min>21*60){toast('Udah kemaleman, turnamen besok aja');return}G.uang-=500000;G.hari.keluar+=500000;G.tour={left:180};toast('🏆 Turnamen dimulai! Gamer berdatangan ke Arena');sfx('up');logm('Adakan turnamen');ui()}
 /* ---- bungkus fungsi inti ---- */
-var _payAt=payAt;payAt=function(p){var happy=p.hap>=55;_payAt(p);if(happy)p.jump=1.2;if(p.reg){G.reg=G.reg||{};var L=G.reg[p.reg]||{love:0,v:0,g:0};L.v++;var before=L.love;L.love=Math.max(0,Math.min(10,L.love+(happy?1:-1)));[3,6,10].forEach(function(th,i){if(before<th&&L.love>=th&&(L.g||0)<=i){L.g=i+1;var gift=[2,3,5][i];addBer(gift);say(p,'Ini buat abang 🎁',3);toast('🎁 '+p.reg+' ngasih hadiah '+gift+' 💎 (❤️ '+th+')')}});G.reg[p.reg]=L}};
+var _payAt=payAt;payAt=function(p){var happy=p.hap>=55;_payAt(p);if(happy)p.jump=1.2;if(p.reg){G.reg=G.reg||{};var L=G.reg[p.reg]||{love:0,v:0,g:0};L.v++;var before=L.love;L.love=Math.max(0,Math.min(10,L.love+(happy?1:-1)));[3,6,10].forEach(function(th,i){if(before<th&&L.love>=th&&(L.g||0)<=i){L.g=i+1;var gift=[1,2,3][i];addBer(gift);say(p,'Ini buat abang 🎁',3);toast('🎁 '+p.reg+' ngasih hadiah '+gift+' 💎 (❤️ '+th+')')}});G.reg[p.reg]=L}};
 var _finish=finish;finish=function(p){var s=p.slot;_finish(p);if(!p.thief&&s!=null&&SLOTS[s]){var sl=SLOTS[s];FX.push({coin:1,x0:sl.x,y0:sl.y+1.3,z0:sl.z,x:COUNTER[0]+.4,y:1.3,z:2.85,life:.9,t:''})}};
 var _minute=minute;minute=function(){_minute();PEOPLE.forEach(function(p){if(p.st==='main'&&!p.thief&&Math.random()<.004){say(p,pick(p.t==='gamer'||p.t==='bocil'?['GG!','Wkwkwk','Ayo push!','Maniac!!','Noob lu'] :['Hmm...','Akhirnya beres','Sinyal kenceng nih']),1.6)}});
   if(G.tour){G.tour.left--;if(G.tour.left<=0){G.tour=null;rate(10);G.xp+=20;G.uang+=150000;if(typeof cnt==='function'&&!(NET.visiting&&NET.visiting())){cnt('tour');passXp(30)}toast('🏆 Turnamen selesai! Rating naik, +Rp150rb');logm('Turnamen selesai');sfx('up')}}
@@ -2591,7 +2591,7 @@ function tutDraw(t){var el=document.getElementById('jw-tut');if(!G.tut||!G.mulai
   var tgt=null;if(G.tut===2){var ic=ICONS.filter(function(i){return i.k==='lapar'})[0];if(ic)tgt=iconPos(ic)}else if(G.tut===4){var sl=SLOTS.filter(function(s,i){return !G.pcs[i]&&slotOpen(s)})[0];if(sl)tgt=ws(sl.x,0,sl.z+.25)}
   if(tgt){var r=S*.8+Math.sin(t*6)*5;ctx.strokeStyle='#FF4FD8';ctx.lineWidth=4;ctx.beginPath();ctx.arc(tgt.x,tgt.y,r,0,7);ctx.stroke();ctx.font='26px system-ui';ctx.textAlign='center';ctx.fillText('👇',tgt.x,tgt.y-r-14+Math.sin(t*6)*4)}
   document.getElementById('jw-money').classList.toggle('pulse',G.tut===3);document.querySelector('[data-open="man"]').classList.toggle('pulse',G.tut===5)}
-function tutEnd(skip){if(!G.tut)return;G.tut=0;if(!skip){addBer(2);toast('🎓 Tutorial selesai! +2 💎');sfx('up')}save();ui()}
+function tutEnd(skip){if(!G.tut)return;G.tut=0;if(!skip){addBer(1);toast('🎓 Tutorial selesai! +1 💎');sfx('up')}save();ui()}
 /* ---- waktu jalan saat offline ---- */
 function dailyCost(){var B=G.bld,l=0;Object.keys(G.pcs).forEach(function(k){if(slotOpen(SLOTS[k]))l+=5000*G.pcs[k]});if(B.fas.ac)l+=25000;if(B.lebar)l+=10000;if(B.lt2)l+=30000;var inet=20000+Object.keys(G.pcs).length*2000,g=0;Object.keys(G.staff).forEach(function(k){g+=PEGAWAI[k].gaji});return{listrik:l,inet:inet,gaji:g,sewa:B.lebar&&B.lebarSewa?SEWA_HARI:0}}
 function offlineEff(){var s=G.staff;return Math.min(.9,.4+(s.kasir?.15:0)+(s.pelayan?.1:0)+(s.teknisi?.1:0)+(s.ob?.05:0)+(s.satpam?.1:0))}
@@ -2680,7 +2680,7 @@ var BAB=[null,
   o:[['darto','Om denger dari tetangga, warnetnya mulai rame lagi. Mantap, {n}!']],ff:function(){return pcN()>=4&&G.lv>=2}},
  {t:'Saingan di Seberang Jalan',
   i:[['nar','Suatu pagi, ada spanduk baru di seberang jalan: KILAT.NET, GRAND OPENING!'],['reza','Yo! Kenalin, Reza. Juragan Kilat.net, warnet baru di seberang.'],['reza','PC-ku kenceng, AC dingin, kursi empuk. Pelangganmu bakal pindah semua, hehe.'],['kamu','Liat aja nanti, Bang. Warnet ini punya langganan setia.']],
-  g:[{t:'Rating ⭐ 3,5',v:function(){return Math.floor(G.rating*10)/10},n:3.5,f:1},{t:'Punya 6 PC',v:pcN,n:6},{t:'Pasang 3 game',v:function(){return Object.keys(G.games).length},n:3}],rw:{u:1000000,b:3},
+  g:[{t:'Rating ⭐ 3,5',v:function(){return Math.floor(G.rating*10)/10},n:3.5,f:1},{t:'Punya 6 PC',v:pcN,n:6},{t:'Pasang 3 game',v:function(){return Object.keys(G.games).length},n:3}],rw:{u:1000000,b:2},
   o:[['reza','Hmm… rating warnetmu naik juga. Boleh lah. Tapi ini baru permulaan!']],ff:function(){return pcN()>=6&&Object.keys(G.games).length>=3}},
  {t:'Naik Kelas',
   i:[['darto','{n}, Om dapet kabar ruko sebelah lagi kosong!'],['darto','Kalau kamu ambil, warnetmu bisa dua kali lebih luas. Rekrut pegawai juga, biar kamu nggak kecapekan.'],['kamu','Oke Om, aku urus di Manajemen → Bangunan.']],
@@ -2688,11 +2688,11 @@ var BAB=[null,
   o:[['kamu','Warnet Rame resmi buka! Kilat.net, siap-siap ya.']],ff:function(){return G.bld.lebar&&Object.keys(G.staff).length>=2}},
  {t:'Mimpi E-sport',
   i:[['kiki','Permisi, Juragan! Aku Coach Kiki, dulu pelatih tim e-sport kampus.'],['kiki','Aku perhatiin, banyak pemain jago nongkrong di warnetmu. Sayang kalau nggak dibikin tim!'],['kiki','Bangun Ruang VIP buat markas, terus rekrut pemain di menu Liga → Tim.'],['kamu','Tim e-sport {w}… kedengerannya keren!']],
-  g:[{t:'Bangun Ruang VIP',v:function(){return G.bld.vip?1:0},n:1},{t:'Rekrut 3 pemain tim',v:function(){return V().tim.length},n:3}],rw:{u:2000000,b:3},
+  g:[{t:'Bangun Ruang VIP',v:function(){return G.bld.vip?1:0},n:1},{t:'Rekrut 3 pemain tim',v:function(){return V().tim.length},n:3}],rw:{u:2000000,b:2},
   o:[['kiki','Tim udah kebentuk! Sekarang daftar Liga Mingguan di menu Liga ya.']],ff:function(){return G.bld.vip&&V().tim.length>=3}},
  {t:'Liga Pertama',
   i:[['reza','Denger-denger kamu bikin tim e-sport? Kilat Esports udah nunggu di liga, hehe.'],['kiki','Jangan panik. Latih pemain tiap hari, nanti tiap jam 19.00 WIB ada pertandingan.'],['kamu','Ayo kita tunjukin siapa yang paling jago!']],
-  g:[{t:'Daftar Liga Mingguan',v:function(){return V().lh.main>0?1:0},n:1},{t:'Menang 1 pertandingan liga',v:function(){return V().lh.win},n:1}],rw:{b:5},
+  g:[{t:'Daftar Liga Mingguan',v:function(){return V().lh.main>0?1:0},n:1},{t:'Menang 1 pertandingan liga',v:function(){return V().lh.win},n:1}],rw:{b:3},
   o:[['kiki','MENANG! Pertandingan pertama langsung menang, Juragan!'],['reza','…Itu cuma keberuntungan pemula.']],ff:function(){return V().lh.win>=1}},
  {t:'Cabang Pertama',
   i:[['darto','{n}! Om bangga banget sama kamu.'],['darto','Gimana kalau buka cabang? Ada ruko murah di Gang Mawar. Cek di menu Kota.'],['kamu','Warnet kedua… gas!']],
@@ -2700,11 +2700,11 @@ var BAB=[null,
   o:[['darto','Juragan muda punya dua warnet! Om sampai cerita ke semua orang di sini.']],ff:function(){return !!V().cab.gang}},
  {t:'Arena Impian',
   i:[['kiki','Tim kita butuh markas yang layak. Gimana kalau lantai 2 jadi Arena E-sport?'],['kiki','Abis jadi, adain turnamen biar seluruh kota tau!'],['kamu','Arena impian… kita wujudin!']],
-  g:[{t:'Bangun Lantai 2 (Arena)',v:function(){return G.bld.lt2?1:0},n:1},{t:'Adakan 1 turnamen',v:cc('tour'),n:1}],rw:{u:5000000,b:5},
+  g:[{t:'Bangun Lantai 2 (Arena)',v:function(){return G.bld.lt2?1:0},n:1},{t:'Adakan 1 turnamen',v:cc('tour'),n:1}],rw:{u:5000000,b:3},
   o:[['reza','Arena-mu… lebih keren dari Kilat.net. Oke, aku ngaku kalah soal ini.']],ff:function(){return false}},
  {t:'Raja Warnet Se-Kota',
   i:[['reza','Oke {n}, tantangan terakhir. Kalau timmu masuk 3 besar Liga Mingguan, aku traktir mie sepuluh bungkus.'],['kiki','Plus, jaringan warnet kita harus makin luas. Dua cabang, Juragan!'],['kamu','Deal, Bang Reza. Siapin mienya!']],
-  g:[{t:'Masuk 3 besar Liga Mingguan',v:function(){return V().lh.top3},n:1},{t:'Punya 2 cabang',v:function(){return Object.keys(V().cab).length},n:2}],rw:{u:8000000,b:10,dk:'pialae'},
+  g:[{t:'Masuk 3 besar Liga Mingguan',v:function(){return V().lh.top3},n:1},{t:'Punya 2 cabang',v:function(){return Object.keys(V().cab).length},n:2}],rw:{u:8000000,b:5,dk:'pialae'},
   o:[['nar','Sore itu, ada yang ngetuk pintu warnet…'],['darto','Om pulang! Ya ampun… ini warnet kecil Om dulu? Sekarang jadi jaringan warnet!'],['reza','Selamat, Juragan. Lain kali kita bikin turnamen bareng ya. Mienya udah aku taruh di kasir.'],['kiki','Musim depan kita incar juara liga terus!'],['kamu','Makasih semuanya. Ini baru permulaan!'],['nar','🎉 TAMAT (untuk sekarang). Cerita lanjutan nyusul di update berikutnya!']],ff:function(){return false}}];
 function babCur(){var c=V().cer;return c.bab>=1&&c.bab<BAB.length?BAB[c.bab]:null}
 function babDone(b){return b.g.every(function(g){return g.v()>=g.n})}
@@ -2722,9 +2722,9 @@ function storyHtml(){var c=V().cer,B0=babCur();if(c.bab>=BAB.length)return'<div 
 
 /* ===== KOTA & CABANG ===== */
 var CAB={
- gang:{n:'Warnet Gang Sempit',ic:'🏚️',lok:'Gang Mawar',c:6000000,req:function(){return !!G.bld.lebar},rq:'Butuh Perluasan ruko',pc:[6,10,14,18,24],up:[3000000,5000000,8000000,12000000],ph:9000,sewa:40000,mgr:50000,fill:[.5,.6,.85,.75,.5],d:'Murah meriah, langganan bocil & abang ojol.',mx:60,my:48},
- kampus:{n:'Warnet Dekat Kampus',ic:'🎓',lok:'Jl. Kampus',c:18000000,req:function(){return !!G.bld.vip},rq:'Butuh Ruang VIP',pc:[8,12,16,22,30],up:[6000000,10000000,15000000,22000000],ph:14000,sewa:120000,mgr:90000,fill:[.6,.5,.55,.8,.9],d:'Mahasiswa ngerjain tugas & mabar sampai larut.',mx:262,my:46},
- mall:{n:'Game Zone Mall',ic:'🛍️',lok:'Mall Kota',c:45000000,req:function(){return !!G.bld.lt2},rq:'Butuh Lantai 2 (Arena)',pc:[10,16,22,30,40],up:[15000000,22000000,30000000,45000000],ph:25000,sewa:300000,mgr:160000,fill:[.3,.55,.7,.85,.6],d:'Tempat nongkrong sultan, tarif paling mahal.',mx:268,my:142}};
+ gang:{n:'Warnet Gang Sempit',ic:'🏚️',lok:'Gang Mawar',c:6000000,req:function(){return !!G.bld.lebar},rq:'Butuh Perluasan ruko',pc:[6,10,14,18,24],up:[3000000,5000000,8000000,12000000],ph:6750,sewa:40000,mgr:50000,fill:[.5,.6,.85,.75,.5],d:'Murah meriah, langganan bocil & abang ojol.',mx:60,my:48},
+ kampus:{n:'Warnet Dekat Kampus',ic:'🎓',lok:'Jl. Kampus',c:18000000,req:function(){return !!G.bld.vip},rq:'Butuh Ruang VIP',pc:[8,12,16,22,30],up:[6000000,10000000,15000000,22000000],ph:10500,sewa:120000,mgr:90000,fill:[.6,.5,.55,.8,.9],d:'Mahasiswa ngerjain tugas & mabar sampai larut.',mx:262,my:46},
+ mall:{n:'Game Zone Mall',ic:'🛍️',lok:'Mall Kota',c:45000000,req:function(){return !!G.bld.lt2},rq:'Butuh Lantai 2 (Arena)',pc:[10,16,22,30,40],up:[15000000,22000000,30000000,45000000],ph:18750,sewa:300000,mgr:160000,fill:[.3,.55,.7,.85,.6],d:'Tempat nongkrong sultan, tarif paling mahal.',mx:268,my:142}};
 var CQ=[{n:'PC Standar',m:1,c:0},{n:'PC Gaming',m:1.25,c:500000},{n:'PC Pro',m:1.5,c:1000000},{n:'PC RTX',m:1.8,c:2000000},{n:'PC Sultan',m:2.2,c:3500000}];
 var CEV=[{k:'wifi',n:'Wifi lemot',ic:'📶',mul:.5,c:100000},{k:'virus',n:'PC kena virus massal',ic:'🦠',mul:.6,c:150000},{k:'ribut',n:'Pelanggan ribut rebutan PC',ic:'😤',mul:.7,c:0,en:2},{k:'ac',n:'AC bocor',ic:'💧',mul:.75,c:120000}];
 function cabPcs(k){var C=V().cab[k];return C?CAB[k].pc[C.lv-1]:0}
@@ -2805,16 +2805,16 @@ function ligaDaftar(){var v=V();if(!timOk()||v.tim.length<3){toast('Butuh minima
     var opp=new Array(7),slots=[];for(var d=s0;d<7;d++)slots.push(d);for(d=0;d<s0;d++)slots.push(d);if(kil&&s0<=6){opp[6]=kil;slots=slots.filter(function(x){return x!==6})}else if(kil)rest.push(kil);var all=real.concat(rest);slots.forEach(function(sl,i){opp[sl]=all[i]});
     v.liga={wk:wk,pw:pw,tn:timName(),s0:s0,opp:opp,seed:me+'|'+wk,seen:{},done:0};v.lh.main++;save();ligaPub();toast('✅ '+timName()+' terdaftar di Liga Minggu ke-'+(wk%52+1)+'!');sfx('up');renderSheet(true)})}
 function ligaPub(){var db=JWNET.db&&JWNET.db(),u=JWNET.uid&&JWNET.uid(),L=V().liga;if(!db||!u||!L)return;db.doc('ligawn/'+u).set({nm:String(G.nama||'').slice(0,16),nw:String(G.namaW||'Warnet').slice(0,20),tn:L.tn,pw:L.pw,wk:L.wk,fc:JWNET.fcode(u),at:Date.now(),jr:V().lh.juara||0}).catch(function(){})}
-var LPRIZE=[{u:5000000,b:5,dk:'pialae'},{u:3000000,b:3,dk:'pialap'},{u:2000000,b:2,dk:'pialab'},{u:800000},{u:500000},{u:500000},{u:300000},{u:300000}];
+var LPRIZE=[{u:3750000,b:2,dk:'pialae'},{u:2250000,b:2,dk:'pialap'},{u:1500000,b:1,dk:'pialab'},{u:600000},{u:375000},{u:375000},{u:225000},{u:225000}];
 function ligaTick(){var v=V(),L=v.liga;if(!L||vis())return;var news=[];
-  for(var r=L.s0;r<7;r++){if(L.seen[r])continue;var m=ligaRound(L,r)[0],s=ligaGame(L,r,m[0],m[1]);if(!s)continue;L.seen[r]=1;var win=s[0]>s[1];if(win){v.lh.win++;cnt('win');G.uang+=200000;passXp(40)}else passXp(15);news.push((win?'🏆 MENANG ':'😓 Kalah ')+s[0]+'-'+s[1]+' lawan '+m[1].tn+(win?' · +Rp200rb':''))}
+  for(var r=L.s0;r<7;r++){if(L.seen[r])continue;var m=ligaRound(L,r)[0],s=ligaGame(L,r,m[0],m[1]);if(!s)continue;L.seen[r]=1;var win=s[0]>s[1];if(win){v.lh.win++;cnt('win');G.uang+=150000;passXp(40)}else passXp(15);news.push((win?'🏆 MENANG ':'😓 Kalah ')+s[0]+'-'+s[1]+' lawan '+m[1].tn+(win?' · +Rp200rb':''))}
   if(news.length){toast(news[news.length-1]);logm('Liga: '+news.join(' | '));sfx(news[news.length-1].indexOf('MENANG')>=0?'up':'pop');save()}
   if(wkNow()>L.wk&&!L.done){L.done=1;var T=ligaTable(L),rank=T.findIndex(function(x){return x.t.me})+1,pr=LPRIZE[rank-1]||LPRIZE[7];if(rank<=3)v.lh.top3++;if(rank===1)v.lh.juara++;
     var t=giveRw({u:pr.u,dk:pr.dk},'liga');if(pr.b)addBonus('liga',pr.b);v.lastLiga={wk:L.wk,rank:rank,rw:t+(pr.b?' · +'+pr.b+' 💎':''),tn:L.tn};save();
     if(!busy())dialog([['kiki',rank===1?'JUARA LIGA! '+L.tn+' juara satu minggu ini, Juragan!':rank<=3?'Liga minggu lalu selesai. Kita peringkat '+rank+', masuk 3 besar!':'Liga minggu lalu selesai. Kita peringkat '+rank+'. Latihan lagi, minggu ini kita balas!'],['nar','🏆 Hadiah liga: '+t+(pr.b?' · +'+pr.b+' 💎':'')]]);else toast('🏆 Liga selesai: peringkat '+rank+'. Hadiah masuk!')}}
 function ligaHtml(){var v=V(),L=v.liga,wk=wkNow(),h='';if(!timOk())return'<div class="mis"><b>🔒 Liga Mingguan</b><small>Bangun Ruang VIP & bikin tim dulu.</small></div>';
   if(v.lastLiga&&(!L||L.wk!==wk)&&v.lastLiga.wk===wk-1)h+='<div class="mis win"><b>🏁 Hasil liga minggu lalu: peringkat '+v.lastLiga.rank+'</b><small>Hadiah: '+v.lastLiga.rw+'</small></div>';
-  if(!L||L.wk!==wk){h+='<div class="mis"><b>⚔️ Liga Mingguan</b><small>8 tim, tiap hari 1 pertandingan Bo3 jam 19.00 WIB (Senin–Minggu). Hadiah: juara 1 Rp5jt + 5 💎 + piala emas · juara 2 Rp3jt + 3 💎 · juara 3 Rp2jt + 2 💎. Tiap menang +Rp200rb.</small>'+
+  if(!L||L.wk!==wk){h+='<div class="mis"><b>⚔️ Liga Mingguan</b><small>8 tim, tiap hari 1 pertandingan Bo3 jam 19.00 WIB (Senin–Minggu). Hadiah: juara 1 Rp3,75jt + 2 💎 + piala emas · juara 2 Rp2,25jt + 2 💎 · juara 3 Rp1,5jt + 1 💎. Tiap menang +Rp150rb.</small>'+
       (v.tim.length<3?'<small>🔒 Butuh minimal 3 pemain (tab Tim).</small>':B2('📝 Daftar liga minggu ini · kekuatan '+timPw(),'ldaftar','','go'))+'</div>';return h}
   var T=ligaTable(L),dn=wibDay()-wkDay0(L.wk);h+='<div class="tiles"><div><b>'+L.pw+'</b><small>kekuatan</small></div><div><b>#'+(T.findIndex(function(x){return x.t.me})+1)+'</b><small>posisi</small></div><div><b>'+(T.filter(function(x){return x.t.me})[0].w)+'-'+(T.filter(function(x){return x.t.me})[0].l)+'</b><small>menang-kalah</small></div></div>';
   h+='<h4>📅 Jadwal</h4>';var HR=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];for(var r=0;r<7;r++){var m=ligaRound(L,r)[0],s=ligaGame(L,r,m[0],m[1]),op=m[1];
@@ -2827,7 +2827,7 @@ var MUSIM=['Era Mabar','Kembang Api','Kota Gaming','Liburan Panjang','Juara Kamp
 function season(){return Math.max(1,Math.floor((wibDay()-PASS_E)/PASS_LEN)+1)}
 function seasonLeft(){return PASS_E+season()*PASS_LEN-wibDay()}
 function seasonName(s){return'Musim '+s+': '+MUSIM[(s-1)%MUSIM.length]}
-var PF=[null,{u:200000},{dk:'bangku'},{e:1},{u:250000},{u:300000},{dk:'lampu'},{r:1},{u:500000},{b:1},{dk:'bendera'},{e:1},{u:600000},{u:700000},{dk:'payung'},{u:800000},{r:1},{u:900000},{dk:'kolam'},{u:1000000},{b:2},{e:1},{u:1200000},{dk:'sakura'},{r:1},{u:1300000},{u:1500000},{e:1},{dk:'arcade'},{u:2000000},{b:3}];
+var PF=[null,{u:200000},{dk:'bangku'},{e:1},{u:250000},{u:300000},{dk:'lampu'},{r:1},{u:500000},{b:1},{dk:'bendera'},{e:1},{u:600000},{u:700000},{dk:'payung'},{u:800000},{r:1},{u:900000},{dk:'kolam'},{u:1000000},{b:1},{e:1},{u:1200000},{dk:'sakura'},{r:1},{u:1300000},{u:1500000},{e:1},{dk:'arcade'},{u:2000000},{b:1}];
 var PP=[null,{b:5},{u:500000},{dk:'gerobak'},{r:1},{u:800000},{u:1000000},{dk:'capit'},{e:1},{b:5},{tm:'cyber'},{u:1500000},{dk:'papan'},{u:1800000},{r:1},{bj:'emas'},{u:2000000},{b:5},{dk:'beanbag'},{e:1},{tm:'anime'},{u:2500000},{u:3000000},{dk:'naga'},{r:1},{b:5},{u:4000000},{bj:'neon'},{e:1},{b:10},{dk:'mobil'}];
 var PASS_SET={};function PT(){var s=season();return PASS_SET[s]||{f:PF,p:PP}}
 function passS(){var P=V().pass,s=season();if(P.s!==s){P.s=s;P.xp=0;P.f=[];P.p=[]}return P}
@@ -2975,14 +2975,14 @@ var _fresh3=fresh;fresh=function(){var o=_fresh3();o.v3=v3Def();return o};
 
 /* ===== KAWASAN USAHA ===== */
 var U3={
- warkop:{n:'Warung Kopi',ic:'☕',c:2000000,up:[1500000,3000000],inc:[10000,16000,24000],b:{spawn:1.05},bt:'Pelanggan warnet +5% (ngopi dulu sebelum main)',ev:{n:'Kopi habis',ic:'☕',c:80000},col:['#9C6B43','#5A3A22','#E5484D','#FFFFFF','#FFE08A']},
- geprek:{n:'Ayam Geprek',ic:'🍗',c:3000000,up:[2500000,4000000],inc:[14000,22000,32000],b:{bocil:1.2,mhs:1.1},bt:'Bocil & mahasiswa makin betah mampir',ev:{n:'Sambel habis',ic:'🌶️',c:100000},col:['#F28C28','#C0392B','#FFD45C','#E5484D','#FFFFFF']},
- fotokopi:{n:'Fotokopi & ATK',ic:'🖨️',c:2500000,up:[2000000,3500000],inc:[9000,14000,20000],b:{mhs:1.3},bt:'Mahasiswa +30% (sekalian ngeprint tugas)',ev:{n:'Mesin fotokopi macet',ic:'🖨️',c:120000},col:['#EAF2FF','#2F6FEB','#5BC0FF','#FFFFFF','#1B2433']},
- bengkel:{n:'Bengkel Motor',ic:'🔧',c:4000000,up:[3000000,5000000],inc:[16000,25000,36000],b:{ojol:1.35},bt:'Abang ojol +35% (servis motor sambil mabar)',ev:{n:'Kunci pas hilang',ic:'🔧',c:150000},col:['#C9CED6','#3A3F46','#F2C230','#1B1E24','#1B1E24']},
- cuci:{n:'Cuci Motor',ic:'🫧',c:3000000,up:[2500000,4000000],inc:[12000,19000,28000],b:{ojol:1.15,spawn:1.03},bt:'Ojol +15% & pelanggan +3%',ev:{n:'Pompa air mati',ic:'💧',c:130000},col:['#DCEBFA','#2F6FEB','#4FC3F7','#FFFFFF','#FFFFFF']},
- mini:{n:'Minimarket',ic:'🛒',c:6000000,up:[4000000,6000000],inc:[24000,36000,52000],b:{},bt:'Stok kantin warnet (semua menu) otomatis terisi tiap tutup',ev:{n:'Kulkas rusak',ic:'🧊',c:200000},col:['#FFFFFF','#2FA36B','#E5484D','#FFD45C','#2FA36B']},
- barber:{n:'Barbershop',ic:'💈',c:3500000,up:[2500000,4500000],inc:[13000,20000,30000],b:{beauty:1},bt:'Warnet makin kece: +1 keindahan',ev:{n:'Gunting tumpul',ic:'✂️',c:90000},col:['#1B2433','#111111','#E5484D','#FFFFFF','#FFFFFF']},
- gaming:{n:'Toko Aksesoris Gaming',ic:'🎧',c:7000000,up:[5000000,7000000],inc:[26000,40000,58000],b:{gamer:1.3,sultan:1.2},bt:'Gamer +30% & sultan +20%',ev:{n:'Stok headset habis',ic:'🎧',c:250000},col:['#2B2147','#7B3FB8','#FF4FD8','#4FC3F7','#FF4FD8']}};
+ warkop:{n:'Warung Kopi',ic:'☕',c:2000000,up:[1500000,3000000],inc:[7500,12000,18000],b:{spawn:1.05},bt:'Pelanggan warnet +5% (ngopi dulu sebelum main)',ev:{n:'Kopi habis',ic:'☕',c:80000},col:['#9C6B43','#5A3A22','#E5484D','#FFFFFF','#FFE08A']},
+ geprek:{n:'Ayam Geprek',ic:'🍗',c:3000000,up:[2500000,4000000],inc:[10500,16500,24000],b:{bocil:1.2,mhs:1.1},bt:'Bocil & mahasiswa makin betah mampir',ev:{n:'Sambel habis',ic:'🌶️',c:100000},col:['#F28C28','#C0392B','#FFD45C','#E5484D','#FFFFFF']},
+ fotokopi:{n:'Fotokopi & ATK',ic:'🖨️',c:2500000,up:[2000000,3500000],inc:[6750,10500,15000],b:{mhs:1.3},bt:'Mahasiswa +30% (sekalian ngeprint tugas)',ev:{n:'Mesin fotokopi macet',ic:'🖨️',c:120000},col:['#EAF2FF','#2F6FEB','#5BC0FF','#FFFFFF','#1B2433']},
+ bengkel:{n:'Bengkel Motor',ic:'🔧',c:4000000,up:[3000000,5000000],inc:[12000,18750,27000],b:{ojol:1.35},bt:'Abang ojol +35% (servis motor sambil mabar)',ev:{n:'Kunci pas hilang',ic:'🔧',c:150000},col:['#C9CED6','#3A3F46','#F2C230','#1B1E24','#1B1E24']},
+ cuci:{n:'Cuci Motor',ic:'🫧',c:3000000,up:[2500000,4000000],inc:[9000,14250,21000],b:{ojol:1.15,spawn:1.03},bt:'Ojol +15% & pelanggan +3%',ev:{n:'Pompa air mati',ic:'💧',c:130000},col:['#DCEBFA','#2F6FEB','#4FC3F7','#FFFFFF','#FFFFFF']},
+ mini:{n:'Minimarket',ic:'🛒',c:6000000,up:[4000000,6000000],inc:[18000,27000,39000],b:{},bt:'Stok kantin warnet (semua menu) otomatis terisi tiap tutup',ev:{n:'Kulkas rusak',ic:'🧊',c:200000},col:['#FFFFFF','#2FA36B','#E5484D','#FFD45C','#2FA36B']},
+ barber:{n:'Barbershop',ic:'💈',c:3500000,up:[2500000,4500000],inc:[9750,15000,22500],b:{beauty:1},bt:'Warnet makin kece: +1 keindahan',ev:{n:'Gunting tumpul',ic:'✂️',c:90000},col:['#1B2433','#111111','#E5484D','#FFFFFF','#FFFFFF']},
+ gaming:{n:'Toko Aksesoris Gaming',ic:'🎧',c:7000000,up:[5000000,7000000],inc:[19500,30000,43500],b:{gamer:1.3,sultan:1.2},bt:'Gamer +30% & sultan +20%',ev:{n:'Stok headset habis',ic:'🎧',c:250000},col:['#2B2147','#7B3FB8','#FF4FD8','#4FC3F7','#FF4FD8']}};
 var LAHAN=[{x:-14,z:-7,c:4000000,sw:100000,n:'A1 · Jl. Melati'},{x:-6,z:-7,c:5000000,sw:120000,n:'A2 · Jl. Melati'},{x:2,z:-7,c:6000000,sw:140000,n:'A3 · Jl. Melati'},{x:10,z:-7,c:5500000,sw:130000,n:'A4 · Jl. Melati'},
  {x:-10,z:3.8,c:7000000,sw:170000,n:'B1 · Jl. Kenanga'},{x:-2,z:3.8,c:8500000,sw:200000,n:'B2 · Jl. Kenanga'},{x:6,z:3.8,c:9000000,sw:220000,n:'B3 · Jl. Kenanga'},{x:14,z:3.8,c:7500000,sw:180000,n:'B4 · Jl. Kenanga'}];
 function kwOpen(){return !!G.bld.lebar}
@@ -3103,34 +3103,34 @@ BAB.push(
   o:[['darto','Mantap! Satu usaha bisa ngidupin satu kawasan. Terusin!']],ff:function(){return false}},
  {t:'Ekonomi Rakyat',
   i:[['darto','Orang mampir ngopi, servis motor, terus lanjut main di warnetmu. Itu namanya ekonomi rakyat!'],['reza','Aku juga buka lapak di kawasanmu deh. Eh, maksudnya… aku bantu promosi.'],['kamu','Target: tiga usaha jalan, kasnya rutin diambil.']],
-  g:[{t:'Punya 3 usaha',v:usN,n:3},{t:'Ambil kas usaha 5×',v:cc3('kasu'),n:5}],rw:{u:4000000,b:2},
+  g:[{t:'Punya 3 usaha',v:usN,n:3},{t:'Ambil kas usaha 5×',v:cc3('kasu'),n:5}],rw:{u:4000000,b:1},
   o:[['hendra','Hmm. Kawasan Anda ramai juga. Tapi kami punya sesuatu yang tidak Anda punya: influencer.']],ff:function(){return false}},
  {t:'Viral',
   i:[['laras','Haiii! Aku Laras, streamer. MegaNet nawarin aku kontrak, tapi aku lebih suka warnet yang ada jiwanya.'],['laras','Kalau kamu punya PC Streamer, kita live bareng! Penontonku bisa jadi pelangganmu.'],['kamu','Siap! PC level 5 udah aku siapin. Ayo live!'],['nar','Tips: buka 🕹️ Main → Live Streaming. Butuh PC level 5 (Streamer) atau lebih.']],
-  g:[{t:'Live streaming 3×',v:cc3('live'),n:3},{t:'Kumpulkan 1.000 penonton',v:cc3('views'),n:1000}],rw:{u:5000000,b:2},
+  g:[{t:'Live streaming 3×',v:cc3('live'),n:3},{t:'Kumpulkan 1.000 penonton',v:cc3('views'),n:1000}],rw:{u:5000000,b:1},
   o:[['laras','Gila, live kita trending! Banyak yang nanya alamat warnetmu.'],['reza','Pelanggan baru berdatangan! MegaNet pasti panas nih.']],ff:function(){return false}},
  {t:'Perang Harga',
   i:[['hendra','Mulai hari ini MegaNet promo: main 1 jam cuma seribu rupiah. Kita lihat berapa lama Anda bertahan.'],['reza','Seribu?! Itu jual rugi. Mereka mau bikin kita bangkrut.'],
    ['pilih','Gimana kamu ngadepin perang harga?',[{t:'💎 Fokus kualitas & pelayanan',k:'kual',r:[['kamu','Kita nggak ikut banting harga. Kita menang di pelayanan. Rating harus tembus 4,5!'],['darto','Itu baru juragan. Harga bisa ditiru, rasa nyaman nggak.']]},{t:'🔥 Bikin pelanggan setia',k:'setia',r:[['kamu','Pelanggan setia nggak bakal pindah. Layani sebanyak-banyaknya dengan senyum!'],['reza','Aku bantu sebar brosur "member setia". Gas!']]}],function(k){s2().harga=k}]],
-  g:[{t:'Rating ⭐ 4,5',v:function(){return Math.round(G.rating*10)/10},n:4.5,f:1},{t:'Layani 120 pelanggan',v:cc('tamu'),n:120}],rw:{u:6000000,b:2},
+  g:[{t:'Rating ⭐ 4,5',v:function(){return Math.round(G.rating*10)/10},n:4.5,f:1},{t:'Layani 120 pelanggan',v:cc('tamu'),n:120}],rw:{u:6000000,b:1},
   o:[['nar','Seminggu kemudian, promo seribu rupiah MegaNet dihentikan diam-diam.'],['hendra','…Pelanggan Anda keras kepala juga.']],ff:function(){return false}},
  {t:'Teknisi Andalan',
   i:[['kiki','Juragan, aneh. Minggu ini PC kita sering rusak & kena virus. Terus ada maling yang mondar-mandir.'],['reza','Aku curiga ada yang sengaja. Orang berjaket MegaNet keliatan di depan warnet kemarin.'],['kamu','Biar aku yang turun tangan. Benerin PC, basmi virus, kejar malingnya!']],
-  g:[{t:'Benerin PC / basmi virus 8×',v:cc3('fixw'),n:8},{t:'Tangkap maling 3×',v:cc3('chase'),n:3}],rw:{u:7000000,b:2},
+  g:[{t:'Benerin PC / basmi virus 8×',v:cc3('fixw'),n:8},{t:'Tangkap maling 3×',v:cc3('chase'),n:3}],rw:{u:7000000,b:1},
   o:[['nar','Maling yang ketangkap ngaku: "Saya cuma disuruh…" lalu kabur sebelum sempat nyebut nama.'],['kiki','Yang penting warnet kita aman. Juragan teknisi terbaik!']],ff:function(){return false}},
  {t:'Turnamen Kota',
   i:[['kiki','MegaNet bikin tim e-sport sendiri: "MegaNet Titans". Mereka nantang kita di liga!'],['laras','Aku bakal nyiarin pertandingan kalian. Jangan malu-maluin ya!'],['kamu','Kita bukan cuma warnet. Kita rumahnya para jagoan.']],
-  g:[{t:'Menang 4 pertandingan liga',v:cc3('win'),n:4},{t:'Adakan 2 turnamen',v:cc('tour'),n:2}],rw:{u:8000000,b:2},
+  g:[{t:'Menang 4 pertandingan liga',v:cc3('win'),n:4},{t:'Adakan 2 turnamen',v:cc('tour'),n:2}],rw:{u:8000000,b:1},
   o:[['kiki','Titans tumbang! Penonton satu kota teriakin nama tim kita!']],ff:function(){return false}},
  {t:'Tawaran Pak Hendra',
   i:[['hendra','Saya akui Anda hebat. Jadi saya tawarkan 200 juta untuk semua warnet & usaha Anda. Tanda tangan saja.'],
    ['pilih','Jawab tawaran Pak Hendra:',[{t:'✋ Tolak mentah-mentah',k:'tolak',r:[['kamu','Maaf Pak. Warnet ini titipan Om Darto. Nggak dijual.'],['hendra','Sayang sekali. Kalau begitu, kita bersaing sampai akhir.']]},{t:'🤔 Dengerin dulu, terus tolak',k:'dengar',r:[['kamu','Tawaran yang menarik, Pak. Tapi uang segitu nggak bisa beli kenangan & pelanggan setia kami.'],['hendra','Hm. Jawaban yang bijak. Saya hormati… tapi persaingan tetap jalan.']]}],function(k){s2().tawar=k}],
    ['darto','(telepon) Om bangga sama kamu. Sekarang tunjukin: jaringanmu lebih kuat dari MegaNet!']],
-  g:[{t:'Punya 3 cabang',v:function(){return Object.keys(V().cab).length},n:3},{t:'Uang Rp50jt',v:function(){return G.uang},n:50000000}],rw:{u:10000000,b:3},
+  g:[{t:'Punya 3 cabang',v:function(){return Object.keys(V().cab).length},n:3},{t:'Uang Rp50jt',v:function(){return G.uang},n:50000000}],rw:{u:10000000,b:2},
   o:[['reza','Tiga cabang + kas segitu? Juragan beneran!']],ff:function(){return false}},
  {t:'Juragan Sejati',
   i:[['hendra','Ini pertandingan terakhir kita. Kalau tim Anda juara liga dan kawasan Anda lebih ramai, MegaNet mundur dari kota ini.'],['kiki','Juara liga, Juragan. Kita bisa!'],['darto','Om pulang minggu depan. Om mau lihat kawasan yang hidup!']],
-  g:[{t:'Juara 1 Liga Mingguan',v:function(){return V().lh.juara>(s2().j0||0)?1:0},n:1},{t:'Punya 6 lahan',v:lhN,n:6}],rw:{u:15000000,b:5,dk:'pialae'},
+  g:[{t:'Juara 1 Liga Mingguan',v:function(){return V().lh.juara>(s2().j0||0)?1:0},n:1},{t:'Punya 6 lahan',v:lhN,n:6}],rw:{u:15000000,b:3,dk:'pialae'},
   o:[['nar','Malam itu, satu kota tahu: warnet kecil di Rawa Indah menang.'],['hendra','Saya kalah. MegaNet akan menutup cabang di sini. Tapi… sebelum pergi, boleh saya bicara?'],
    ['pilih','Apa yang kamu lakukan ke Pak Hendra?',[{t:'🤝 Ajak kerja sama',k:'damai',r:[['kamu','Pak, gimana kalau MegaNet jadi sponsor turnamen kota? Kita bangun e-sport di sini bareng.'],['hendra','…Anda serius? Baik. Mulai musim depan, MegaNet sponsor Liga Rawa Indah.'],['nar','🤝 Akhir cerita: "Rival Jadi Kawan".']]},{t:'🚪 Persilakan pergi',k:'usir',r:[['kamu','Terima kasih, Pak. Kawasan ini punya warga sendiri. Silakan cari kota lain.'],['hendra','Hah. Anda keras. Saya suka itu. Selamat, Juragan.'],['nar','👑 Akhir cerita: "Raja Kawasan".']]}],function(k){s2().end=k}],
    ['darto','Ya ampun… kawasan ini sekarang hidup. Om nggak salah titip warnet ke kamu.'],['laras','Ini konten terbaik tahun ini. Juragan Sejati!'],['kamu','Makasih semuanya. Kita bikin kawasan ini makin rame!'],['nar','🎉 TAMAT Musim 2. Musim berikutnya nyusul!']],ff:function(){return false}});
@@ -3159,9 +3159,9 @@ DEKOR.jam={n:'Jam hitung mundur',ic:'⏰',m:function(){cyl(0,0,0,.12,1.6,8,'#3A3
 TEMA.tahunbaru={n:'Malam Tahun Baru',cat:'tahunbaru',lt:'emas',c:4000000,d:'Tembok biru malam + lantai emas. (Gratis di Pass Musim 2 premium)'};
 CAT.tahunbaru={n:'Tahun Baru',w:'#24305E',w2:'#1D2850',c:0,t:1};LANTAI.emas={n:'Emas',a:'#D9B45A',b:'#C9A24A',c:0,t:1};
 SERAGAM.merah={n:'Merah Tahun Baru',c:'#D62F3A'};SERAGAM.pesta={n:'Pesta',c:'#1FB5A8'};
-var EVSHOP=[{k:'kembang',t:25,d:'Kembang api meledak tiap malam di atas warnet'},{k:'cemara',t:20},{k:'gapura',t:35},{k:'balon',t:12},{k:'bj:merah',t:30,n:'👕 Seragam Merah Tahun Baru'},{k:'energi',t:8,n:'⚡ Energi penuh',rep:1},{k:'uang',t:10,n:'💵 Rp500rb',rep:1}];
+var EVSHOP=[{k:'kembang',t:25,d:'Kembang api meledak tiap malam di atas warnet'},{k:'cemara',t:20},{k:'gapura',t:35},{k:'balon',t:12},{k:'bj:merah',t:30,n:'👕 Seragam Merah Tahun Baru'},{k:'energi',t:8,n:'⚡ Energi penuh',rep:1},{k:'uang',t:10,n:'💵 Rp375rb',rep:1}];
 function evBuy(k){if(!evShop())return;var e=EV(),it=EVSHOP.filter(function(x){return x.k===k})[0];if(!it)return;if(!it.rep&&e.buy[k])return;if(e.tok<it.t){toast('🎟️ Token kurang');return}
-  if(k==='energi'){if(G.energi>=G.emax){toast('Energi masih penuh');return}G.energi=G.emax}else if(k==='uang'){G.uang+=500000}else if(k.indexOf('bj:')===0){var b=k.slice(3);if(V().bj.indexOf(b)<0)V().bj.push(b)}else{var o=V().dk.own;o[k]=(o[k]||0)+1;rebuildLayers()}
+  if(k==='energi'){if(G.energi>=G.emax){toast('Energi masih penuh');return}G.energi=G.emax}else if(k==='uang'){G.uang+=375000}else if(k.indexOf('bj:')===0){var b=k.slice(3);if(V().bj.indexOf(b)<0)V().bj.push(b)}else{var o=V().dk.own;o[k]=(o[k]||0)+1;rebuildLayers()}
   e.tok-=it.t;if(!it.rep)e.buy[k]=1;sfx('up');toast('🎉 Dapet '+(it.n||DEKOR[k].ic+' '+DEKOR[k].n)+'!')}
 function evHtml(){var e=EV(),h='',t=Date.now();
   h+='<div class="topup evtop"><b>🎆 Event Tahun Baru '+(evYr()+1)+'</b><p>20 Desember – 5 Januari. Malam-malam ada kembang api, warnet dihias lampu, pelanggan malam +30%. Tiap pelanggan yang bayar ngasih 1 🎟️ token (maks 40/hari). Tukar token sampai 8 Januari.</p></div>';
@@ -3211,11 +3211,11 @@ var _tapIcon3=tapIcon;tapIcon=function(ic,staff){
 function mgDay(k){var o=X3().mg[k];if(o.d!==G.day){o.d=G.day;o.n=0}return o}
 function bestPc(){var b=0;Object.keys(G.pcs).forEach(function(k){b=Math.max(b,G.pcs[k])});return b}
 function mgAim(){var o=mgDay('aim');if(o.n>=5){toast('Arcade udah 5× hari ini. Besok lagi ya!');return}closeSheet();
-  mgOpen('🎯 Arcade Aim','Tembak target sebanyak-banyaknya! Rp5rb per target',15,function(A,m){A.classList.add('aim');A.innerHTML='<div class="ar"></div><div class="vs">🎯 0</div>';var ar=A.querySelector('.ar'),nx=0;
+  mgOpen('🎯 Arcade Aim','Tembak target sebanyak-banyaknya! Rp3,5rb per target',15,function(A,m){A.classList.add('aim');A.innerHTML='<div class="ar"></div><div class="vs">🎯 0</div>';var ar=A.querySelector('.ar'),nx=0;
     m.step=function(k){var now=performance.now();if(now>nx){nx=now+Math.max(380,820-k*420);var t=document.createElement('button');t.className='tg';t.textContent=Math.random()<.15?'⭐':'🎯';t.style.left=(6+Math.random()*80)+'%';t.style.top=(6+Math.random()*76)+'%';ar.appendChild(t);setTimeout(function(){if(t.parentNode)t.remove()},1100);while(ar.children.length>4)ar.firstChild.remove()}};
     m.timeup=function(){return true};
     ar.addEventListener('pointerdown',function(e){var t=e.target.closest('.tg');if(!t||m.end)return;e.preventDefault();m.sc+=t.textContent==='⭐'?3:1;t.remove();sfx('coin');A.querySelector('.vs').textContent='🎯 '+m.sc})},
-    function(win,m,cancel){if(cancel)return;var o2=mgDay('aim');o2.n++;var rw=m.sc*5000;G.uang+=rw;if(m.sc>X3().mg.best)X3().mg.best=m.sc;passXp(Math.min(15,m.sc));toast('🎯 Skor '+m.sc+' · +'+rpF(rw));save()})}
+    function(win,m,cancel){if(cancel)return;var o2=mgDay('aim');o2.n++;var rw=m.sc*3500;G.uang+=rw;if(m.sc>X3().mg.best)X3().mg.best=m.sc;passXp(Math.min(15,m.sc));toast('🎯 Skor '+m.sc+' · +'+rpF(rw));save()})}
 var LIVEEM=['🔥','😂','😱','👍','💀','🎉'];
 function mgLive(){var o=mgDay('live');if(bestPc()<5){toast('🔒 Butuh PC level 5 (Streamer) buat live');return}if(o.n>=3){toast('Udah live 3× hari ini. Istirahat dulu, besok lagi!');return}if(G.energi<3){toast('Energi kurang (butuh 3 ⚡)');return}closeSheet();G.energi-=3;
   mgOpen('🎥 Live Streaming','Balas request chat dengan emoji yang sama!',20,function(A,m){A.classList.add('live');var v=0,cb=0,req=null,rt=0;A.innerHTML='<div class="lv"><div class="lvh"><span class="rec">● LIVE</span><b class="vw">👀 0</b></div><div class="chat"></div><div class="rq">…</div></div><div class="eg">'+LIVEEM.map(function(x){return'<button class="em">'+x+'</button>'}).join('')+'</div>';
@@ -3224,10 +3224,10 @@ function mgLive(){var o=mgDay('live');if(bestPc()<5){toast('🔒 Butuh PC level 
     function chat(t){var c=A.querySelector('.chat');c.insertAdjacentHTML('beforeend','<div>'+t+'</div>');while(c.children.length>4)c.firstChild.remove()}
     next();m.timeup=function(){return true};m.v=0;
     A.querySelector('.eg').addEventListener('pointerdown',function(e){var b=e.target.closest('.em');if(!b||m.end)return;e.preventDefault();if(b.textContent===req){cb++;var g=Math.round(12+Math.random()*14+Math.min(cb,8)*3+(performance.now()-rt<1200?8:0));v+=g;chat('<b>+'+g+'</b> penonton '+req+(cb>=3?' · combo '+cb+'×':''));sfx('coin')}else{cb=0;v=Math.max(0,v-10);chat('😴 penonton bosen…');sfx('no')}m.v=v;A.querySelector('.vw').textContent='👀 '+v;next()})},
-    function(win,m,cancel){var o2=mgDay('live');o2.n++;var v=m.v||0;cnt('live');cnt('views',v);X3().mg.views+=v;var rw=v*120;G.uang+=rw;passXp(20);G.rame=Math.max(G.rame||0,Math.min(90,Math.round(v/8)));toast('🎥 Live selesai: '+v+' penonton · saweran +'+rpF(rw)+(v>=80?' · 🔥 warnet makin rame!':''));save()})}
+    function(win,m,cancel){var o2=mgDay('live');o2.n++;var v=m.v||0;cnt('live');cnt('views',v);X3().mg.views+=v;var rw=v*90;G.uang+=rw;passXp(20);G.rame=Math.max(G.rame||0,Math.min(90,Math.round(v/8)));toast('🎥 Live selesai: '+v+' penonton · saweran +'+rpF(rw)+(v>=80?' · 🔥 warnet makin rame!':''));save()})}
 function mgHtml(){var a=mgDay('aim'),l=mgDay('live'),bp=bestPc(),h='';
-  h+='<div class="mis"><b>🎯 Arcade Aim</b><small>15 detik, tembak target buat dapet uang (Rp5rb per target, ⭐ = 3). Main '+a.n+'/5 hari ini · rekor '+X3().mg.best+'.</small>'+'<button class="btn go" data-v3="aim"'+(a.n>=5?' disabled':'')+'>▶ Main</button></div>';
-  h+='<div class="mis"><b>🎥 Live Streaming</b><small>Live dari PC Streamer: balas request emoji penonton. Saweran Rp120 per penonton, warnet ikut rame. Butuh PC level 5+, 3 ⚡. Live '+l.n+'/3 hari ini · total '+X3().mg.views+' penonton.</small>'+(bp<5?'<i>🔒 Upgrade satu PC ke level 5 (Streamer) dulu</i>':'<button class="btn go" data-v3="live"'+(l.n>=3||G.energi<3?' disabled':'')+'>🔴 Mulai live</button>')+'</div>';
+  h+='<div class="mis"><b>🎯 Arcade Aim</b><small>15 detik, tembak target buat dapet uang (Rp3,5rb per target, ⭐ = 3). Main '+a.n+'/5 hari ini · rekor '+X3().mg.best+'.</small>'+'<button class="btn go" data-v3="aim"'+(a.n>=5?' disabled':'')+'>▶ Main</button></div>';
+  h+='<div class="mis"><b>🎥 Live Streaming</b><small>Live dari PC Streamer: balas request emoji penonton. Saweran Rp90 per penonton, warnet ikut rame. Butuh PC level 5+, 3 ⚡. Live '+l.n+'/3 hari ini · total '+X3().mg.views+' penonton.</small>'+(bp<5?'<i>🔒 Upgrade satu PC ke level 5 (Streamer) dulu</i>':'<button class="btn go" data-v3="live"'+(l.n>=3||G.energi<3?' disabled':'')+'>🔴 Mulai live</button>')+'</div>';
   h+='<div class="mis"><b>🔧 Mini-game perbaikan</b><small>Pas kamu sendiri yang benerin PC rusak, basmi virus, atau nangkep maling, ada mini-game singkat.</small><button class="btn" data-v3="mgoff">'+(X3().mgOff?'⏸️ Mini-game perbaikan: mati (ketuk buat nyalain)':'▶️ Mini-game perbaikan: nyala')+'</button></div>';return h}
 V2SHEET.mgame=function(){return['🕹️ Main',mgHtml()]};
 
@@ -3243,7 +3243,7 @@ V2SHEET.pwa=function(){return['📲 Pasang aplikasi',pwaHtml()]};
 var _renderSheet3=renderSheet;renderSheet=function(force){_renderSheet3(force);if(sheet!=='menu')return;var b=$('jw-sh-b');if(!b||b.querySelector('[data-v3="pwa"]'))return;b.insertAdjacentHTML('afterbegin',(pwaStandalone()?'':'<button class="btn go" data-v3="pwa">📲 Pasang sebagai aplikasi</button>')+'<button class="btn" data-v3="mgoff">'+(X3().mgOff?'🕹️ Mini-game perbaikan: mati':'🕹️ Mini-game perbaikan: nyala')+'</button>');if(pwaStandalone())b.insertAdjacentHTML('afterbegin','<span data-v3="pwa" hidden></span>')};
 /* ===== PASS MUSIM 2: KEMBANG API ===== */
 PASS_SET[2]={desc:'30 💎, tema Malam Tahun Baru, seragam Pesta, panggung mini, jam hitung mundur, peluncur kembang api, dan uang game',
- f:[null,{u:250000},{e:1},{dk:'balon'},{u:300000},{u:350000},{r:1},{u:500000},{b:1},{e:1},{dk:'lampion'},{u:650000},{u:700000},{r:1},{u:800000},{e:1},{b:2},{u:1000000},{r:1},{u:1200000},{u:1300000},{e:1},{dk:'terompet'},{u:1400000},{r:1},{u:1500000},{u:1600000},{e:1},{u:1800000},{b:3},{u:2500000}],
+ f:[null,{u:250000},{e:1},{dk:'balon'},{u:300000},{u:350000},{r:1},{u:500000},{b:1},{e:1},{dk:'lampion'},{u:650000},{u:700000},{r:1},{u:800000},{e:1},{b:1},{u:1000000},{r:1},{u:1200000},{u:1300000},{e:1},{dk:'terompet'},{u:1400000},{r:1},{u:1500000},{u:1600000},{e:1},{u:1800000},{b:1},{u:2500000}],
  p:[null,{b:5},{u:600000},{dk:'panggung'},{r:1},{u:800000},{u:1000000},{e:1},{dk:'cemara'},{b:5},{tm:'tahunbaru'},{u:1500000},{r:1},{u:1800000},{e:1},{bj:'pesta'},{u:2000000},{b:5},{dk:'lampion'},{r:1},{u:2500000},{u:2800000},{e:1},{dk:'jam'},{u:3000000},{b:5},{r:1},{u:4000000},{e:1},{b:10},{dk:'kembang'}]};
 
 mgEl().querySelector('.mgx').addEventListener('click',function(){mgCancel()});
@@ -3251,21 +3251,21 @@ var _dkEnter3=dkEnter;dkEnter=function(){if(VIEW===3)kwExit();_dkEnter3()};
 
 /* ===== MENU KANTIN ===== */
 var MENU={
- mie:{n:'Indomie',ic:'🍜',k:'lapar',base:1,j:10000,pk:40000,lv:1},
- roti:{n:'Roti bakar',ic:'🍞',k:'lapar',j:12000,pk:50000,r:300000,lv:1,suka:['bocil','mhs'],hap:14},
- kentang:{n:'Kentang goreng',ic:'🍟',k:'lapar',j:13000,pk:55000,r:400000,lv:2,suka:['bocil','gamer'],hap:14},
- nasgor:{n:'Nasi goreng',ic:'🍳',k:'lapar',j:15000,pk:70000,r:600000,lv:2,suka:['mhs','ojol'],hap:16},
- seblak:{n:'Seblak',ic:'🌶️',k:'lapar',j:15000,pk:65000,r:700000,lv:3,suka:['bocil','mhs'],hap:16},
- ayam:{n:'Ayam geprek',ic:'🍗',k:'lapar',j:18000,pk:85000,r:1000000,lv:4,suka:['ojol','gamer'],hap:18},
- burger:{n:'Burger',ic:'🍔',k:'lapar',j:22000,pk:110000,r:1500000,lv:5,suka:['gamer','sultan'],hap:18},
- wagyu:{n:'Rice bowl wagyu',ic:'🥩',k:'lapar',j:40000,pk:220000,r:4000000,lv:7,suka:['sultan'],hap:22},
- esteh:{n:'Es teh',ic:'🥤',k:'haus',base:1,j:5000,pk:25000,lv:1},
- kopi:{n:'Kopi susu',ic:'☕',k:'haus',j:8000,pk:35000,r:250000,lv:1,suka:['mhs','ojol'],hap:10},
- soda:{n:'Soda gembira',ic:'🍹',k:'haus',j:8000,pk:35000,r:300000,lv:2,suka:['bocil'],hap:10},
- energi:{n:'Minuman energi',ic:'🥫',k:'haus',j:10000,pk:45000,r:500000,lv:3,suka:['gamer','ojol'],hap:11},
- boba:{n:'Boba',ic:'🧋',k:'haus',j:12000,pk:55000,r:800000,lv:3,suka:['bocil','mhs','sultan'],hap:12},
- jus:{n:'Jus alpukat',ic:'🥑',k:'haus',j:12000,pk:55000,r:700000,lv:4,suka:['sultan','mhs'],hap:12},
- matcha:{n:'Matcha latte',ic:'🍵',k:'haus',j:15000,pk:70000,r:1200000,lv:5,suka:['sultan'],hap:14}};
+ mie:{n:'Indomie',ic:'🍜',k:'lapar',base:1,j:7500,pk:40000,lv:1},
+ roti:{n:'Roti bakar',ic:'🍞',k:'lapar',j:9000,pk:50000,r:300000,lv:1,suka:['bocil','mhs'],hap:14},
+ kentang:{n:'Kentang goreng',ic:'🍟',k:'lapar',j:9750,pk:55000,r:400000,lv:2,suka:['bocil','gamer'],hap:14},
+ nasgor:{n:'Nasi goreng',ic:'🍳',k:'lapar',j:11250,pk:70000,r:600000,lv:2,suka:['mhs','ojol'],hap:16},
+ seblak:{n:'Seblak',ic:'🌶️',k:'lapar',j:11250,pk:65000,r:700000,lv:3,suka:['bocil','mhs'],hap:16},
+ ayam:{n:'Ayam geprek',ic:'🍗',k:'lapar',j:13500,pk:85000,r:1000000,lv:4,suka:['ojol','gamer'],hap:18},
+ burger:{n:'Burger',ic:'🍔',k:'lapar',j:16500,pk:110000,r:1500000,lv:5,suka:['gamer','sultan'],hap:18},
+ wagyu:{n:'Rice bowl wagyu',ic:'🥩',k:'lapar',j:30000,pk:220000,r:4000000,lv:7,suka:['sultan'],hap:22},
+ esteh:{n:'Es teh',ic:'🥤',k:'haus',base:1,j:3750,pk:25000,lv:1},
+ kopi:{n:'Kopi susu',ic:'☕',k:'haus',j:6000,pk:35000,r:250000,lv:1,suka:['mhs','ojol'],hap:10},
+ soda:{n:'Soda gembira',ic:'🍹',k:'haus',j:6000,pk:35000,r:300000,lv:2,suka:['bocil'],hap:10},
+ energi:{n:'Minuman energi',ic:'🥫',k:'haus',j:7500,pk:45000,r:500000,lv:3,suka:['gamer','ojol'],hap:11},
+ boba:{n:'Boba',ic:'🧋',k:'haus',j:9000,pk:55000,r:800000,lv:3,suka:['bocil','mhs','sultan'],hap:12},
+ jus:{n:'Jus alpukat',ic:'🥑',k:'haus',j:9000,pk:55000,r:700000,lv:4,suka:['sultan','mhs'],hap:12},
+ matcha:{n:'Matcha latte',ic:'🍵',k:'haus',j:11250,pk:70000,r:1200000,lv:5,suka:['sultan'],hap:14}};
 function MN(){var v=X3();if(!v.menu||typeof v.menu!=='object')v.menu={own:{},st:{}};if(!v.menu.own)v.menu.own={};if(!v.menu.st)v.menu.st={};return v.menu}
 function mOwn(k){return MENU[k]&&(MENU[k].base||!!MN().own[k])}
 function mStok(k){var M=MENU[k];if(!M)return 0;if(M.base)return M.k==='lapar'?G.mie:G.minum;return MN().st[k]||0}
