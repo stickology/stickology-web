@@ -2531,7 +2531,7 @@ var _minute=minute;minute=function(){_minute();PEOPLE.forEach(function(p){if(p.s
 var _tick=tick;tick=function(dt){if(NET.visiting&&NET.visiting()&&G.min>22*60)G.min=12*60;_tick(dt);PEOPLE.forEach(function(p){if(p.jump>0)p.jump-=dt});FX.forEach(function(f){if(f.coin){var k=1-f.life/.9;f.cx=f.x0+(f.x-f.x0)*k;f.cz=f.z0+(f.z-f.z0)*k;f.cy=f.y0+(f.y-f.y0)*k+Math.sin(k*Math.PI)*1.2}})};
 var _nextDay=nextDay;nextDay=function(){_nextDay();rollEvent();if(G.ev)toast('📅 Hari ini: '+G.ev.n+(G.ev.d?' — '+G.ev.d:''));ui();save()};
 var _spawnThief=spawnThief;spawnThief=function(){if(G.tut&&G.tut<6)return;_spawnThief()};
-var _save=save;save=function(){if(NET.visiting&&NET.visiting())return;G.saveAt=Date.now();_save();if(NET.save)NET.save()};
+var _save=save;save=function(){if(NET.visiting&&NET.visiting())return;_save();if(NET.save)NET.save()};
 /* ---- efek malam & lampu ---- */
 function nightFx(t){var m=G.min,k=m>=18*60?Math.min(1,(m-18*60)/120):0;if(G.padam>0&&!G.bld.fas.genset)k=Math.max(k,.7);if(k<=0)return;
   ctx.fillStyle='rgba(25,30,80,'+(.36*k)+')';ctx.fillRect(0,0,W,H);ctx.save();ctx.globalCompositeOperation='lighter';
@@ -3399,12 +3399,12 @@ var JWNET=(function(){
   function aset(){return Math.round(G.uang+G.kasir+invVal()+bldVal())}
   function slim(){var o=JSON.parse(JSON.stringify(G));o.aset=aset();o.saveAt=Date.now();o.log=(o.log||[]).slice(0,15);return o}
   function board(){var a=aset();G.wk=G.wk||0;var wk=wibWeek();if(G.wk!==wk){G.wk=wk;G.wa0=a}return{nm:String(G.nama||'').slice(0,16),nw:String(G.namaW||'Warnet').slice(0,20),aset:a,wk:wk,wg:a-(G.wa0||a),lv:G.lv,lvn:lvName(),fc:uid?fcode(uid):'',on:Date.now(),at:Date.now(),baju:G.baju||'#2F6FEB',pc:Object.keys(G.pcs).length,nc:G.nc||'',bdg:G.bdg||'',frm:G.frm||'',sp:G.sp||(NET.dom&&NET.dom.sp)?1:0,tu:(NET.dom&&NET.dom.tu1)?1:0}}
-  function doSave(force){if(!db||!uid||VISIT||!G.mulai)return;if(!force&&document.hidden){dirty=true;return}var now=Date.now();if(!force&&now-lastSave<60000){dirty=true;return}if(saving){dirty=true;return}var s=slim(),k=JSON.stringify(s,function(a,b){return a==='saveAt'?undefined:b});if(!force&&k===lastSlim&&(G.wk||0)===wibWeek()){lastSave=now;dirty=false;return}saving=true;lastSave=now;dirty=false;
-    db.doc('warnet/'+uid).set(s).then(function(){saving=false;lastSlim=k},function(e){saving=false;dirty=true;if(e&&e.code==='denied')console.warn('simpan ditolak',e)});
+  function pakaiServer(d){var f=fresh(),o=Object.assign(f,d);o.bld=Object.assign(fresh().bld,d.bld||{});o.bld.fas=o.bld.fas||{};o.bld.hias=o.bld.hias||{};o.usaha=Object.assign(fresh().usaha,d.usaha||{});o.jobs=o.jobs||[];o.inv=o.inv||[];o.mouse=o.mouse||[];if(server&&NET.dom){o.ber=Math.max(o.ber||0,G.ber||0)}G=o;try{localStorage.setItem(LSK,JSON.stringify(G))}catch(e){}lastSlim=JSON.stringify(slim(),function(a,b){return a==='saveAt'?undefined:b});rebuildLayers();ui()}function tarikServer(){if(!db||!uid||VISIT||!G.mulai||saving)return;db.doc('warnet/'+uid).get().then(function(sn){var d=sn.exists?sn.data():null;if(!d||!d.mulai||(d.saveAt||0)<=(G.saveAt||0))return;var s=slim(),k=JSON.stringify(s,function(a,b){return a==='saveAt'?undefined:b});if(k!==lastSlim)return;pakaiServer(d)},function(){})}function doSave(force){if(!db||!uid||VISIT||!G.mulai)return;if(!force&&document.hidden){dirty=true;return}var now=Date.now();if(!force&&now-lastSave<60000){dirty=true;return}if(saving){dirty=true;return}var s=slim(),k=JSON.stringify(s,function(a,b){return a==='saveAt'?undefined:b});if(!force&&k===lastSlim&&(G.wk||0)===wibWeek()){lastSave=now;dirty=false;return}saving=true;lastSave=now;dirty=false;
+    function tulis(){db.doc('warnet/'+uid).set(s).then(function(){saving=false;lastSlim=k;G.saveAt=s.saveAt},function(e){saving=false;dirty=true;if(e&&e.code==='denied')console.warn('simpan ditolak',e)})}db.doc('warnet/'+uid).get().then(function(sn){var d=sn.exists?sn.data():null;if(d&&d.mulai&&(d.saveAt||0)>(G.saveAt||0)&&k===lastSlim){saving=false;pakaiServer(d);return}tulis()},function(){tulis()});
     if(now-lastBoard>60000||force){lastBoard=now;db.doc('peringkatwn/'+uid).set(board()).catch(function(){})}}
   NET.save=function(){doSave(false)};
   setInterval(function(){if(dirty)doSave(false)},5000);
-  addEventListener('pagehide',function(){doSave(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)doSave(false)});
+  addEventListener('pagehide',function(){doSave(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden){tarikServer();doSave(false)}});
   /* ---- berlian di server ---- */
   function act(a,p){return db.act('jw:'+a,p||{})}
   function onDom(d){if(!d)return;NET.dom=Object.assign(NET.dom||{},d);G.ber=+d.ber||0;if(d.sp)G.sp=1;ui()}
