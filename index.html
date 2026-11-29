@@ -2104,6 +2104,41 @@ function buildFG(){var B=G.bld,C=CAT[B.cat];LAY=2;CAST=false;var R=B.lebar?10:5;
   box(-4.82,2.94,4.47,Math.min(3.62,fx1-.38),3.18,4.49,'#7B3FB8',1);
   /* garis sudut fasad */
   box(-5.25,.58,4.35,-5.1,2.62,4.42,'#7B3FB8',1);box(fx1+.08,.58,4.35,fx1+.23,2.62,4.42,'#4FC3F7',1);
+  /* VISUAL 2.0: detail fasad, area masuk, dan finishing modern */
+  /* plint bawah bangunan + garis nat supaya massa bangunan lebih rapi */
+  box(-5.18,.08,4.26,fx1+.12,.2,4.34,'#344252');
+  box(-5.16,.2,4.27,fx1+.1,.25,4.35,'#91A0AE');
+  /* panel dinding solid di atas kaca, dibagi ritmis */
+  box(-5.12,2.34,4.27,fx1+.08,2.48,4.38,'#344252');
+  for(var px=-4.95;px<fx1;px+=2.15){
+    box(px,2.35,4.385,px+.055,2.47,4.405,'#657486');
+    box(px+.12,2.38,4.385,Math.min(px+.72,fx1-.08),2.43,4.405,'#465568');
+  }
+  /* frame kaca lebih tegas dan pembagi jendela vertikal */
+  [-3.25,-.35,2.9,6.1,8.9].forEach(function(x){if(x>-4.7&&x<fx1-.1)box(x,.78,4.29,x+.055,2.18,4.315,'#71879A')});
+  /* sill / ambang jendela bawah */
+  box(-4.82,.64,4.27,fx1-.08,.72,4.39,'#D6E0E8');
+  /* pilar sudut dengan aksen metal */
+  box(-5.24,.22,4.2,-4.98,2.58,4.43,'#263444');
+  box(-5.18,.28,4.435,-5.12,2.5,4.46,'#4FC3F7',1);
+  box(fx1-.02,.22,4.2,fx1+.22,2.58,4.43,'#263444');
+  box(fx1+.08,.28,4.435,fx1+.14,2.5,4.46,'#7B3FB8',1);
+  /* pintu masuk: ambang, kanopi pintu, dan panel pegangan */
+  box(.02,-.015,4.28,1.42,.08,4.62,'#B8C4D0');
+  box(.1,.08,4.3,1.34,.14,4.5,'#E8EEF3');
+  box(.12,2.02,4.29,1.32,2.1,4.62,'#344252');
+  box(.32,2.04,4.3,1.12,2.08,4.64,'#4FC3F7',1);
+  box(1.02,.82,4.35,1.08,1.28,4.39,'#D8E0E8');
+  /* lampu dinding kecil di kedua sisi pintu */
+  box(-.22,1.55,4.31,-.08,1.86,4.38,'#263444');
+  box(-.19,1.61,4.385,-.11,1.8,4.4,'#FFE7A3',1);
+  box(1.52,1.55,4.31,1.66,1.86,4.38,'#263444');
+  box(1.55,1.61,4.385,1.63,1.8,4.4,'#FFE7A3',1);
+  /* fasad samping diberi garis panel vertikal, tidak mengubah struktur */
+  if(B.lebar){
+    for(var sx=5.35;sx<fx1;sx+=1.25){box(sx,.22,-4.18,sx+.045,2.5,-4.12,'#8796A6')}
+    box(5.18,.2,-4.19,fx1+.08,.28,-4.1,'#344252');
+  }
 }
 function buildST(){var B=G.bld;LAY=2;CAST=false;if(!B.lt2)return;
   for(var i=0;i<10;i++){var x=1.7+i*.27,y=i*.28;box(x,0,4.4,x+.27,y+.28,5.1,'#C9CED6')}box(4.4,2.62,4.25,5.3,2.8,5.15,'#C9CED6');
@@ -2116,7 +2151,7 @@ function buildFG2(){var B=G.bld;LAY=2;CAST=false;
   cyl(-.6,0,4.7,.04,.9,6,'#3A3F46');box(-.95,.75,4.66,-.25,1.05,4.72,'#2FA36B');motor(-10,7.1,0,'#E5484D');motor(2,7.15,3.14,'#2F6FEB');motor(13.5,7.05,0,'#F2B400');box(-14.15,0,6.0,-12.25,.95,6.45,'#8C5A2B');box(-14.1,.95,6.02,-12.3,1.0,6.43,'#C98A4B');box(-14.3,.95,5.95,-12.1,1.08,6.5,'#E5484D');box(-13.8,1.0,6.1,-12.6,1.08,6.35,'#2B2F36');cyl(-13.9,1.08,6.2,.03,.22,6,'#3A3F46');cyl(-13.2,1.08,6.2,.03,.22,6,'#3A3F46');cyl(-13.2,1.08,6.2,.02,.3,6,'#3A3F46');sph(-13.2,1.42,6.2,.09,'#FFD45C',1);box(-14.0,1.1,6.46,-12.5,1.45,6.5,'#FFD45C');box(-5.2,2.12,4.94,5.2,2.16,4.96,'#3A3F46');for(var sx=-5.2;sx<=5.2;sx+=1.3)sph(sx,2.05,4.95,.07,['#FF4FD8','#FFD45C','#4FC3F7'][Math.abs(Math.round(sx))%3],1);
 }
 /* lantai 2 */
-function buildRoof(){var B=G.bld,C=CAT[B.cat];LAY=2;CAST=false;if(!B.lt2)return;var topY=lantaiY(Math.max(2,FLR)),X0=B.vip?-9.4:-5.2,X1=B.lebar?10.2:5.2;box(X0,0,-4.2,X1,topY,4.2,C.w2);for(var f=1;f<Math.max(2,FLR);f++){var y0=lantaiY(f);for(var x=X0+.6;x<X1-.5;x+=1.6){box(x-.06,y0+1.14,4.21,x+1.06,y0+2.26,4.23,'#2B2F36');box(x,y0+1.2,4.23,x+1,y0+2.2,4.25,'#BFE3F2')}box(X0-.05,y0+2.68,-4.25,X1+.05,y0+2.8,4.25,'#AEB6C1');box(X0+.05,y0+.08,4.22,X1-.05,y0+.16,4.24,['#FF4FD8','#4FC3F7','#FFD45C','#7CFF6B','#FF8A3D'][f%5],1);box(X0-.08,y0+2.8,-4.28,X1+.08,y0+2.88,4.28,'#3A3F46')}box(X1-1,topY,-.5,X1-.6,topY+1.2,-.1,'#3A3F46');sph(X1-.8,topY+1.35,-.3,.18,'#FF3B30',1)}
+function buildRoof(){var B=G.bld,C=CAT[B.cat];LAY=2;CAST=false;if(!B.lt2)return;var topY=lantaiY(Math.max(2,FLR)),X0=B.vip?-9.4:-5.2,X1=B.lebar?10.2:5.2;box(X0,0,-4.2,X1,topY,4.2,C.w2);for(var f=1;f<Math.max(2,FLR);f++){var y0=lantaiY(f);for(var x=X0+.6;x<X1-.5;x+=1.6){box(x-.06,y0+1.14,4.21,x+1.06,y0+2.26,4.23,'#2B2F36');box(x,y0+1.2,4.23,x+1,y0+2.2,4.25,'#BFE3F2');box(x+.47,y0+1.2,4.255,x+.53,y0+2.2,4.275,'#71879A');box(x-.02,y0+2.2,4.255,x+1.02,y0+2.27,4.28,'#DCE7EF')}box(X0-.05,y0+2.68,-4.25,X1+.05,y0+2.8,4.25,'#AEB6C1');box(X0+.05,y0+.08,4.22,X1-.05,y0+.16,4.24,['#FF4FD8','#4FC3F7','#FFD45C','#7CFF6B','#FF8A3D'][f%5],1);box(X0-.08,y0+2.8,-4.28,X1+.08,y0+2.88,4.28,'#3A3F46');box(X0-.02,y0+2.9,4.22,X1+.02,y0+2.96,4.3,'#667789')}box(X1-1,topY,-.5,X1-.6,topY+1.2,-.1,'#3A3F46');sph(X1-.8,topY+1.35,-.3,.18,'#FF3B30',1)}
 function buildL2BG(){var Y2=lantaiY(Math.max(2,FLR));var B=G.bld;if(!B.lt2)return;var X0=B.vip?-9.4:-5.2,X1=B.lebar?10.2:5.2;LAY=0;floorTiles(X0+.2,X1-.2,-4,4,Y2+.01,'#2E3350','#282C46');
   LAY=1;box(X0,Y2,-4.2,X1,Y2+2.6,-4,'#2B2F4A');box(X0,Y2,-4.2,X0+.2,Y2+2.6,4.2,'#262A42');
   LAY=2;box(-1.5,Y2+1.2,-3.98,2.5,Y2+2.4,-3.9,'#1B1E24');box(-1.4,Y2+1.28,-3.9,2.4,Y2+2.32,-3.89,'#7B3FB8',1);
