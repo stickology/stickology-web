@@ -2411,7 +2411,7 @@ function drawFrame(t){ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle='#A8D98A';ctx.
   var inside=[],outside=[];PEOPLE.forEach(function(p){if(!visible(p))return;(p.z>4.15?outside:inside).push(p)});
   inside.forEach(function(p){E.push({d:dot([p.x,0,p.z+(p.st==='main'?.05:0)],Fv),f:function(){person(p,t)}})});
   E.sort(function(a,b){return b.d-a.d}).forEach(function(e){e.f()});
-  if(VIEW===1){dspr('op',3.4,0,2);L(LFG)}else L(L2FG);
+  if(VIEW===1){dspr('op',3.4,0,1.2);L(LFG)}else L(L2FG);
   L(LST);
   if(G.staff.satpam){var sq=STAFFPOS.satpam,q0=ws(sq[0],0,sq[1]);ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(q0.x,q0.y,S*.28,S*.14,0,0,7);ctx.fill();dspr('st_satpam_a'+(Math.floor(t*3)%3),sq[0],0,sq[1])}
   outside.sort(function(a,b){return dot([b.x,0,b.z],Fv)-dot([a.x,0,a.z],Fv)}).forEach(function(p){person(p,t)});
