@@ -60,8 +60,8 @@ html.jw-on,html.jw-on body{overflow:hidden!important;touch-action:pan-x pan-y}
 #jw .rb small{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;background:#FFF8EA;border-radius:8px;padding:0 5px;white-space:nowrap;color:#4A3B2A}
 #jw .rb.gold{background:radial-gradient(circle at 40% 30%,#FFE58A,#F2B400)}
 #jw .dot{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:#E5484D;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
-#jw .nav{position:fixed;left:0;right:0;bottom:0;background:#FFF8EA;border-radius:24px 24px 0 0;box-shadow:0 -4px 14px rgba(90,60,20,.18);display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 8px) max(8px,env(safe-area-inset-left,0px));z-index:3}
-#jw .nav button{border:0;background:none;font:800 13px "Baloo 2",system-ui;color:#6B5A44;display:grid;justify-items:center;gap:0;position:relative;padding:2px}
+#jw .nav{position:fixed;left:0;right:0;bottom:0;touch-action:manipulation;background:#FFF8EA;border-radius:24px 24px 0 0;box-shadow:0 -4px 14px rgba(90,60,20,.18);display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 8px) max(8px,env(safe-area-inset-left,0px));z-index:3}
+#jw .nav button{border:0;background:none;font:800 13px "Baloo 2",system-ui;color:#6B5A44;display:grid;justify-items:center;gap:0;position:relative;padding:2px;touch-action:manipulation;min-height:54px}#jw .nav button:active{transform:scale(.96)}
 #jw .nav button span{font-size:30px;line-height:1.1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.12))}
 #jw .nav .dot{top:0;right:22%}
 #jw #jw-money{position:fixed;transform:translate(-50%,-100%);z-index:2;border:0;border-radius:16px;background:linear-gradient(#5ED36A,#36B44A);color:#fff;font:800 17px "Baloo 2",system-ui;padding:8px 16px;box-shadow:0 4px 0 #26903A,0 6px 12px rgba(0,0,0,.25);white-space:nowrap;animation:bob 1.2s ease-in-out infinite}
@@ -2648,7 +2648,7 @@ function jwIn(){return JW_ON&&(!JW_SITE||document.documentElement.classList.cont
 (function(){var on=jwIn;
   ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){if(on())e.preventDefault()},{passive:false})});
   document.addEventListener('touchmove',function(e){if(on()&&e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
-  var lt=0;document.addEventListener('touchend',function(e){if(!on())return;var n=Date.now(),t=e.target;if(n-lt<320&&!(t.closest&&t.closest('input,textarea,select')))e.preventDefault();lt=n},{passive:false});
+  var lt=0;document.addEventListener('touchend',function(e){if(!on())return;var n=Date.now(),t=e.target;if(n-lt<320&&!(t.closest&&t.closest('input,textarea,select,button,a')))e.preventDefault();lt=n},{passive:false});
   document.addEventListener('dblclick',function(e){if(on())e.preventDefault()},{passive:false})})();
 var VPM=null,VP0=null;function lockVP(lock){try{VPM=VPM||document.querySelector('meta[name=viewport]');if(!VPM){VPM=document.createElement('meta');VPM.name='viewport';document.head.appendChild(VPM)}if(VP0==null)VP0=VPM.getAttribute('content')||'width=device-width,initial-scale=1';
   VPM.setAttribute('content',lock?'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover':VP0)}catch(e){}}
