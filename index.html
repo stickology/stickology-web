@@ -2437,7 +2437,7 @@ function hiasHtml(){var Bd=G.bld,h='<p>Warnet cakep bikin pelanggan lebih rame. 
 function repHtml(R){return'<div class="kv"><span>Sewa PC</span><b>'+rpF(R.sewa)+'</b><span>Kantin</span><b>'+rpF(R.kantin)+'</b><span>Listrik</span><b>-'+rpF(R.listrik)+'</b><span>Internet</span><b>-'+rpF(R.inet)+'</b>'+(R.usaha?'<span>Usaha sampingan</span><b class="pos">+'+rpF(R.usaha)+'</b>':'')+(R.gaji?'<span>Gaji pegawai</span><b>-'+rpF(R.gaji)+'</b>':'')+(R.ruko?'<span>Sewa ruko</span><b>-'+rpF(R.ruko)+'</b>':'')+(R.dicuri?'<span>Dicuri maling</span><b class="neg">-'+rpF(R.dicuri)+'</b>':'')+'<span>Lain-lain</span><b>-'+rpF(R.lain)+'</b><span><b>Laba bersih</b></span><b class="'+(R.laba>=0?'pos':'neg')+'">'+(R.laba>=0?'+':'')+rpF(R.laba)+'</b>'+(R.inv!=null&&R.invv>0?'<span>Investasi hari ini</span><b class="'+(R.inv>=0?'pos':'neg')+'">'+(R.inv>=0?'+':'')+rpF(R.inv)+'</b>':'')+'<span>Pelanggan</span><b>'+R.tamu+' (kecewa '+R.kabur+')</b><span>Rating</span><b>⭐ '+R.rating.toFixed(1).replace('.',',')+'</b></div>'}
 function showReport(R){$('jw-rep-b').innerHTML='<h3>🌙 Warnet tutup</h3><p>Laporan hari ke-'+R.day+'</p>'+repHtml(R)+(R.berita?'<div class="news" style="margin-top:8px">📰 '+R.berita+'</div>':'');$('jw-rep').hidden=false;sfx('up')}
 $('jw-rep-ok').onclick=function(){$('jw-rep').hidden=true;nextDay()};
-document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.closest('[data-act],[data-tab],[data-open]');if(!b)return;audioInit();if(NET.visiting&&NET.visiting()){toast('Lagi mampir ke warnet teman. Pencet Pulang dulu ya.');return}
+document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.closest('[data-act],[data-tab],[data-open],[data-v2]');if(!b)return;audioInit();if(!b.dataset.act&&b.dataset.v2){v2Go(b.dataset.v2,b.dataset.k||'',b);return}if(NET.visiting&&NET.visiting()){toast('Lagi mampir ke warnet teman. Pencet Pulang dulu ya.');return}
   if(b.dataset.open){openSheet(b.dataset.open);return}if(b.dataset.tab){stab=b.dataset.tab;renderSheet(true);return}
   var a=b.dataset.act,g=b.dataset.arg;
   if(a==='beli'){var sl=SLOTS[+g],pp=pcPrice(sl);if(building('pc:'+g))return;if(G.uang<pp){toast('Uang tidak cukup');return}G.uang-=pp;startJob('pc:'+g,'pc',waktuBangun(pcStart(sl)),pcStart(sl),'🖥️ PC '+(+g+1)+' · '+PCLV[pcStart(sl)].n);sfx('up');logm('Beli PC '+(+g+1))}
@@ -2962,8 +2962,8 @@ var _ui2=ui;ui=function(){_ui2();try{var v=V();$('jw-b-pass').hidden=!passReady(
 /* jam: cerita, liga */
 setInterval(function(){if(!JW_ON||!G||!G.mulai)return;try{storyTick();ligaTick()}catch(e){console.warn(e)}},1000);
 /* klik */
-document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.closest&&e.target.closest('[data-v2]');if(!b)return;audioInit();if(vis()){toast('Lagi mampir ke warnet teman. Pencet Pulang dulu ya.');return}
-  var a=b.dataset.v2,k=b.dataset.k,v=V(),C,X;
+function v2Go(a,k,b){if(vis()){toast('Lagi mampir ke warnet teman. Pencet Pulang dulu ya.');return}
+  var v=V(),C,X;
   if(VISIT&&['cbeli','clv','cq','cmgr','cfix','cambil'].indexOf(a)>=0){toast('👀 Mode lihat-lihat: kota ini cuma bisa dilihat');return}if(a==='ltab'){LTAB=k}else if(a==='ktab2'){KTAB=k}else if(a==='cepat'){var jj2=G.jobs.filter(function(x){return x.k===k})[0];if(jj2){var cc2=cepatCost(jj2);if(spendBer(cc2)){jj2.left=0;jobsTick(0)}}}
   else if(a==='cbeli'){X=CAB[k];if(v.cab[k]||!X.req())return;if(G.uang<X.c){toast('Uang tidak cukup');return}G.uang-=X.c;v.cab[k]={lv:1,q:0,mgr:0,kas:0,ev:null};toast('🎉 '+X.n+' resmi buka!');logm('Buka cabang '+X.n);sfx('up')}
   else if(a==='clv'){C=v.cab[k];X=CAB[k];if(!C||C.lv>=5)return;if(G.uang<X.up[C.lv-1]){toast('Uang tidak cukup');return}G.uang-=X.up[C.lv-1];C.lv++;toast(X.n+' sekarang '+cabPcs(k)+' PC!');sfx('up')}
@@ -2988,7 +2988,7 @@ document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.c
   else if(a==='tmuse'){temaUse(k||'')}
   else if(a==='baju'){G.baju=k;applyLook();PORT={};toast('👕 Seragam diganti');sfx('pop')}
   else if(a==='cerita'){var c2=v.cer;closeSheet();if(c2.bab>=BAB.length)dialog(BAB[BAB.length-1].o);else if(babCur())dialog(babCur().i);return}
-  save();ui();renderSheet(true)});
+  save();ui();renderSheet(true)}
 /* pilih cat/lantai manual = lepas tema */
 document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.closest&&e.target.closest('[data-act="cat"],[data-act="lantai"]');if(b&&G.v2&&G.v2.tema&&!vis()){var T=TEMA[G.v2.tema],v=G.v2;if(!T||G.bld.cat!==T.cat||G.bld.lantai!==T.lt){if(T&&G.bld.cat===T.cat)G.bld.cat=v.cat0||'krem';if(T&&G.bld.lantai===T.lt)G.bld.lantai=v.lt0||'keramik';v.tema='';rebuildLayers();renderSheet(true)}}});
 
