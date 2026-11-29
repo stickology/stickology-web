@@ -2400,12 +2400,13 @@ function renderSheet(force){if(!sheet)return;var h='',t='';
   else if(sheet==='tips'){t='💡 Cara main';h='<ol><li>Pelanggan datang, daftar di kasir, lalu duduk di PC kosong.</li><li>Ketuk ikon bulat: 🍜 anter mie, 🥤 anter minum, ⚠️ hapus virus, 🔧 benerin PC, 🧽 bersihin toilet. Tiap aksi makan ⚡ energi.</li><li>Pelanggan bayar di kasir pas pulang. Ketuk tombol hijau buat ambil uangnya.</li><li>Beli PC (tanda +), upgrade PC, install game, atur tarif di Manajemen.</li><li>Di Manajemen → Pegawai: rekrut operator kasir, pelayan, teknisi, OB, dan satpam. Tab Usaha: buka konter pulsa, rental PS, laundry, dan kos-kosan di seberang warnet.</li><li>Awas maling! Kalau muncul 🚨, ketuk cepat buat nangkep. Satpam & CCTV bikin lebih aman.</li><li>Di Manajemen → Bangunan: perluasan ruko, ruang VIP, lantai 2 arena, dan fasilitas (AC, genset, CCTV, dll). Di tab Hias: cat, lantai, lampu RGB, neon.</li><li>Warnet buka 08.00–24.00. Tiap tutup ada laporan dan tagihan listrik & internet.</li><li>Geser layar buat lihat sekeliling.</li></ol>'}
   else if(sheet==='hp'){t='📱 HP';G.logSeen=G.log.length;h=topupHtml()+'<h4>👥 Langganan</h4>'+regHtml()+'<h4>Pakai berlian</h4>'+B('⚡ Isi energi penuh · 3 💎','isi','','',G.ber<3)+B('🔥 Pelanggan rame 2× (2 jam game) · 5 💎','rame','','',G.ber<5)+B('🧹 Beresin semua masalah · 4 💎','beres','','',G.ber<4)+B('💱 Tukar 1 💎 → Rp500rb','tukar','','',G.ber<1)+'<h4>Notifikasi</h4>'+(G.log.length?G.log.map(function(l){return'<div class="lg"><small>Hari '+l[0]+' · '+l[1]+'</small>'+l[2]+'</div>'}).join(''):'<p>Belum ada.</p>')}
   else if(sheet==='notif'){t='🔔 Pemberitahuan';h=notifHtml()}else if(sheet==='misi'){t='🎯 Cerita, misi & check-in';h=(typeof storyHtml==='function'?storyHtml():'')+ciHtml()+'<h4>Misi harian</h4>'+MISI.map(function(m,i){var v=Math.min(m.n,G.mis[m.k]);return'<div class="mis"><b>'+m.t+'</b><div class="bar"><i style="width:'+(v/m.n*100)+'%"></i></div><small>'+v+'/'+m.n+' · hadiah '+(m.rw.ber?m.rw.ber+' 💎':rp(m.rw.uang))+'</small>'+(G.mis.got[i]?'<i>✅ Diambil</i>':v>=m.n?B('Ambil hadiah','klaim',i,'go'):'')+'</div>'}).join('')+'<p class="note">Misi baru tiap hari (game).</p>'}
-  else if(sheet==='paket'){t='🎁 Paket';h='<div class="topup"><b>👑 Starter Pack Juragan</b><p>• Rp5 juta uang game<br>• Energi maksimal +10<br>• 2 PC langsung jadi PC Gaming<br>• Mahkota 👑 di papan peringkat<br>Cuma bisa dibeli sekali.</p>'+(G.sp?'<i>✅ Sudah dibeli</i>':B(G.ber>=SP_C?'Beli · '+SP_C+' 💎':'💎 Top up dulu (kurang '+(SP_C-G.ber)+' 💎)','sp','','go',false)+'<div style="text-align:center;font-size:13px;color:#8A7A66;margin-top:8px">Berlian kamu: '+G.ber+' 💎 · '+SP_C+' 💎 = Rp'+(SP_C*100).toLocaleString('id-ID')+'</div>')+'</div>'+(typeof kartuHtml==='function'?kartuHtml():'')+'<div class="topup"><b>🎫 Juragan Pass</b><p>Hadiah musiman 30 tingkat. Jalur premium '+(typeof PASS_C!=='undefined'?PASS_C:150)+' 💎.</p><button class="btn" data-open="pass">Buka Juragan Pass</button></div>'}
+  else if(sheet==='paket'){t='🎁 Paket';h='<div class="topup"><b>👑 Starter Pack Juragan</b><p>• Rp5 juta uang game<br>• Energi maksimal +10<br>• 2 PC langsung jadi PC Gaming<br>• Mahkota 👑 di papan peringkat<br>Cuma bisa dibeli sekali.</p>'+(G.sp?'<i>✅ Sudah dibeli</i>':B(G.ber>=SP_C?'Beli · '+SP_C+' 💎':'💎 Top up dulu (kurang '+(SP_C-G.ber)+' 💎)','sp','','go',false)+'<div style="text-align:center;font-size:13px;color:#8A7A66;margin-top:8px">Berlian kamu: '+G.ber+' 💎 · '+SP_C+' 💎 = Rp'+(SP_C*100).toLocaleString('id-ID')+'</div>')+'</div>'+(typeof kartuHtml==='function'?kartuHtml():'')+'<div class="topup"><b>🎫 Juragan Pass</b><p>Hadiah musiman 30 tingkat. Jalur premium '+(typeof PASS_C!=='undefined'?PASS_C:150)+' 💎.</p><button class="btn" data-open="pass">Buka Juragan Pass</button></div>'+'<button class="btn" data-open="gacha">🎰 Kotak Misteri · '+GACHA_HARGA+' 💎/putaran</button>'}
   else if(sheet==='inv'){t='📈 Investasi';h=invHtml()}
   else if(typeof V2SHEET!=='undefined'&&V2SHEET[sheet]){var r2=V2SHEET[sheet]();t=r2[0];h=r2[1]}
   else if(sheet==='akun'){t='👤 Akun';h=(NET.akunHtml?NET.akunHtml():'')+(NET.topHistHtml?NET.topHistHtml():'')+'<div class="topup"><b>Kenapa masuk pakai Google?</b><p>• Progres warnet aman walau ganti HP atau hapus data browser<br>• Berlian & Starter Pack ikut ke akun kamu<br>• Bisa lanjut main di HP atau laptop lain</p></div>'}
   else if(sheet==='share'){t='📸 Pamer warnet';h=NET.shareHtml?NET.shareHtml(force):'<p>Belum bisa.</p>'}
   else if(sheet==='kampung'){t='🏆 Peringkat & teman';h=NET.kampungHtml?NET.kampungHtml():'<p>Kampung butuh sambungan ke server.</p>'}
+else if(sheet==='gacha'){t='🎰 Kotak Misteri';h=gachaHtml()}
   $('jw-sh-t').textContent=t;var b=$('jw-sh-b');if(!force&&document.activeElement&&document.activeElement.tagName==='INPUT'&&b.contains(document.activeElement))return;if(force||b._h!==h){b._h=h;b.innerHTML=h}}
 function invHtml(){var h='';var iv=invVal(),md=invModal(),pl=iv-md;h='<div class="tiles"><div><b>'+rp(iv)+'</b><small>nilai investasi</small></div><div class="'+(pl>=0?'pos':'neg')+'"><b>'+(pl>=0?'+':'')+rp(pl)+'</b><small>untung/rugi</small></div><div><b>'+rp(G.uang)+'</b><small>uang kas</small></div></div>';
     h+='<p>Harga berubah tiap warnet tutup (sekali sehari). Persen = perubahan dari kemarin.</p>'+(G.berita?'<div class="news">📰 '+G.berita+'</div>':'');
@@ -2462,7 +2463,8 @@ document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.c
   else if(a==='buka'){var Ux=USAHA[g];if(G.usaha[g]||building(g))return;if(G.uang<Ux.c){toast('Uang tidak cukup');return}G.uang-=Ux.c;startJob(g,'u',waktuBangun(1),1)}
   else if(a==='uup'){var U2=G.usaha[g],Uy=USAHA[g];if(!U2||U2.lv>=5||building(g))return;var cu=Uy.up[U2.lv-1];if(G.uang<cu){toast('Uang tidak cukup');return}G.uang-=cu;startJob(g,'u',waktuBangun(U2.lv+1),U2.lv+1)}
   else if(a==='uambil'){var U3=G.usaha[g];if(!U3)return;var v3=Math.round(U3.kas);G.uang+=v3;U3.kas=0;sfx('coin2')}
-  else if(a==='tukar'){if(!spendBer(1))return;G.uang+=375000;toast('+Rp375rb')}
+  else if(a==='gacha'){if(!spendBer(GACHA_HARGA,'gacha'))return;var p=gachaRoll();var txt=giveRw(p.rw,'gacha');G.gachaN=(G.gachaN||0)+1;G.gachaLast={t:p.rw.dk?p.t:txt,rare:p.rare};save();toast('🎰 '+(p.rare==='epic'?'🌟 EPIC! ':p.rare==='rare'?'✨ Langka! ':'')+txt);renderSheet(true)}
+else if(a==='tukar'){if(!spendBer(1))return;G.uang+=375000;toast('+Rp375rb')}
   else if(a==='snd'){G.snd=G.snd?0:1}else if(a==='mus'){G.mus=G.mus?0:1}
   else if(a==='tips'){openSheet('tips');return}
   else if(a==='reset'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Yakin? Ketuk lagi buat mulai ulang';return}G=fresh();PEOPLE=[];ICONS=[];STAFFMV={};OCC={};BUBS=[];VIEW=1;rebuildLayers();closeSheet();toast('Mulai dari awal!')}
@@ -2642,6 +2644,28 @@ function giveRw(rw,src){var t=[];if(!rw)return'';if(rw.u){G.uang+=rw.u;t.push('+
   if(rw.dk){var o=V().dk.own;o[rw.dk]=(o[rw.dk]||0)+1;t.push(DEKOR[rw.dk].ic+' '+DEKOR[rw.dk].n)}if(rw.tm){V().temaOwn[rw.tm]=1;t.push('🎨 Tema '+TEMA[rw.tm].n)}if(rw.bj&&V().bj.indexOf(rw.bj)<0){V().bj.push(rw.bj);t.push('👕 Seragam '+SERAGAM[rw.bj].n)}return t.join(' · ')}
 function rwTxt(rw){var t=[];if(rw.u)t.push(rp(rw.u));if(rw.b)t.push(rw.b+' 💎');if(rw.e)t.push('⚡ Energi');if(rw.r)t.push('🔥 Rame 2×');if(rw.dk)t.push(DEKOR[rw.dk].ic+' '+DEKOR[rw.dk].n);if(rw.tm)t.push('🎨 '+TEMA[rw.tm].n);if(rw.bj)t.push('👕 '+SERAGAM[rw.bj].n);return t.join(' + ')}
 
+/* ===== GACHA / KOTAK MISTERI (10 diamond per putaran, tanpa hadiah diamond) ===== */
+var GACHA_HARGA=10;
+var GACHA_BIASA=['bangku','lampu','beanbag','gerobak','papan'];
+var GACHA_SPESIAL=['naga','mobil','pialae','pialap','pialab'];
+function gachaRoll(){var r=Math.random(),p;
+if(r<0.20)p={rw:{u:250000},t:'💰 Rp250rb',rare:'common'};
+else if(r<0.40)p={rw:{u:500000},t:'💰 Rp500rb',rare:'common'};
+else if(r<0.50)p={rw:{u:750000},t:'💰 Rp750rb',rare:'common'};
+else if(r<0.60)p={rw:{u:1500000},t:'💰 Rp1,5jt',rare:'rare'};
+else if(r<0.68)p={rw:{r:1},t:'🔥 Pelanggan rame 2 jam',rare:'rare'};
+else if(r<0.75)p={rw:{e:1},t:'⚡ Energi penuh',rare:'rare'};
+else if(r<0.85)p={rw:{dk:GACHA_BIASA[Math.floor(Math.random()*GACHA_BIASA.length)]},t:'',rare:'rare'};
+else if(r<0.94)p={rw:{dk:GACHA_SPESIAL[Math.floor(Math.random()*GACHA_SPESIAL.length)]},t:'',rare:'epic'};
+else p={rw:{u:5000000},t:'💰 Rp5jt',rare:'epic'};
+if(p.rw.dk){var d=DEKOR[p.rw.dk];p.t=d.ic+' '+d.n+' (dekorasi '+(p.rare==='epic'?'EPIC':'langka')+')'}
+return p}
+function gachaHtml(){var last=G.gachaLast||null,h='<p class="note">🎰 <b>Kotak Misteri</b> — 1 putaran = <b>'+GACHA_HARGA+' 💎</b>. Hadiah acak, tanpa diamond. Peluang: biasa 50% · langka 35% · EPIC 15%.</p>';
+if(last)h+='<div class="topup" style="text-align:center"><b style="font-size:18px">'+(last.rare==='epic'?'🌟 EPIC! ':last.rare==='rare'?'✨ Langka! ':'🎁 ')+esc(last.t)+'</b><p>Putaran ke-'+(G.gachaN||0)+'</p></div>';
+h+='<p class="note">Hadiah mungkin: koin, energi penuh, boost pelanggan rame 2 jam, dekorasi biasa, sampai dekorasi EPIC (🐉 Patung naga emas, 🏎️ Mobil sport, 🏆🥈🥉 Piala liga) yang tidak dijual di toko.</p>';
+h+=B('🎰 Putar 1× · '+GACHA_HARGA+' 💎','gacha','','',G.ber<GACHA_HARGA);
+h+='<p class="note">Saldo diamond: <b>'+(G.ber||0)+' 💎</b> · Total putaran: '+(G.gachaN||0)+'</p>';
+return h}
 /* ===== DIALOG + POTRET KARAKTER ===== */
 var CHAR={darto:{n:'Om Darto',o:{baju:'#8B5A2B',celana:'#3A3F46',kulit:SKIN[1],rambut:'#8C8C8C',topi:'#5A4632'},kumis:1},
   reza:{n:'Bang Reza',o:{baju:'#E5484D',celana:'#1B1B1B',kulit:SKIN[0],rambut:'#1B1B1B',kacamata:1}},
