@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Stickology: konten edukasi sains dipandu stickman bertopi biru. Masuk ke Kampung Stickman, bikin stickman-mu, dan main bareng.">
-<title>Stickology</title>
+<meta name="description" content="Game simulator warnet 3D. Gratis, langsung main di browser tanpa download, bisa bareng teman.">
+<title>Juragan Warnet · Stickology</title>
 <script>if(location.hostname==='juraganlaundry.stickology.xyz')location.replace('/juragan-laundry.html');</script>
    <script>if(location.hostname==='angkringan.stickology.xyz')location.replace('/angkringan.html');</script>
-<meta name="description" content="Konten edukasi sains berbahasa Indonesia bareng stickman bertopi biru. Plus game Juragan Warnet.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Stickology">
-<meta property="og:title" content="Stickology · Ide besar, garis sederhana">
-<meta property="og:description" content="Konten edukasi sains berbahasa Indonesia bareng stickman bertopi biru. Plus game Juragan Warnet.">
-<meta property="og:url" content="https://stickology.xyz/">
-<meta property="og:image" content="https://stickology.xyz/og-stickology.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stickology · Ide besar, garis sederhana"><meta name="twitter:image" content="https://stickology.xyz/og-stickology.jpg">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-stickology.png"><link rel="apple-touch-icon" href="/icon-stickology-apple.png">
-<link rel="manifest" href="/manifest-stickology.webmanifest"><meta name="theme-color" content="#2F6FEB">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Stickology">
+<meta name="description" content="Game simulator warnet 3D. Gratis, langsung main di browser tanpa download, bisa bareng teman.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Juragan Warnet">
+<meta property="og:title" content="Juragan Warnet · Bangun warnet jadi arena e-sport">
+<meta property="og:description" content="Game simulator warnet 3D. Gratis, langsung main di browser tanpa download, bisa bareng teman.">
+<meta property="og:url" content="https://juraganwarnet.stickology.xyz/">
+<meta property="og:image" content="https://juraganwarnet.stickology.xyz/og-warnet.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Juragan Warnet · Bangun warnet jadi arena e-sport"><meta name="twitter:image" content="https://juraganwarnet.stickology.xyz/og-warnet.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-warnet.png"><link rel="apple-touch-icon" href="/icon-warnet-apple.png">
+<link rel="manifest" href="/manifest-warnet.webmanifest"><meta name="theme-color" content="#2FA36B">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Juragan Warnet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&family=Patrick+Hand&display=swap">
 <style>
@@ -1925,30 +1925,51 @@ function flat(pts,c,em){var L0=LAY;face(pts,c,em);LAY=L0}
 
 /* ===== model 3D ===== */
 var SKIN=['#F3C9A3','#E2AE84','#C98E66','#A8714E'];
-function chibi(o,pose){/* pose: 'stand'|'sit' ; depan = +z */
+function chibi(o,pose,anim){/* model karakter low-poly modern: proporsi lebih rapi, detail wajah & pakaian */
+  anim=anim||0;var swing=[-.22,0,.22][anim%3];
   var sc=o.s||1;grp({s:sc},function(){
-  var P=o.celana,B=o.baju,K=o.kulit;
+  var P=o.celana||'#303846',B=o.baju||'#2F6FEB',K=o.kulit||SKIN[0],shoe=o.sepatu||'#252A33',hy=pose==='sit'?1.18:1.12;
+  /* kaki dan sepatu */
   if(pose==='sit'){
-    box(-.17,.42,-.05,-.02,.52,.4,P);box(.02,.42,-.05,.17,.52,.4,P);box(-.17,.05,.32,-.02,.45,.42,P);box(.02,.05,.32,.17,.45,.42,P);box(-.18,0,.3,-.01,.07,.5,'#3A3F46');box(.01,0,.3,.18,.07,.5,'#3A3F46');
-    cyl(0,.5,0,.2,.4,10,B,'y',B,.17);
-    [-1,1].forEach(function(k){grp({x:k*.22,y:.82,z:.02,rx:1.15},function(){cyl(0,-.3,0,.06,.3,8,B,'y');sph(0,-.33,0,.065,K)})});
-    var hy=1.18;
+    box(-.18,.42,-.05,-.025,.53,.4,P);box(.025,.42,-.05,.18,.53,.4,P);
+    box(-.18,.04,.31,-.025,.44,.43,P);box(.025,.04,.31,.18,.44,.43,P);
+    box(-.19,0,.29,-.015,.09,.52,shoe);box(.015,0,.29,.19,.09,.52,shoe);
+    cyl(0,.5,0,.205,.39,10,B,'y',B,.17);
+    [-1,1].forEach(function(k){grp({x:k*.225,y:.82,z:.025,rx:1.15+(k*swing)},function(){cyl(0,-.29,0,.065,.29,8,B,'y');sph(0,-.32,0,.07,K)})});
   }else{
-    cyl(-.09,0,0,.07,.38,8,P,'y');cyl(.09,0,0,.07,.38,8,P,'y');box(-.17,0,-.05,-.02,.07,.14,'#3A3F46');box(.02,0,-.05,.17,.07,.14,'#3A3F46');
-    cyl(0,.36,0,.2,.42,10,B,'y',B,.17);
-    [-1,1].forEach(function(k){grp({x:k*.22,y:.74,z:0,rz:k*.18},function(){cyl(0,-.32,0,.06,.32,8,B,'y');sph(0,-.36,0,.065,K)})});
-    var hy=1.1;
+    [-1,1].forEach(function(k){grp({x:k*.09,y:.02,z:0,rz:k*swing},function(){cyl(0,-.19,0,.075,.43,8,P,'y');box(-.09,-.39,-.08,.09,-.29,.18,shoe)})});
+    box(-.17,.08,-.045,-.02,.14,.12,'#59616C');box(.02,.08,-.045,.17,.14,.12,'#59616C');
+    cyl(0,.4,0,.21,.46,10,B,'y',B,.18);
+    /* kerah, list baju, saku */
+    box(-.09,.78,.155,.09,.84,.19,'#F3F5F8');box(-.025,.48,.178,.025,.79,.19,'#D7E0EA');
+    box(.075,.55,.177,.145,.7,.19,o.saku||'#DCE7F2');
+    [-1,1].forEach(function(k){grp({x:k*.235,y:.78,z:0,rz:k*(.15+swing)},function(){cyl(0,-.32,0,.068,.32,8,B,'y');sph(0,-.36,0,.07,K)})});
+    /* manset */
+    box(-.31,.38,-.035,-.19,.47,.04,o.manset||B);box(.19,.38,-.035,.31,.47,.04,o.manset||B);
   }
-  sph(0,hy,0,.31,K,1.0);
-  box(-.13,hy-.02,.285,-.07,hy+.06,.31,'#1B1B22');box(.07,hy-.02,.285,.13,hy+.06,.31,'#1B1B22');
-  box(-.22,hy-.1,.255,-.15,hy-.06,.27,'#F2A0A0');box(.15,hy-.1,.255,.22,hy-.06,.27,'#F2A0A0');
-  if(o.helm){sph(0,hy+.04,-.02,.34,o.helm,.95,hy+.13);box(-.24,hy+.11,.18,.24,hy+.15,.33,'#2B2B30')}
-  else if(o.topi){sph(0,hy+.08,0,.325,o.topi,.8,hy+.08);box(-.2,hy+.1,.18,.2,hy+.13,.46,o.topi)}
-  else{sph(0,hy+.07,-.03,.33,o.rambut,.9,hy+.05)}
-  if(o.kacamata){box(-.2,hy+.0,.3,.2,hy+.08,.33,'#111')}
-  if(o.headset){box(-.36,hy-.06,-.06,-.3,hy+.12,.08,'#222');box(.3,hy-.06,-.06,.36,hy+.12,.08,'#222');box(-.33,hy+.3,-.05,.33,hy+.36,.05,'#222')}
-  if(o.tas&&pose!=='sit')box(-.16,.45,-.32,.16,.8,-.18,o.tas);
-  })}
+  /* leher dan kepala */
+  cyl(0,.84,0,.09,.16,8,K,'y');sph(0,hy,0,.305,K,1.04);
+  /* telinga */
+  sph(-.305,hy-.035,0,.075,K);sph(.305,hy-.035,0,.075,K);
+  /* mata, alis, hidung, senyum */
+  sph(-.105,hy+.005,.273,.035,'#20242B');sph(.105,hy+.005,.273,.035,'#20242B');
+  sph(-.115,hy+.018,.301,.012,'#FFFFFF');sph(.095,hy+.018,.301,.012,'#FFFFFF');
+  box(-.17,hy+.075,.27,-.045,hy+.095,.29,o.rambut||'#2B1B0E');box(.045,hy+.075,.27,.17,hy+.095,.29,o.rambut||'#2B1B0E');
+  sph(0,hy-.09,.296,.022,'#B87565');box(-.055,hy-.17,.28,.055,hy-.155,.295,'#7C4541');
+  /* rambut dengan beberapa siluet */
+  var hair=o.rambut||'#2B1B0E';
+  if(o.helm){sph(0,hy+.065,-.015,.335,o.helm,.92,hy+.12);box(-.27,hy+.08,.16,.27,hy+.13,.34,o.helm);box(-.23,hy+.02,.285,.23,hy+.055,.35,'#303846')}
+  else if(o.topi){sph(0,hy+.08,0,.325,o.topi,.8,hy+.08);box(-.23,hy+.105,.17,.23,hy+.145,.39,o.topi);box(-.18,hy+.04,.26,.18,hy+.07,.37,'#303846')}
+  else if(o.gayaRambut===1){sph(0,hy+.075,-.035,.33,hair,.9,hy+.05);box(-.29,hy-.02,.08,-.23,hy+.23,.2,hair);box(.23,hy-.02,.08,.29,hy+.23,.2,hair);box(-.24,hy+.12,.19,.12,hy+.22,.31,hair)}
+  else if(o.gayaRambut===2){sph(0,hy+.09,-.02,.32,hair,.9,hy+.07);sph(-.17,hy+.18,.12,.17,hair);sph(.12,hy+.2,.1,.18,hair);box(-.29,hy-.02,.08,-.23,hy+.18,.18,hair)}
+  else{sph(0,hy+.075,-.03,.33,hair,.9,hy+.05);box(-.24,hy+.08,.17,.02,hy+.19,.29,hair)}
+  if(o.kacamata){box(-.22,hy-.005,.295,-.015,hy+.075,.33,'#18212D');box(.015,hy-.005,.295,.22,hy+.075,.33,'#18212D');box(-.02,hy+.02,.31,.02,hy+.045,.34,'#18212D')}
+  if(o.headset){box(-.365,hy-.06,-.06,-.305,hy+.16,.09,'#202631');box(.305,hy-.06,-.06,.365,hy+.16,.09,'#202631');box(-.33,hy+.29,-.06,.33,hy+.35,.06,'#202631');sph(-.33,hy-.01,.02,.075,'#4FC3F7');sph(.33,hy-.01,.02,.075,'#4FC3F7')}
+  if(o.tas&&pose!=='sit'){box(-.19,.48,-.31,.19,.84,-.16,o.tas);box(-.16,.8,-.29,.16,.87,-.18,'#4A5665')}
+  if(o.nameTag&&pose!=='sit'){box(-.08,.66,.19,.08,.73,.205,'#F7F7F2')}
+  if(o.apron){box(-.17,.25,.18,.17,.72,.205,o.apron);box(-.12,.34,.207,.12,.47,.22,'#F5F0E8')}
+  });
+}
 var TIPE={
  bocil:{n:'Bocil',s:.82,baju:['#FF7A59','#5BC0FF','#FFD45C'],celana:'#2F4B8A',topi:'#E5484D',game:['ff','ml'],jam:[1,2],minLv:1},
  mhs:{n:'Mahasiswa',s:1,baju:['#FFFFFF','#BFD7EE'],celana:'#3A3F46',kacamata:1,tas:'#2F6FEB',game:['web'],jam:[1,3],minLv:1},
@@ -1957,7 +1978,7 @@ var TIPE={
  maling:{n:'Orang mencurigakan',s:1,baju:['#2B2B30','#3A3550'],celana:'#1B1B1B',topi:'#111',kacamata:1,game:['web','ff','ml'],jam:[1,1],minLv:1},
  sultan:{n:'Sultan',s:1,baju:['#F2C230'],celana:'#FFFFFF',kacamata:1,game:['dota','pb'],jam:[3,5],minLv:3},preman:{n:'Preman',s:1.08,baju:['#1B1B1B','#3A3550','#2B2B30'],celana:'#1B1B1B',topi:'#111',kacamata:1,game:['web'],jam:[12,21],minLv:0}};
 var RAMBUT=['#2B1B0E','#1B1B1B','#5A3A22'];
-function outfit(t,i){var T=TIPE[t];return{s:T.s,baju:T.baju[i%T.baju.length],celana:T.celana,kulit:SKIN[i%4],rambut:RAMBUT[i%3],topi:T.topi,helm:T.helm,kacamata:T.kacamata,headset:T.headset,tas:T.tas}}
+function outfit(t,i){var T=TIPE[t];return{s:T.s,baju:T.baju[i%T.baju.length],celana:T.celana,kulit:SKIN[(i+(t==='maling'?2:0))%4],rambut:RAMBUT[(i+1)%RAMBUT.length],topi:T.topi,helm:T.helm,kacamata:T.kacamata,headset:T.headset,tas:T.tas,gayaRambut:i%3,sepatu:['#252A33','#39485B','#5A4638'][i%3],nameTag:t==='gamer'||t==='sultan'}}
 /* meja PC: monitor ke arah -z lokal, kursi di +z */
 var PCLV=[null,{n:'PC Bekas',mon:'#D9D2C4',crt:1,kursi:'#8C6A48',m:1,vir:.05,rus:.012},{n:'PC Standar',mon:'#2B2F36',kursi:'#2F6FEB',m:1.2,vir:.035,rus:.008},{n:'PC Gaming',mon:'#1B1E24',kursi:'#E5484D',rgb:1,m:1.5,vir:.02,rus:.005},{n:'PC Sultan',mon:'#1B1E24',kursi:'#F2C230',rgb:1,dual:1,m:2,vir:.012,rus:.003},{n:'PC Streamer',mon:'#1B1E24',kursi:'#7B3FB8',rgb:1,dual:1,cam:1,m:2.5,vir:.008,rus:.002},{n:'PC Pro Player',mon:'#14171C',kursi:'#2FA36B',rgb:1,wide:1,m:3,vir:.006,rus:.0015},{n:'PC RTX Monster',mon:'#14171C',kursi:'#E5484D',rgb:1,wide:1,cool:1,m:3.6,vir:.004,rus:.001},{n:'PC Sultan Ultra',mon:'#14171C',kursi:'#F2C230',rgb:1,tri:1,cool:1,gold:1,m:4.5,vir:.003,rus:.0007}];
 function pcModel(lv){var L=PCLV[lv];
@@ -1974,7 +1995,7 @@ function pcModel(lv){var L=PCLV[lv];
   grp({z:.78},function(){cyl(0,0,0,.24,.04,6,'#2B2F36');cyl(0,.04,0,.035,.3,6,'#7D8794');box(-.22,.34,-.2,.22,.42,.2,L.kursi);box(-.22,.42,.16,.22,lv>=3?1.05:.9,.22,L.kursi);if(lv>=5){box(-.24,.4,-.2,-.2,.62,.18,L.kursi);box(.2,.4,-.2,.24,.62,.18,L.kursi)}if(lv>=3)box(-.08,.9,.15,.08,1.0,.16,'#1B1E24')})}
 function operator(){chibi({baju:'#2F6FEB',celana:'#1B2433',kulit:SKIN[0],rambut:'#1B1B1B',topi:'#F28C28'},'stand')}
 
-var STAFF_LOOK={kasir:null,pelayan:{baju:'#FFFFFF',celana:'#3A3F46',kulit:SKIN[2],rambut:'#1B1B1B',topi:'#E5484D'},teknisi:{baju:'#3A3F46',celana:'#2F4B8A',kulit:SKIN[0],rambut:'#1B1B1B',topi:'#2F6FEB'},ob:{baju:'#2FA36B',celana:'#2B2B30',kulit:SKIN[3],rambut:'#1B1B1B',topi:'#2FA36B'},satpam:{baju:'#2B3A67',celana:'#1B2433',kulit:SKIN[1],rambut:'#1B1B1B',topi:'#1B1B1B',kacamata:1}};
+var STAFF_LOOK={kasir:null,pelayan:{baju:'#FFFFFF',celana:'#3A3F46',kulit:SKIN[2],rambut:'#1B1B1B',topi:'#E5484D',apron:'#C96A4A'},teknisi:{baju:'#3A3F46',celana:'#2F4B8A',kulit:SKIN[0],rambut:'#1B1B1B',topi:'#2F6FEB'},ob:{baju:'#2FA36B',celana:'#2B2B30',kulit:SKIN[3],rambut:'#1B1B1B',topi:'#2FA36B',apron:'#1B6B4A'},satpam:{baju:'#2B3A67',celana:'#1B2433',kulit:SKIN[1],rambut:'#1B1B1B',topi:'#1B1B1B',kacamata:1}};
 function usahaModel(k,lv){
   if(k==='rumah'){var s=.85+lv*.07;box(-1.5*s,0,-1.4*s,1.5*s,1.5+lv*.28,1.4*s,lv>=4?'#FFE9B8':'#F6D7AF');box(-1.7*s,1.5+lv*.28,-1.6*s,1.7*s,1.75+lv*.28,1.6*s,lv>=3?'#8A5A2B':'#C96A4A');box(-1*s,1.75+lv*.28,-1.1*s,1*s,2.35+lv*.28,1.1*s,lv>=5?'#FFD76A':'#B07A3A');box(-.55,0,-1.48*s,.55,1.1,-1.4*s,'#6B4423');box(-1.2*s,.7,-1.44*s,-.6*s,1.3,-1.4*s,lv>=5?'#FFD76A':'#7FB7E8');box(.6*s,.7,-1.44*s,1.2*s,1.3,-1.4*s,lv>=5?'#FFD76A':'#7FB7E8');if(lv>=2){box(-1.7*s,0,-2.3*s,1.7*s,.35,-1.5*s,'#5FAE57');box(-.4,0,-3*s,.4,.06,-2.3*s,'#E4DCCB')}if(lv>=3){sph(-1.4*s,.75,-1.9*s,.4,'#3E7C4F');sph(1.4*s,.75,-1.9*s,.4,'#3E7C4F');cyl(0,0,-2.6*s,.06,1.1,6,'#3A3F46');sph(0,1.25,-2.6*s,.28,'#FFD76A')}if(lv>=4){box(-1.7*s,0,-3.1*s,-.4*s,.12,-1.8*s,'#FFE9B8');box(-1.5*s,.12,-3*s,-.6*s,.3,-1.9*s,'#4FC3F7')}if(lv>=5){box(-1.5*s,2.35+lv*.28,-1.4*s,1.5*s,3.05+lv*.28,1.4*s,'#FFE9B8');box(-1.7*s,3.05+lv*.28,-1.6*s,1.7*s,3.2+lv*.28,1.6*s,'#FFD76A')}}else if(k==='kos'){var fl=lv;for(var f=0;f<fl;f++){var y=f*1.6;box(-3,y,-2,3,y+1.6,2,f%2?'#F6D7AF':'#FBE3C4');for(var i=0;i<4;i++){var x=-2.6+i*1.45;box(x,y+.05,1.99,x+.55,y+1.25,2.02,'#A87A4C');box(x+.7,y+.6,1.99,x+1.2,y+1.15,2.02,'#BFE3F2')}box(-3.1,y+1.6,-2.1,3.1,y+1.68,2.3,'#D8CFBC')}
     box(3,0,-1.5,3.6,fl*1.6,1.5,'#C9CED6');box(-3.3,fl*1.6,-2.3,3.3,fl*1.6+.25,2.3,'#C96A4A');box(-3.1,.0,2,3.1,.05,2.6,'#D8CFBC');if(lv>=3){box(-1,fl*1.6+.25,-1,1,fl*1.6+.9,1,'#4FA3D9')}
@@ -2068,6 +2089,21 @@ function buildFG(){var B=G.bld,C=CAT[B.cat];LAY=2;CAST=false;var R=B.lebar?10:5;
   box(2.2,0,2.5,4.6,.95,3.2,'#3E6FB0');box(2.15,.95,2.45,4.65,1.02,3.25,'#FFF4E0');
   box(2.6,1.02,2.75,3.2,1.06,3.05,'#2B2F36');box(2.62,1.06,2.9,3.18,1.45,2.95,'#1B1E24');
   box(3.9,1.02,2.6,4.3,1.14,2.95,'#F5C542');box(3.5,1.02,2.6,3.75,1.3,2.8,'#2FA36B');
+  /* fasad modern: frame aluminium, kaca etalase, kanopi dan papan nama */
+  var fx1=B.lebar?10:5;
+  [-4.85,-1.65,1.55,4.8].forEach(function(x){if(x<fx1)box(x, .58,4.22,x+.12,2.48,4.34,'#596575')});
+  [[-4.7,-1.8],[-1.5,.02],[1.48,4.65]].forEach(function(a){var x0=a[0],x1=Math.min(a[1],fx1-.2);if(x1>x0){box(x0,.72,4.235,x1,2.32,4.255,'#9ED8E8');box(x0,.72,4.258,x1,.82,4.28,'#EAF7FA');box(x0,2.22,4.258,x1,2.32,4.28,'#EAF7FA');box((x0+x1)/2-.035,.82,4.26,(x0+x1)/2+.035,2.22,4.29,'#667789')}});
+  /* pintu kaca tetap di tengah, diberi pegangan */
+  box(.18,.12,4.24,.27,1.95,4.29,'#BFEAF3');box(1.12,.12,4.24,1.22,1.95,4.29,'#BFEAF3');
+  cyl(.98,.92,4.34,.025,.34,8,'#D8E0E8','y');
+  /* kanopi tipis dan lis neon */
+  box(-5.25,2.62,4.12,fx1+.25,2.78,4.72,'#303A4A');
+  box(-5.2,2.63,4.68,fx1+.2,2.7,4.74,'#4FC3F7',1);
+  box(-5.15,2.78,4.2,fx1+.15,3.38,4.42,'#202A3A');
+  box(-4.9,2.9,4.43,Math.min(3.7,fx1-.3),3.25,4.46,'#F5F7FC');
+  box(-4.82,2.94,4.47,Math.min(3.62,fx1-.38),3.18,4.49,'#7B3FB8',1);
+  /* garis sudut fasad */
+  box(-5.25,.58,4.35,-5.1,2.62,4.42,'#7B3FB8',1);box(fx1+.08,.58,4.35,fx1+.23,2.62,4.42,'#4FC3F7',1);
 }
 function buildST(){var B=G.bld;LAY=2;CAST=false;if(!B.lt2)return;
   for(var i=0;i<10;i++){var x=1.7+i*.27,y=i*.28;box(x,0,4.4,x+.27,y+.28,5.1,'#C9CED6')}box(4.4,2.62,4.25,5.3,2.8,5.15,'#C9CED6');
@@ -2119,12 +2155,62 @@ function dspr(key,x,y,z,a){var s=SPR[key];if(!s)return;var p=ws(x,y,z);if(a!=nul
 var DIRS=[0,Math.PI/2,Math.PI,-Math.PI/2];
 var LBG,LFG,LFG2,LST,LROOF,L2BG,L2FG;
 function rebuildLayers(){LBG=layer(buildBG,true);LFG=layer(buildFG,false);LFG2=layer(buildFG2,false);LST=layer(buildST,false);LROOF=layer(buildRoof,false);L2BG=layer(buildL2BG,false);L2FG=layer(buildL2FG,false)}
+/* ===== RENOVASI TAHAP 2: arsitektur, zoning interior, dan detail low-poly ===== */
+(function(){
+  var _bg=buildBG,_fg=buildFG,_st=buildST,_roof=buildRoof,_l2bg=buildL2BG,_l2fg=buildL2FG;
+  /* Garis lantai dan jalur sirkulasi: menjaga jalur pelanggan tetap terbaca. */
+  buildBG=function(){_bg();var B=G.bld,R=B.lebar?10:5;LAY=2;CAST=false;
+    /* jalur utama dari pintu ke kasir */
+    box(-.12,.018,1.55,.12,.035,3.65,'#D8E3EA');
+    box(-.12,.019,1.55,.12,.04,1.72,'#B7C7D3');
+    /* garis pembatas zona PC, bukan penghalang fisik */
+    [-5.05,1.55,R-.12].forEach(function(x){box(x,.022,-3.95,x+.035,.045,1.45,'#8C9AA8')});
+    /* kolom sudut dan lis bawah memberi struktur bangunan lebih rapi */
+    [-5.12,R-.18].forEach(function(x){box(x,.02,-4.05,x+.16,2.58,-3.91,'#657487');box(x,.02,3.88,x+.16,2.58,4.02,'#657487')});
+    /* titik pencahayaan plafon */
+    [-3.6,-1.0,1.8,4.2].forEach(function(x){if(x<R-.3)box(x,2.48,-1.8,x+.72,2.53,-1.55,'#F5F7FC',1)});
+  };
+  /* Fasad: bingkai jendela berulang, panel lantai, dan papan nama lebih terbaca. */
+  buildFG=function(){_fg();var B=G.bld,R=B.lebar?10:5;LAY=2;CAST=false;
+    box(-5.22,2.78,4.42,R+.22,2.86,4.48,'#182536');
+    box(-4.75,2.91,4.49,Math.min(3.45,R-.35),3.12,4.53,'#F4F7FB');
+    box(-4.62,2.95,4.54,Math.min(3.32,R-.48),3.07,4.56,'#253B55');
+    /* lampu dinding kiri-kanan pintu */
+    box(-.32,1.15,4.35,-.22,1.48,4.39,'#FFD76A',1);box(1.55,1.15,4.35,1.65,1.48,4.39,'#FFD76A',1);
+    /* panel batu/metal di kaki fasad */
+    box(-5.18,.08,4.25,R+.18,.2,4.34,'#465365');
+  };
+  /* Tangga dengan railing dan landing yang lebih aman secara visual. */
+  buildST=function(){_st();if(!G.bld.lt2)return;LAY=2;CAST=false;
+    cyl(1.62,0,4.48,.045,2.75,8,'#687789');cyl(4.55,0,4.48,.045,2.75,8,'#687789');
+    for(var i=0;i<6;i++){var y=.48+i*.36;box(1.64,y,4.46,4.54,y+.045,4.51,'#9BA9B8')}
+    box(1.55,2.65,4.35,4.65,2.73,4.58,'#657487');
+  };
+  /* Lantai atas: strip lampu, panel dinding, dan pembatas kaca. */
+  buildL2BG=function(){_l2bg();if(!G.bld.lt2)return;var Y=lantaiY(Math.max(2,FLR)),X0=G.bld.vip?-9.4:-5.2,X1=G.bld.lebar?10.2:5.2;LAY=2;CAST=false;
+    box(X0+.25,Y+.12,-3.94,X1-.25,Y+.18,-3.9,'#4FC3F7',1);
+    box(X0+.25,Y+2.35,-3.94,X1-.25,Y+2.42,-3.9,'#FF4FD8',1);
+    /* divider pendek untuk mengatur zona turnamen */
+    box(5.0,Y,1.0,5.12,Y+1.15,3.4,'#8293A7');
+    box(5.13,Y+.18,1.1,5.16,Y+1.02,3.3,'#BFE3F2',1);
+  };
+  buildL2FG=function(){_l2fg();if(!G.bld.lt2)return;var Y=lantaiY(Math.max(2,FLR)),X1=G.bld.lebar?10.2:5.2;LAY=2;CAST=false;
+    box(-5.15,Y+.56,4.22,X1-.15,Y+.64,4.28,'#7D8DA0');
+    box(-5.12,Y+.64,4.29,X1-.18,Y+.69,4.32,'#4FC3F7',1);
+  };
+  /* Atap bertingkat diberi lis konsisten dan panel kaca agar siluet bersih. */
+  buildRoof=function(){_roof();if(!G.bld.lt2)return;var B=G.bld,Y=lantaiY(Math.max(2,FLR)),X0=B.vip?-9.4:-5.2,X1=B.lebar?10.2:5.2;LAY=2;CAST=false;
+    box(X0-.08,Y+2.82,-4.28,X1+.08,Y+2.9,4.28,'#657487');
+    box(X0+.15,Y+2.9,-4.2,X1-.15,Y+2.96,4.2,'#4FC3F7',1);
+  };
+})();
+
 function buildAll(){var pts=[[-22,0,-14],[22,0,-14],[-22,6,-14],[-22,0,30],[22,0,30],[-22,6,-14],[22,6,-14]],mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;pts.forEach(function(p){var a=pr(p);mnx=Math.min(mnx,a.x);mny=Math.min(mny,a.y);mxx=Math.max(mxx,a.x);mxy=Math.max(mxy,a.y)});
   BX0=mnx;BY0=mny;BW=mxx-mnx;BH=mxy-mny;
   rebuildLayers();
   SPR={};for(var lv=1;lv<PCLV.length;lv++){(function(lv){sprite('pc'+lv+'_0',function(){grp({ry:0},function(){pcModel(lv)})});sprite('pc'+lv+'_1',function(){grp({ry:Math.PI/2},function(){pcModel(lv)})});sprite('pc'+lv+'_2',function(){grp({ry:-Math.PI/2},function(){pcModel(lv)})})})(lv)}
-  Object.keys(TIPE).forEach(function(t){for(var i=0;i<3;i++){(function(t,i){var o=outfit(t,i);DIRS.forEach(function(r,di){sprite('p_'+t+i+'_w'+di,function(){grp({ry:r},function(){chibi(o,'stand')})})});sprite('p_'+t+i+'_s0',function(){grp({ry:Math.PI},function(){chibi(o,'sit')})});sprite('p_'+t+i+'_s1',function(){grp({ry:-Math.PI/2},function(){chibi(o,'sit')})});sprite('p_'+t+i+'_s2',function(){grp({ry:Math.PI/2},function(){chibi(o,'sit')})})})(t,i)}});
-  sprite('op',function(){grp({ry:Math.PI},operator)});sprite('tk',function(){grp({ry:Math.PI/4},tukang)});sprite('scaf',scaffold);Object.keys(STAFF_LOOK).forEach(function(k){if(STAFF_LOOK[k])sprite('st_'+k,function(){grp({ry:k==='satpam'?0:Math.PI/4},function(){chibi(STAFF_LOOK[k],'stand')})})})}
+  Object.keys(TIPE).forEach(function(t){for(var i=0;i<3;i++){(function(t,i){var o=outfit(t,i);DIRS.forEach(function(r,di){for(var a=0;a<3;a++){(function(a){sprite('p_'+t+i+'_w'+di+'_a'+a,function(){grp({ry:r},function(){chibi(o,'stand',a)})})})(a)}});for(var si=0;si<3;si++)for(var a=0;a<3;a++){(function(si,a){sprite('p_'+t+i+'_s'+si+'_a'+a,function(){grp({ry:[Math.PI,-Math.PI/2,Math.PI/2][si]},function(){chibi(o,'sit',a)})})})(si,a)}})(t,i)}});
+  sprite('op',function(){grp({ry:Math.PI},operator)});sprite('tk',function(){grp({ry:Math.PI/4},tukang)});sprite('scaf',scaffold);Object.keys(STAFF_LOOK).forEach(function(k){if(STAFF_LOOK[k])for(var a=0;a<3;a++){(function(a){sprite('st_'+k+'_a'+a,function(){grp({ry:k==='satpam'?0:Math.PI/4},function(){chibi(STAFF_LOOK[k],'stand',a)})})})(a)}})}
 function resize(){D=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;S=Math.max(24,Math.min(W/9.2,H/17));buildAll();
   var c=wc(0,.6,.6);PAN.x=c.x-W/2;PAN.y=c.y-H*.5;clampPan()}
 function clampPan(){var a=wc(-8,0,-6),b=wc(9,0,9);var minX=wc(-11,0,6).x-260,maxX=wc(12,0,-6).x-W+260;PAN.x=Math.max(Math.min(minX,maxX),Math.min(Math.max(minX,maxX),PAN.x));var minY=wc(-10,3,-12).y-420,maxY=wc(8,0,10).y-H+300;PAN.y=Math.max(minY,Math.min(maxY,PAN.y))}
@@ -2321,13 +2407,13 @@ function drawFrame(t){ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle='#A8D98A';ctx.
   var E=[];
   Object.keys(G.pcs).forEach(function(k){k=+k;var s=SLOTS[k],lv=G.pcs[k];if(!slotOpen(s)||!slotVis(s))return;E.push({d:dot([s.x,0,s.z],Fv),f:function(){dspr('pc'+lv+'_'+rowIdx(s),s.x,s.y,s.z);screen(k,s,lv,t)}});var q=ws(s.x,s.y+.8,s.z);HITS.push({x:q.x,y:q.y,r:S*.75,f:function(){openSheet('pc',k)},lo:1})});
   G.jobs.forEach(function(j){var pos=jobPos(j);if(!pos||j.tk===0||(pos[3]&&VIEW!==pos[3]))return;E.push({d:dot([pos[0],0,pos[2]],Fv),f:function(){dspr('scaf',pos[0],pos[1],pos[2]);dspr('tk',pos[0]+.6+Math.sin(t*2)*.3,pos[1]+Math.abs(Math.sin(t*6))*.08,pos[2]+1.3);if((t*1.7%1)<.45){var tq=ws(pos[0]+.4,pos[1]+1.8,pos[2]+1.3);ctx.font='900 12px system-ui';ctx.fillStyle='#8A5A00';ctx.textAlign='center';ctx.fillText('tok!',tq.x,tq.y-(t*1.7%1)*20)}}})});
-  if(VIEW===1)Object.keys(G.staff).forEach(function(k){var sp0=STAFFPOS[k];if(!sp0||k==='satpam')return;var pp=staffPos(k),sp=[pp.x,pp.z];E.push({d:dot([sp[0],0,sp[1]],Fv),f:function(){var q=ws(sp[0],0,sp[1]);ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(q.x,q.y,S*.28,S*.14,0,0,7);ctx.fill();dspr('st_'+k,sp[0],Math.abs(Math.sin(t*2+sp[0]))*.03,sp[1])}})});
+  if(VIEW===1)Object.keys(G.staff).forEach(function(k){var sp0=STAFFPOS[k];if(!sp0||k==='satpam')return;var pp=staffPos(k),sp=[pp.x,pp.z];E.push({d:dot([sp[0],0,sp[1]],Fv),f:function(){var q=ws(sp[0],0,sp[1]);ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(q.x,q.y,S*.28,S*.14,0,0,7);ctx.fill();dspr('st_'+k+'_a'+(Math.floor(t*4+sp[0])%3),sp[0],Math.abs(Math.sin(t*2+sp[0]))*.03,sp[1])}})});
   var inside=[],outside=[];PEOPLE.forEach(function(p){if(!visible(p))return;(p.z>4.15?outside:inside).push(p)});
   inside.forEach(function(p){E.push({d:dot([p.x,0,p.z+(p.st==='main'?.05:0)],Fv),f:function(){person(p,t)}})});
   E.sort(function(a,b){return b.d-a.d}).forEach(function(e){e.f()});
   if(VIEW===1){L(LFG);dspr('op',3.4,0,3.62)}else L(L2FG);
   L(LST);
-  if(G.staff.satpam){var sq=STAFFPOS.satpam,q0=ws(sq[0],0,sq[1]);ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(q0.x,q0.y,S*.28,S*.14,0,0,7);ctx.fill();dspr('st_satpam',sq[0],0,sq[1])}
+  if(G.staff.satpam){var sq=STAFFPOS.satpam,q0=ws(sq[0],0,sq[1]);ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(q0.x,q0.y,S*.28,S*.14,0,0,7);ctx.fill();dspr('st_satpam_a'+(Math.floor(t*3)%3),sq[0],0,sq[1])}
   outside.sort(function(a,b){return dot([b.x,0,b.z],Fv)-dot([a.x,0,a.z],Fv)}).forEach(function(p){person(p,t)});
   L(LFG2);
   wtext(-3,1.62,4.92,(G.namaW||'Warnet Berkah').toUpperCase(),'#'+(G.bld.neon?'FF8BE7':'26382C'),7,'z',1);wtext(-3,1.32,4.92,lvName()+' · 08.00–24.00',G.bld.neon?'#9FE8FF':'#5A6475',4.5,'z');wtext(-.6,.9,4.73,'BUKA','#FFFFFF',4.5,'z',1,.35);
@@ -2358,8 +2444,7 @@ function screen(k,s,lv,t){var on=!!OCC[k]&&!(G.padam>0&&!G.bld.fas.genset),col=G
     var w=pts.map(function(q){return ws(s.x+q[2],s.y+q[1],s.z-q[0])});ctx.beginPath();w.forEach(function(p,i){i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.closePath();ctx.fillStyle=col;ctx.fill()}
   if(on&&!G.rusak[k]){var c=ws(s.x,s.y+1.05,s.z);ctx.save();ctx.globalAlpha=.22;ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(c.x,c.y,S*.6,S*.35,0,0,7);ctx.fill();ctx.restore()}
   if(G.mouse[k]){var m=ws(s.x,s.y+.8,s.z);ctx.fillStyle='rgba(229,72,77,.25)';ctx.beginPath();ctx.ellipse(m.x,m.y,S*.5,S*.25,0,0,7);ctx.fill()}}
-function person(p,t){var key='p_'+p.t+p.v+'_';if(p.st==='main'){var s=SLOTS[p.slot];key+='s'+rowIdx(s);dspr(key,p.x,p.y+Math.max(0,Math.sin(t*14+p.id))*.02,p.z);nameTag(p)}else{key+='w'+(p.dir||0);var bob=p.st==='antri'||p.st==='daftar'||p.st==='wc'?0:Math.abs(Math.sin(t*10+p.id))*.06;if(p.jump>0)bob+=Math.abs(Math.sin(t*9))*.35;
-  var q=ws(p.x,p.y,p.z);ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(q.x,q.y,S*.28,S*.14,0,0,7);ctx.fill();if(p.st==='wc')return;dspr(key,p.x,p.y+bob,p.z);nameTag(p)}}
+function person(p,t){var key='p_'+p.t+p.v+'_';if(p.st==='main'){var s=SLOTS[p.slot],af=Math.floor(t*7+p.id)%3;key+='s'+rowIdx(s)+'_a'+af;dspr(key,p.x,p.y+Math.max(0,Math.sin(t*14+p.id))*.02,p.z);nameTag(p)}else{var moving=p.st!=='antri'&&p.st!=='daftar'&&p.st!=='wc',af=moving?Math.floor(t*9+p.id)%3:1;key+='w'+(p.dir||0)+'_a'+af;var bob=moving?Math.abs(Math.sin(t*10+p.id))*.06:0;if(p.jump>0)bob+=Math.abs(Math.sin(t*9))*.35;var q=ws(p.x,p.y,p.z);ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(q.x,q.y,S*.28,S*.14,0,0,7);ctx.fill();if(p.st==='wc')return;dspr(key,p.x,p.y+bob,p.z);nameTag(p)}}
 function iconVisible(ic){if(typeof ic.s==='string')return VIEW===1;if(ic.k==='wc')return VIEW===1;if(ic.p)return visible(ic.p);var s=SLOTS[ic.s];return s?slotVis(s):false}
 function iconPos(ic){if(!iconVisible(ic))return null;if(typeof ic.s==='string'){var uk=ic.s.split(':')[1],P0=USPOS[uk],U=G.usaha[uk];return ws(P0[0]+1.2,(uk==='kos'?U.lv*1.6:(U&&U.lv>=3?4.6:2.4))+1.2,P0[1])}if(ic.k==='wc')return ws(4.3,1.6,0);if(ic.p&&ic.k!=='rusak'&&ic.k!=='mouse'){if(ic.p.gone||ic.p.caught)return null;return ws(ic.p.x,ic.p.y+(ic.p.st==='main'?2.05:2.15),ic.p.z)}var s=SLOTS[ic.s];return s?ws(s.x,s.y+1.8,s.z):null}
 /* ===== input ===== */
@@ -2373,7 +2458,7 @@ document.getElementById('jw-money').onclick=function(){audioInit();if(G.kasir<=0
 var $=function(id){return document.getElementById(id)};
 function toast(t){var e=$('jw-toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
 function tgl(){var d=new Date(2026,0,1+G.day);return HARI[d.getDay()]+', '+d.getDate()+' Jan'}
-var NOTIF=[{d:'29 Nov 2026',t:'Maintenance selesai!',x:'Juragan Warnet sudah bisa dimainkan lagi! Diperbaiki: sinkronisasi HP & laptop, layar blank dari kawasan, usaha kawasan tidak muncul. Baru: Gacha, Toko Nama, tukar diamond bebas, dan tukang bangunan.'},{d:'29 Nov 2026',t:'Rumah Juragan!',x:'Rumah juragan kini bisa dibangun di samping warnet (Level 2, Rp2.500.000) dan di-upgrade sampai Lv 5: makin besar & mewah — taman, kolam, lalu mansion berlampu — dengan penghasilan pasif tiap jam.'},{d:'29 Nov 2026',t:'Kafe bisa jadi Resto!',x:'Kantin kini bisa di-upgrade jadi Resto (Level 5, Rp3.500.000): bangunan lebih besar & mewah, menu Sate, Steak, Pasta & Es Mojito, dan laba tiap porsi +50%.'},{d:'29 Nov 2026',t:'Visual warnet makin tajam',x:'Menara warnet kini berneon di tiap lantai, lampu gantung di depan warnet, warung sate, motor di jalan, dan pantulan cahaya di jalan saat malam. Gaya low-poly chibi yang sama, tapi lebih tajam dan hidup.'},{d:'29 Nov 2026',t:'Update besar: bangunan baru & upgrade Lv 5',x:'5 bangunan baru di seberang warnet: Warung Nasi Padang, Distro, Toko HP, Bakery & Cuci Motor. Semua usaha sampingan kini bisa di-upgrade sampai Lv 5. Makin tinggi tier-nya, makin besar penghasilan dan makin mewah bangunannya.'},{d:'29 Nov 2026',t:'Game sedang maintenance',x:'Juragan Warnet sedang maintenance. Game akan otomatis bisa dimainkan lagi setelah maintenance selesai.'},{d:'29 Nov 2026',t:'Pembelian kini dicek saldonya',x:'Semua pembelian dicek saldonya dulu: kalau uang kurang, pembelian ditolak dengan pesan "Uang tidak cukup" dan saldo tidak berkurang. Saldo tidak bisa minus karena pembelian.'},{d:'29 Nov 2026',t:'Preman lebih jarang datang',x:'Peluang preman muncul per menit diturunkan dan jeda setelah bayar maupun setelah ditolak diperpanjang, jadi preman lebih jarang datang. Isi eventnya tidak berubah.'},{d:'29 Nov 2026',t:'Ekonomi game disesuaikan',x:'Hadiah diamond gratis dikurangi sekitar setengah supaya top-up lebih menarik, dan pendapatan koin pelanggan turun sekitar 25-30% supaya progres lebih panjang. Harga top-up dan harga upgrade tidak berubah, dan check-in harian serta hadiah kecil tetap jalan.'},{d:'28 Nov 2026',t:'Rel kiri-kanan disejajarkan',x:'Rel tombol kiri dinaikkan lagi, rel kanan diturunkan sedikit supaya sejajar dengan rel kiri, dan ukuran tombol kanan disamakan dengan tombol kiri.'},{d:'28 Nov 2026',t:'Gedung warnet diperbesar',x:'Menara warnet kini lebih lebar mengikuti luas lantai dasar (Ruang VIP dan perluasan ruko), jadi tidak ada lagi plot kosong di samping gedung. Tiap lantai ikut membesar, PC dan pelanggan tetap di posisinya.'},{d:'28 Nov 2026',t:'Lonceng pengumuman pindah ke atas',x:'Tombol lonceng kini ada di kanan atas kartu HUD, sejajar "Bab 2 · 0/3", dan badge jumlah tetap tampil.'},{d:'28 Nov 2026',t:'Gelembung donasi pindah ke bawah',x:'Gelembung "baru top up" kini muncul di bawah, tepat di atas dock bawah, supaya tidak menutupi area main.'},{d:'28 Nov 2026',t:'Rel tombol kiri dinaikkan',x:'Rel tombol kiri (Peringkat, Pamer, Investasi, Kawasan, Main, dan tombol event) digeser ke atas supaya tombol paling bawah tidak mepet dock bawah dan semua tombol tampil utuh.'},{d:'28 Nov 2026',t:'Riwayat top up kini tampil di profil',x:'Riwayat top up kini tampil di profil: tanggal, nominal Rp, dan berlian yang diterima, paling baru di atas.'},{d:'28 Nov 2026',t:'Nama yang top up kini muncul di gelembung',x:'Nama pemain yang top up pakai kode JW kini muncul di gelembung baru top up. Donasi biasa tanpa kode tetap tidak muncul di gelembung.'},{d:'28 Nov 2026',t:'Tombol zoom dihapus',x:'Tombol zoom + dan − dihapus dari layar supaya tidak menutupi tombol Peringkat. Zoom tetap bisa pakai dua jari (pinch).'},{d:'28 Nov 2026',t:'Kamera bisa digeser lebih jauh',x:'Batas geser kamera diperluas, jadi usaha sampingan di seberang jalan bisa dilihat utuh dengan zoom-out dan geser.'},{d:'28 Nov 2026',t:'Tombol zoom diperbaiki',x:'Tombol zoom + dan − kini pindah ke kiri atas, tidak lagi tertutup label usaha sampingan atau dock bawah.'},{d:'28 Nov 2026',t:'Zoom bisa lebih jauh',x:'Zoom-out kamera kini bisa lebih jauh, jadi usaha sampingan di seberang jalan dan seluruh warnet bisa terlihat sekaligus.'},{d:'28 Nov 2026',t:'Koin baru di Investasi: STKLG & WRNT',x:'Stickology Coin (STKLG) dan Warnet Coin (WRNT) kini bisa dibeli dan dijual di menu Investasi, harganya bergerak seperti koin lainnya.'},{d:'28 Nov 2026',t:'Lonceng Pemberitahuan tidak lagi menutupi jumlah diamond',x:'Tombol lonceng di top bar dipindah ke bawah supaya jumlah diamond di HUD terlihat utuh.'},{d:'28 Nov 2026',t:'Leaderboard kini bisa dilihat sampai rank 1000',x:'Peringkat di menu Peringkat kini bisa di-scroll sampai rank 1000, bukan cuma sampai rank 300.'},{d:'28 Nov 2026',t:'Usaha sampingan pindah ke seberang warnet',x:'Kos-kosan, Rental PS, Konter Pulsa, dan Laundry kini buka di lahan seberang jalan, menghadap warnet.'},{d:'28 Nov 2026',t:'Perbaikan tampilan lantai & hadiah diamond misi sudah masuk',x:'Tampilan lantai sudah diperbaiki dan hadiah diamond dari misi kini masuk dengan benar.'},{d:'28 Nov 2026',t:'Perbaikan tinggi lantai 2 dan 3',x:'Tinggi lantai 2 dan 3 sudah diperbaiki supaya tampilan bangunan lebih rapi.'},{d:'28 Nov 2026',t:'Update besar: 5 lantai baru, 6 game baru, dan event preman',x:'Tambah 5 lantai baru, 6 game baru (Roblok, Minekraf, PES-an, Pabji, Valoran, Gensin Impek), dan event preman.'}];function notifUnread(){var s=0;try{s=+localStorage.getItem('jw-notif-seen')||0}catch(e){}return Math.max(0,NOTIF.length-Math.max(G.notifSeen||0,s))}function notifHtml(){var h='<p>Update terbaru Juragan Warnet, paling baru di atas.</p>';NOTIF.forEach(function(n){h+='<div class="row"><span style="font-size:24px">🔔</span><span><b>'+n.t+'</b><br><small>'+n.d+' · '+n.x+'</small></span></div>'});return h}function ui(){$('jw-uang').textContent=rp(G.uang).replace('Rp','');$('jw-rat').textContent=G.rating.toFixed(1).replace('.',',');$('jw-en').style.width=(G.energi/G.emax*100)+'%';$('jw-ent').textContent=G.energi+'/'+G.emax;$('jw-tgl').textContent=tgl();$('jw-jam').textContent=jam();$('jw-ber').textContent=G.ber;$('jw-lvn').textContent='🏠 '+(G.namaW||'Warnet')+' · '+lvName();
+var NOTIF=[{d:'29 Nov 2026',t:'Rumah Juragan!',x:'Rumah juragan kini bisa dibangun di samping warnet (Level 2, Rp2.500.000) dan di-upgrade sampai Lv 5: makin besar & mewah — taman, kolam, lalu mansion berlampu — dengan penghasilan pasif tiap jam.'},{d:'29 Nov 2026',t:'Kafe bisa jadi Resto!',x:'Kantin kini bisa di-upgrade jadi Resto (Level 5, Rp3.500.000): bangunan lebih besar & mewah, menu Sate, Steak, Pasta & Es Mojito, dan laba tiap porsi +50%.'},{d:'29 Nov 2026',t:'Visual warnet makin tajam',x:'Menara warnet kini berneon di tiap lantai, lampu gantung di depan warnet, warung sate, motor di jalan, dan pantulan cahaya di jalan saat malam. Gaya low-poly chibi yang sama, tapi lebih tajam dan hidup.'},{d:'29 Nov 2026',t:'Update besar: bangunan baru & upgrade Lv 5',x:'5 bangunan baru di seberang warnet: Warung Nasi Padang, Distro, Toko HP, Bakery & Cuci Motor. Semua usaha sampingan kini bisa di-upgrade sampai Lv 5. Makin tinggi tier-nya, makin besar penghasilan dan makin mewah bangunannya.'},{d:'29 Nov 2026',t:'Game sedang maintenance',x:'Juragan Warnet sedang maintenance. Game akan otomatis bisa dimainkan lagi setelah maintenance selesai.'},{d:'29 Nov 2026',t:'Pembelian kini dicek saldonya',x:'Semua pembelian dicek saldonya dulu: kalau uang kurang, pembelian ditolak dengan pesan "Uang tidak cukup" dan saldo tidak berkurang. Saldo tidak bisa minus karena pembelian.'},{d:'29 Nov 2026',t:'Preman lebih jarang datang',x:'Peluang preman muncul per menit diturunkan dan jeda setelah bayar maupun setelah ditolak diperpanjang, jadi preman lebih jarang datang. Isi eventnya tidak berubah.'},{d:'29 Nov 2026',t:'Ekonomi game disesuaikan',x:'Hadiah diamond gratis dikurangi sekitar setengah supaya top-up lebih menarik, dan pendapatan koin pelanggan turun sekitar 25-30% supaya progres lebih panjang. Harga top-up dan harga upgrade tidak berubah, dan check-in harian serta hadiah kecil tetap jalan.'},{d:'28 Nov 2026',t:'Rel kiri-kanan disejajarkan',x:'Rel tombol kiri dinaikkan lagi, rel kanan diturunkan sedikit supaya sejajar dengan rel kiri, dan ukuran tombol kanan disamakan dengan tombol kiri.'},{d:'28 Nov 2026',t:'Gedung warnet diperbesar',x:'Menara warnet kini lebih lebar mengikuti luas lantai dasar (Ruang VIP dan perluasan ruko), jadi tidak ada lagi plot kosong di samping gedung. Tiap lantai ikut membesar, PC dan pelanggan tetap di posisinya.'},{d:'28 Nov 2026',t:'Lonceng pengumuman pindah ke atas',x:'Tombol lonceng kini ada di kanan atas kartu HUD, sejajar "Bab 2 · 0/3", dan badge jumlah tetap tampil.'},{d:'28 Nov 2026',t:'Gelembung donasi pindah ke bawah',x:'Gelembung "baru top up" kini muncul di bawah, tepat di atas dock bawah, supaya tidak menutupi area main.'},{d:'28 Nov 2026',t:'Rel tombol kiri dinaikkan',x:'Rel tombol kiri (Peringkat, Pamer, Investasi, Kawasan, Main, dan tombol event) digeser ke atas supaya tombol paling bawah tidak mepet dock bawah dan semua tombol tampil utuh.'},{d:'28 Nov 2026',t:'Riwayat top up kini tampil di profil',x:'Riwayat top up kini tampil di profil: tanggal, nominal Rp, dan berlian yang diterima, paling baru di atas.'},{d:'28 Nov 2026',t:'Nama yang top up kini muncul di gelembung',x:'Nama pemain yang top up pakai kode JW kini muncul di gelembung baru top up. Donasi biasa tanpa kode tetap tidak muncul di gelembung.'},{d:'28 Nov 2026',t:'Tombol zoom dihapus',x:'Tombol zoom + dan − dihapus dari layar supaya tidak menutupi tombol Peringkat. Zoom tetap bisa pakai dua jari (pinch).'},{d:'28 Nov 2026',t:'Kamera bisa digeser lebih jauh',x:'Batas geser kamera diperluas, jadi usaha sampingan di seberang jalan bisa dilihat utuh dengan zoom-out dan geser.'},{d:'28 Nov 2026',t:'Tombol zoom diperbaiki',x:'Tombol zoom + dan − kini pindah ke kiri atas, tidak lagi tertutup label usaha sampingan atau dock bawah.'},{d:'28 Nov 2026',t:'Zoom bisa lebih jauh',x:'Zoom-out kamera kini bisa lebih jauh, jadi usaha sampingan di seberang jalan dan seluruh warnet bisa terlihat sekaligus.'},{d:'28 Nov 2026',t:'Koin baru di Investasi: STKLG & WRNT',x:'Stickology Coin (STKLG) dan Warnet Coin (WRNT) kini bisa dibeli dan dijual di menu Investasi, harganya bergerak seperti koin lainnya.'},{d:'28 Nov 2026',t:'Lonceng Pemberitahuan tidak lagi menutupi jumlah diamond',x:'Tombol lonceng di top bar dipindah ke bawah supaya jumlah diamond di HUD terlihat utuh.'},{d:'28 Nov 2026',t:'Leaderboard kini bisa dilihat sampai rank 1000',x:'Peringkat di menu Peringkat kini bisa di-scroll sampai rank 1000, bukan cuma sampai rank 300.'},{d:'28 Nov 2026',t:'Usaha sampingan pindah ke seberang warnet',x:'Kos-kosan, Rental PS, Konter Pulsa, dan Laundry kini buka di lahan seberang jalan, menghadap warnet.'},{d:'28 Nov 2026',t:'Perbaikan tampilan lantai & hadiah diamond misi sudah masuk',x:'Tampilan lantai sudah diperbaiki dan hadiah diamond dari misi kini masuk dengan benar.'},{d:'28 Nov 2026',t:'Perbaikan tinggi lantai 2 dan 3',x:'Tinggi lantai 2 dan 3 sudah diperbaiki supaya tampilan bangunan lebih rapi.'},{d:'28 Nov 2026',t:'Update besar: 5 lantai baru, 6 game baru, dan event preman',x:'Tambah 5 lantai baru, 6 game baru (Roblok, Minekraf, PES-an, Pabji, Valoran, Gensin Impek), dan event preman.'}];function notifUnread(){var s=0;try{s=+localStorage.getItem('jw-notif-seen')||0}catch(e){}return Math.max(0,NOTIF.length-Math.max(G.notifSeen||0,s))}function notifHtml(){var h='<p>Update terbaru Juragan Warnet, paling baru di atas.</p>';NOTIF.forEach(function(n){h+='<div class="row"><span style="font-size:24px">🔔</span><span><b>'+n.t+'</b><br><small>'+n.d+' · '+n.x+'</small></span></div>'});return h}function ui(){$('jw-uang').textContent=rp(G.uang).replace('Rp','');$('jw-rat').textContent=G.rating.toFixed(1).replace('.',',');$('jw-en').style.width=(G.energi/G.emax*100)+'%';$('jw-ent').textContent=G.energi+'/'+G.emax;$('jw-tgl').textContent=tgl();$('jw-jam').textContent=jam();$('jw-ber').textContent=G.ber;$('jw-lvn').textContent='🏠 '+(G.namaW||'Warnet')+' · '+lvName();
   $('jw-b-mis').hidden=!misReady()&&!ciReady();$('jw-evp').hidden=!G.ev;if(G.ev)$('jw-evp').textContent=G.ev.n+(G.tour?' · 🏆 TURNAMEN':'');$('jw-b-hp').hidden=!G.log.length||G.logSeen===G.log.length;$('jw-b-notif').hidden=notifUnread()===0;$('jw-b-notif').textContent=notifUnread();$('jw-b-akun').hidden=!(NET.guest&&NET.guest());if(sheet)renderSheet()}
 var MISI=[{t:'Layani 12 pelanggan',k:'tamu',n:12,rw:{uang:112500}},{t:'Jual 6 makanan/minuman',k:'kantin',n:6,rw:{uang:75000}},{t:'Benerin 2 masalah PC',k:'fix',n:2,rw:{uang:75000}}];
 function misReady(){return MISI.some(function(m,i){return !G.mis.got[i]&&G.mis[m.k]>=m.n})}
