@@ -2773,7 +2773,7 @@ function kotaMap(){var cab=V().cab,h='<svg class="kmap" viewBox="0 0 340 190" ro
   h+=pin(140,108,'🏠',(G.namaW||'Warnet').slice(0,16),'Warnet utama','#2FA36B');
   Object.keys(CAB).forEach(function(k){var X=CAB[k],C=cab[k],lock=!X.req();h+=pin(X.mx,X.my,lock&&!C?'🔒':X.ic,X.lok,C?'Buka · '+cabPcs(k)+' PC':lock?X.rq.replace('Butuh ',''):'Dijual '+rp(X.c),C?'#F28C28':lock?'#B9B3A8':'#5BC0FF')});
   return h+'</svg>'}
-function kotaHtml(){var cab=V().cab,h=kotaMap(),tin=0,tout=0;Object.keys(cab).forEach(function(k){tin+=cabGross(k);tout+=cabCost(k)});if(vis())h+='<p class="note">👀 Mode lihat-lihat — kota & cabang milik '+(VISIT&&VISIT.name?esc2(VISIT.name):'pemain ini')+' cuma bisa dilihat, tidak bisa diubah.</p>';
+function kotaHtml(){var cab=V().cab,h=kotaMap(),tin=0,tout=0;Object.keys(cab).forEach(function(k){tin+=cabGross(k);tout+=cabCost(k)});if(vis())h+='<p class="note">👀 Mode lihat-lihat — kota & cabang milik '+(G.nama?esc2(G.nama):'pemain ini')+' cuma bisa dilihat, tidak bisa diubah.</p>';
   if(Object.keys(cab).length)h+='<div class="kv"><span>Perkiraan pendapatan cabang</span><b class="pos">+'+rp(tin)+'/hari</b><span>Biaya cabang</span><b>-'+rp(tout)+'/hari</b></div>';
   h+='<p class="note">Cabang jalan sendiri tiap warnet buka (08.00–24.00). Tanpa manajer, cabang cuma jalan 60% dan kasnya harus kamu ambil sendiri (paling banyak 1 hari). Biaya dipotong tiap tutup.</p>';
   Object.keys(CAB).forEach(function(k){var X=CAB[k],C=cab[k],E=cabEv(k);h+='<div class="mis cab"><b>'+X.ic+' '+X.n+(C?' · Lv '+C.lv:'')+'</b><small>📍 '+X.lok+' · '+X.d+'</small>';
@@ -2954,7 +2954,7 @@ var _drawFrame2=drawFrame;drawFrame=function(t){_drawFrame2(t);if(!G.v2)return;v
 var LTAB='tim',KTAB='cabang';
 var V2SHEET={pass:function(){return['🎫 Juragan Pass',passHtml()]},
   liga:function(){return['⚔️ Tim & Liga','<div class="tabs">'+[['tim','🧑‍🤝‍🧑 Tim'],['liga','⚔️ Liga Mingguan']].map(function(x){return'<button class="tab'+(LTAB===x[0]?' on':'')+'" data-v2="ltab" data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+(LTAB==='tim'?timHtml():ligaHtml())]},
-  kota:function(){return['🏙️ Kota',kotaHtml()]},vkawasan:function(){return['🏪 Kawasan Usaha','<p>'+(VISIT&&VISIT.name?esc2(VISIT.name):'Pemain ini')+' belum punya lahan usaha di kawasan ini.</p><p class="note">Kawasan kebuka setelah pemiliknya memperluas ruko. Save lama tanpa data kawasan juga tampil seperti ini — bukan data palsu.</p>']},
+  kota:function(){return['🏙️ Kota',kotaHtml()]},vkawasan:function(){return['🏪 Kawasan Usaha','<p>'+(G.nama?esc2(G.nama):'pemain ini')+' belum punya lahan usaha di kawasan ini.</p><p class="note">Kawasan kebuka setelah pemiliknya memperluas ruko. Save lama tanpa data kawasan juga tampil seperti ini — bukan data palsu.</p>']},
   dspot:function(){return['📍 Titik dekor '+(+sarg+1),dkSpotHtml(+sarg)]}};
 /* titik merah & pil cerita */
 var _ui2=ui;ui=function(){_ui2();try{var v=V();$('jw-b-pass').hidden=!passReady();$('jw-b-liga').hidden=!(timOk()&&v.tim.length>=3&&(!v.liga||v.liga.wk!==wkNow())&&wibDay()-wkDay0(wkNow())<7);
@@ -2964,7 +2964,7 @@ setInterval(function(){if(!JW_ON||!G||!G.mulai)return;try{storyTick();ligaTick()
 /* klik */
 function v2Go(a,k,b){if(vis()){toast('Lagi mampir ke warnet teman. Pencet Pulang dulu ya.');return}
   var v=V(),C,X;
-  if(VISIT&&['cbeli','clv','cq','cmgr','cfix','cambil'].indexOf(a)>=0){toast('👀 Mode lihat-lihat: kota ini cuma bisa dilihat');return}if(a==='ltab'){LTAB=k}else if(a==='ktab2'){KTAB=k}else if(a==='cepat'){var jj2=G.jobs.filter(function(x){return x.k===k})[0];if(jj2){var cc2=cepatCost(jj2);if(spendBer(cc2)){jj2.left=0;jobsTick(0)}}}
+  if(vis()&&['cbeli','clv','cq','cmgr','cfix','cambil'].indexOf(a)>=0){toast('👀 Mode lihat-lihat: kota ini cuma bisa dilihat');return}if(a==='ltab'){LTAB=k}else if(a==='ktab2'){KTAB=k}else if(a==='cepat'){var jj2=G.jobs.filter(function(x){return x.k===k})[0];if(jj2){var cc2=cepatCost(jj2);if(spendBer(cc2)){jj2.left=0;jobsTick(0)}}}
   else if(a==='cbeli'){X=CAB[k];if(v.cab[k]||!X.req())return;if(G.uang<X.c){toast('Uang tidak cukup');return}G.uang-=X.c;v.cab[k]={lv:1,q:0,mgr:0,kas:0,ev:null};toast('🎉 '+X.n+' resmi buka!');logm('Buka cabang '+X.n);sfx('up')}
   else if(a==='clv'){C=v.cab[k];X=CAB[k];if(!C||C.lv>=5)return;if(G.uang<X.up[C.lv-1]){toast('Uang tidak cukup');return}G.uang-=X.up[C.lv-1];C.lv++;toast(X.n+' sekarang '+cabPcs(k)+' PC!');sfx('up')}
   else if(a==='cq'){C=v.cab[k];if(!C||C.q>=CQ.length-1)return;var qc=CQ[C.q+1].c*cabPcs(k);if(G.uang<qc){toast('Uang tidak cukup');return}G.uang-=qc;C.q++;toast('PC '+CAB[k].n+' jadi '+CQ[C.q].n+'!');sfx('up')}
@@ -3048,9 +3048,9 @@ function buildStreetB(){LAY=0;CAST=false;for(var gx=-22;gx<22;gx+=2)for(var gz=.
   LAHAN.forEach(function(P,i){if(P.z<0)return;var l=G.v3&&G.v3.lh[i];grp({x:P.x,z:P.z},function(){lotModel(l&&l.own);if(l&&l.u&&U3[l.u])shopModel(l.u,l.lv)})})}
 var LS3A=null,LS3B=null,W3=[],BKI=null;
 var _rebuild3=rebuildLayers;rebuildLayers=function(){if(VIEW===3){LBG=LFG=LFG2=LST=LROOF=L2BG=L2FG=null;LS3A=layer(buildStreetA,true);LS3B=layer(buildStreetB,true);return}LS3A=LS3B=null;_rebuild3()};
-function kwEnter(){if(vis()){if(!VISIT)return;var L0=X3().lh,ada0=Object.keys(L0).some(function(i){return L0[i]&&(L0[i].own||L0[i].u)});if(!ada0){openSheet('vkawasan');return}$('jw-visitbar').hidden=true}else if(!kwOpen()){toast('🔒 Kawasan Usaha kebuka setelah Perluasan ruko (Manajemen → Bangunan)');return}closeSheet();if(DKM)dkExit();VIEW=3;rebuildLayers();var c=wc(0,0,-1);PAN.x=c.x-W/2;PAN.y=c.y-H*.5;clampPan();$('jw-kwbar').hidden=false;$('jw-flr').hidden=true;$('jw-money').hidden=true;
+function kwEnter(){if(vis()){var L0=X3().lh,ada0=Object.keys(L0).some(function(i){return L0[i]&&(L0[i].own||L0[i].u)});if(!ada0){openSheet('vkawasan');return}$('jw-visitbar').hidden=true}else if(!kwOpen()){toast('🔒 Kawasan Usaha kebuka setelah Perluasan ruko (Manajemen → Bangunan)');return}closeSheet();if(DKM)dkExit();VIEW=3;rebuildLayers();var c=wc(0,0,-1);PAN.x=c.x-W/2;PAN.y=c.y-H*.5;clampPan();$('jw-kwbar').hidden=false;$('jw-flr').hidden=true;$('jw-money').hidden=true;
   if(!W3.length){var T=['mhs','ojol','bocil','gamer'];for(var i=0;i<8;i++)W3.push({t:T[i%4],v:i%3,x:-22+i*5.5,z:i%2?-4.0:6.8,d:i%3?1:3,sp:.9+Math.random()*.5})}ui();sfx('pop')}
-function kwExit(){if(VIEW!==3)return;VIEW=1;$('jw-kwbar').hidden=true;if(VISIT)$('jw-visitbar').hidden=false;closeSheet();rebuildLayers();var c=wc(0,.6,.6);PAN.x=c.x-W/2;PAN.y=c.y-H*.5;clampPan();ui()}
+function kwExit(){if(VIEW!==3)return;VIEW=1;$('jw-kwbar').hidden=true;if(vis())$('jw-visitbar').hidden=false;closeSheet();rebuildLayers();var c=wc(0,.6,.6);PAN.x=c.x-W/2;PAN.y=c.y-H*.5;clampPan();ui()}
 var _clamp3=clampPan;clampPan=function(){if(VIEW!==3)return _clamp3();var a=wc(-22,0,2).x-20,b=wc(19,0,-8).x-W+20,t=wc(-14,0,-12).y-170,u=wc(16,0,9).y-H+140;PAN.x=Math.max(Math.min(a,b),Math.min(Math.max(a,b),PAN.x));PAN.y=Math.max(Math.min(t,u),Math.min(Math.max(t,u),PAN.y))};
 function pill(x,y,tx,bg,fg,f){ctx.font='800 12px system-ui';var w=ctx.measureText(tx).width+18;ctx.fillStyle=bg;ctx.strokeStyle='#fff';ctx.lineWidth=2;rr(x-w/2,y-13,w,26,13);ctx.fill();ctx.stroke();ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tx,x,y+1);if(f)HITS.unshift({x:x,y:y,r:Math.max(26,w/2),f:f})}
 function drawStreet(t){ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle='#A8D98A';ctx.fillRect(0,0,W,H);HITS=[];if(!LS3A)rebuildLayers();
@@ -3069,7 +3069,7 @@ function drawStreet(t){ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle='#A8D98A';ctx
 var _draw3=drawFrame;drawFrame=function(t){if(VIEW===3)return drawStreet(t);_draw3(t)};
 /* ---- lembar lahan ---- */
 function usCard(k,i){var U=U3[k];return'<div class="row"><span style="font-size:24px">'+U.ic+'</span><b>'+U.n+'<br><small style="font-weight:600;color:#8A7A66">± '+rp(U.inc[0]*16)+'/hari · '+U.bt+'</small></b>'+B2('Buka '+rp(U.c),'lbuka',i+':'+k,'sm go',G.uang<U.c)+'</div>'}
-function lahanHtml(i){var P=LAHAN[i],l=X3().lh[i],h='';if(!P)return'';if(VISIT)h+='<p class="note">👀 Mode lihat-lihat — lahan ini milik '+(VISIT&&VISIT.name?esc2(VISIT.name):'pemain ini')+', cuma bisa dilihat.</p>';
+function lahanHtml(i){var P=LAHAN[i],l=X3().lh[i],h='';if(!P)return'';if(vis())h+='<p class="note">👀 Mode lihat-lihat — lahan ini milik '+(G.nama?esc2(G.nama):'pemain ini')+', cuma bisa dilihat.</p>';
   if(!l||!l.own){return'<div class="mis"><b>🏷️ Lahan '+P.n+'</b><small>Lahan kosong. Bisa dibeli (jadi aset kamu) atau disewa harian. Setelah itu kamu bebas pilih mau buka usaha apa.</small><div class="kv"><span>Harga beli</span><b>'+rpF(P.c)+'</b><span>Sewa</span><b>'+rpF(P.sw)+'/hari</b></div>'+B2('🏠 Beli lahan · '+rp(P.c),'lbeli',i,'go',G.uang<P.c)+B2('📝 Sewa · bayar '+rp(P.sw)+' hari ini','lsewa',i,'',G.uang<P.sw)+'</div>'}
   h+='<div class="kv"><span>Lahan</span><b>'+P.n+'</b><span>Status</span><b>'+(l.own==='beli'?'✅ Milik sendiri':'📝 Disewa '+rp(P.sw)+'/hari')+'</b></div>';
   var lj=G.jobs.filter(function(x){return x.kind==='lh'&&+String(x.k).split(':')[1]===i})[0];if(lj)h+='<div class="mis"><b>🚧 '+jobNama(lj)+'</b><div class="bar"><i style="width:'+((1-lj.left/lj.tot)*100)+'%"</i></div><small>'+(lj.tk===0?'⏳ Antre · mulai kalau tukang kosong · sisa ':'👷 Tukang '+(lj.tk||1)+' · sisa ')+mmss(lj.left)+'</small>'+B2('⚡ Percepat · '+cepatCost(lj)+' 💎','cepat',lj.k,'',G.ber<cepatCost(lj))+'</div>';if(!l.u){h+='<h4>Pilih usaha</h4><p class="note">Tiap usaha ngasih penghasilan + bonus buat warnet. Penghasilan jalan tiap warnet buka; ketuk 💵 di atas tokonya buat ambil (sisanya masuk otomatis pas tutup).</p>';Object.keys(U3).forEach(function(k){h+=usCard(k,i)});
@@ -3086,7 +3086,7 @@ document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.c
   if(a==='aim'){mgAim();return}if(a==='live'){mgLive();return}
   if(a==='evbuy'){evBuy(b.dataset.k);save();ui();renderSheet(true);return}});
 document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.closest&&e.target.closest('[data-v2]');if(!b||vis())return;var a=b.dataset.v2,k=String(b.dataset.k||''),L=X3().lh,i,l,P,U;
-  if(VISIT)return;if(['lbeli','lsewa','lstop','lbuka','lambil','lup','lfix','lbongkar'].indexOf(a)<0)return;
+  if(vis())return;if(['lbeli','lsewa','lstop','lbuka','lambil','lup','lfix','lbongkar'].indexOf(a)<0)return;
   if(a==='lbuka'){var pa=k.split(':');i=+pa[0];var uk=pa[1];l=L[i];U=U3[uk];if(!l||!l.own||l.u||!U||G.jobs.some(function(x){return x.kind==='lh'&&+String(x.k).split(':')[1]===i}))return;if(G.uang<U.c){toast('Uang tidak cukup');return}G.uang-=U.c;startJob('lh:'+i+':baru:'+uk,'lh',waktuBangun(1),1,U.ic+' '+U.n+' · '+LAHAN[i].n);logm('Buka '+U.n+' di '+LAHAN[i].n)}
   else{i=+k;P=LAHAN[i];l=L[i];if(!P)return;
     if(a==='lbeli'){if(l&&l.own==='beli')return;if(G.uang<P.c){toast('Uang tidak cukup');return}G.uang-=P.c;L[i]=Object.assign(l||{},{own:'beli'});rebuildLayers();toast('🏠 Lahan '+P.n+' jadi milikmu!');logm('Beli lahan '+P.n);sfx('up')}
