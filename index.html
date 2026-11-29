@@ -2311,7 +2311,7 @@ var SP_C=100,SP_UANG=5000000;
 var HITS=[];
 function slotVis(s){if(VIEW===2)return s.area==='lt'+FLR;if(VIEW===3)return false;return s.area.indexOf('lt')!==0}
 function rowIdx(s){return s.row===1?0:s.row===2?1:2}
-function drawFrame(t){ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle='#A8D98A';ctx.fillRect(0,0,W,H);
+function drawFrame(t){ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle='#A8D98A';ctx.fillRect(0,0,W,H);if(!LBG)rebuildLayers();
   function L(c){ctx.drawImage(c,-PAN.x,-PAN.y,BW,BH)}
   L(LBG);if(VIEW===1)wtext(.15,2.25,-3.92,'JURAGAN WARNET','#FFD45C',8,'x',1,.72);
   if(VIEW===2){L(LFG);L(LROOF);L(L2BG);wtext(.5,lantaiY(FLR)+1.8,-3.88,FLR===2?'ARENA E-SPORT':'LANTAI '+FLR,'#FFFFFF',12,'x',1,1.9)}
