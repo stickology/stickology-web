@@ -2707,7 +2707,7 @@ else if(a==='kosbeli'){var ki=kosmItem(g);if(!ki)return;if(kosmOwn(g)){toast('Su
   else if(a==='beres'){if(!spendBer(4))return;G.virus={};G.rusak={};G.mouse={};G.wc=0;ICONS=ICONS.filter(function(i){return i.k==='lapar'||i.k==='haus'});toast('🧹 Semua masalah beres!')}
   else if(a==='klaim'){var m=MISI[+g];if(G.mis.got[+g]||G.mis[m.k]<m.n)return;G.mis.got[+g]=1;if(m.rw.ber)addBer(m.rw.ber);if(m.rw.uang)G.uang+=m.rw.uang;toast('Hadiah misi diambil!');sfx('up');if(typeof passXp==='function')passXp(20)}
   else if(a==='sp'){if(G.sp||(NET.dom&&NET.dom.sp))return;if(G.ber<SP_C){openSheet('hp');toast('Berlian kurang '+(SP_C-G.ber)+' 💎. Top up dulu ya');return}if(!spendBer(SP_C,'sp'))return;G.sp=1;G.uang+=SP_UANG;G.emax+=10;G.energi=G.emax;Object.keys(G.pcs).slice(0,2).forEach(function(k){G.pcs[k]=Math.max(3,G.pcs[k])});toast('👑 Starter Pack aktif!');sfx('up')}
-  else if(a==='tutup'){closeSheet();return}
+  else if(a==='devuang'){if(!devMark())return;G.uang+=100000000;toast('🛠️ Dev: +Rp100jt');sfx('coin2')}else if(a==='devber'){if(!devMark())return;addBonus('dev',1000);toast('🛠️ Dev: +1.000 💎');sfx('up')}else if(a==='devtema'){if(!devMark())return;Object.keys(TEMA).forEach(function(k){V().temaOwn[k]=1});toast('🛠️ Dev: semua tema dibuka');sfx('up')}else if(a==='devkosm'){if(!devMark())return;G.kosmOwn=G.kosmOwn||{};KOSM_WARNA.forEach(function(w){G.kosmOwn['w-'+w.id]=1});KOSM_BADGE.forEach(function(b){G.kosmOwn['b-'+b.id]=1});KOSM_FRAME.forEach(function(f){G.kosmOwn['f-'+f.id]=1});toast('🛠️ Dev: semua item Toko Nama dibuka');sfx('up')}else if(a==='tutup'){closeSheet();return}
   save();ui();renderSheet(true)});
 $('jw-sh-x').onclick=closeSheet;
 /* ===== suara ===== */
