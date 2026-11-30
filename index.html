@@ -379,7 +379,7 @@ html.jw-on,html.jw-on body{overflow:hidden!important;touch-action:pan-x pan-y}
   };
   var DOWNLOADS={save:function(o){return new Promise(function(res){var b=o.data instanceof Blob?o.data:new Blob([o.data]);var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=o.filename||'stickology.png';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},2000);res({status:'saved'})})}};
   var MAINT=!!C.maintenance;
-  function isPresNow(){var u=auth&&auth.currentUser;return !!u&&!u.isAnonymous&&u.uid===C.presidenUid}
+  function isPresNow(){var u=auth&&auth.currentUser;return !!u&&!u.isAnonymous&&u.uid===C.presidenUid}window.isPresNow=isPresNow;
   var started=false;
   window.claude={use:function(name){
     if(name==='downloads')return Promise.resolve(DOWNLOADS);
