@@ -3352,7 +3352,7 @@ function lahanHtml(i){var P=LAHAN[i],l=X3().lh[i],h='';if(!P)return'';if(vis())h
   if(l.lv<3)h+=B2('⬆ Naik Lv '+(l.lv+1)+' · '+rp(U.up[l.lv-1])+' (± '+rp(U.inc[l.lv]*16)+'/hari)','lup',i,'',G.uang<U.up[l.lv-1]);else h+='<i>Level maks ✨</i>';
   h+=B2(BKI&&BKI.i===i&&Date.now()-BKI.t<8000?'⚠️ Yakin bongkar? Ketuk lagi':'🔨 Bongkar & ganti usaha (balik 30%)','lbongkar',i,'bad')+'</div>';if(l.own==='sewa')h+=B2('🏠 Beli lahan ini · '+rp(P.c),'lbeli',i,'',G.uang<P.c);return h}
 V2SHEET.lahan=function(){var P=LAHAN[+sarg];return['🏪 '+(P?P.n:'Lahan'),lahanHtml(+sarg)]};
-document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.closest&&e.target.closest('[data-v3]');if(!b)return;audioInit();if(vis()){toast('Lagi mampir ke warnet teman. Pencet Pulang dulu ya.');return}var a=b.dataset.v3;
+document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.closest&&e.target.closest('[data-v3]');if(!b)return;audioInit();if(vis()&&b.dataset.v3!=='kwback'&&b.dataset.v3!=='kw'){toast('Lagi mampir ke warnet teman. Pencet Pulang dulu ya.');return}var a=b.dataset.v3;
   if(a==='kw'){if(VIEW===3)kwExit();else kwEnter();return}if(a==='kwback'){kwExit();return}
   if(a==='mg'){openSheet('mgame');return}if(a==='ev'){openSheet('event');return}if(a==='pwa'){pwaInstall();return}if(a==='mgoff'){X3().mgOff=X3().mgOff?0:1;save();renderSheet(true);return}
   if(a==='aim'){mgAim();return}if(a==='live'){mgLive();return}
