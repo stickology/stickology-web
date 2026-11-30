@@ -414,9 +414,9 @@ html.jw-on,html.jw-on body{overflow:hidden!important;touch-action:pan-x pan-y}
       openLogin()};
   }
   function openLogin(){
-      var box=el('<div class="pres-box" role="dialog" aria-label="Masuk sebagai Presiden"><div class="pres-card"><b>Masuk sebagai Presiden</b><p>Pakai email dan password akun Presiden yang kamu buat di Firebase.</p><input id="pres-email" type="email" autocomplete="username" placeholder="Email"><input id="pres-pass" type="password" autocomplete="current-password" placeholder="Password"><p id="pres-msg" role="status"></p><div class="pres-row"><button type="button" id="pres-go">Masuk</button><button type="button" id="pres-x">Batal</button></div></div></div>');
+      var box=el('<div class="pres-box" role="dialog" aria-label="Masuk sebagai Presiden"><div class="pres-card"><b>Masuk sebagai Presiden</b><p>Pakai email dan password akun Presiden yang kamu buat di Firebase.</p><input id="pres-email" type="email" autocomplete="username" placeholder="Email"><input id="pres-pass" type="password" autocomplete="current-password" placeholder="Password"><p id="pres-msg" role="status"></p><div class="pres-row"><button type="button" id="pres-go">Masuk</button><button type="button" id="pres-x">Batal</button></div><button type="button" id="pres-forgot" class="pres-link">Lupa password?</button></div></div>');
       document.body.appendChild(box);
-      box.querySelector('#pres-x').onclick=function(){box.remove()};
+      box.querySelector('#pres-x').onclick=function(){box.remove()};box.querySelector('#pres-forgot').onclick=function(){var m=box.querySelector('#pres-msg'),e=box.querySelector('#pres-email').value.trim();if(!e){m.textContent='Isi email dulu.';return}m.textContent='Mengirim…';auth.sendPasswordResetEmail(e).then(function(){m.textContent='Email reset password terkirim, cek inbox/spam.'},function(er){m.textContent='Gagal kirim email reset: '+er.message})};
       box.querySelector('#pres-go').onclick=function(){
         var m=box.querySelector('#pres-msg');m.textContent='Masuk…';
         auth.signInWithEmailAndPassword(box.querySelector('#pres-email').value.trim(),box.querySelector('#pres-pass').value).then(function(){location.reload()},function(e){m.textContent='Gagal masuk: '+(e.code==='auth/invalid-credential'||e.code==='auth/wrong-password'?'email atau password salah.':e.message)});
