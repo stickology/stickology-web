@@ -158,7 +158,7 @@ html.jw-on,html.jw-on body{overflow:hidden!important;touch-action:pan-x pan-y}
 #jw .sw{display:flex;gap:8px;flex-wrap:wrap}
 #jw .sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #E8DCC6}
 #jw .sw button[aria-pressed=true]{box-shadow:0 0 0 3px #F28C28}
-#jw .zm{position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 170px);z-index:6;display:grid;gap:6px;background:#FFF8EA;border:2px solid #fff;border-radius:24px;padding:6px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+#jw .zm{position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 280px);z-index:6;display:grid;gap:6px;background:#FFF8EA;border:2px solid #fff;border-radius:24px;padding:6px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 #jw .zm button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#FFF8EA;font:800 20px system-ui;color:#4A3B2A;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 #jw .rate{font-size:22px;font-weight:800;text-align:center;background:#4A3B2A;color:#FFD45C;border-radius:12px;padding:6px}
 #jw .promo{background:#FFE2D6;border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px;color:#C0392B}
@@ -1873,7 +1873,7 @@ var activeTab='fm';
 <div class="c"><span class="coin bolt">⚡</span><div class="ebar"><i id="jw-en"></i><span class="ent" id="jw-ent"></span></div></div><div class="rt"><small id="jw-tgl">Kam, 2 Jan</small><b id="jw-jam">08.00</b></div><div class="lvn" id="jw-lvn"></div><div class="lvn ev" id="jw-evp" hidden></div><div class="lvn stp" id="jw-stp" data-open="misi" hidden></div><div class="lvn onl" id="jw-onl" data-v3="chat" role="button" tabindex="0" hidden>🟢 0 online · 💬</div><div class="lvn tot" id="jw-tot" hidden>👥 – pemain</div></div>
 <div class="side"><button class="rb" data-open="misi">🎯<small>Misi</small><i class="dot" id="jw-b-mis" hidden>!</i></button><button class="rb" data-open="peta">🗺️<small>Peta</small></button><button class="rb gold" data-open="paket">🎁<small>Paket</small><i class="dot" id="jw-b-pkt" hidden>!</i></button></div>
 <div class="side side2"><button class="rb sm2" data-open="kampung">🏆<small>Peringkat</small></button></div>
-<button id="jw-money" hidden></button><button id="jw-flr" hidden></button><div id="jw-lantai" hidden><button data-lt="1">Lt 1</button><button data-lt="2">Lt 2</button><button data-lt="3">Lt 3</button><button data-lt="4">Lt 4</button><button data-lt="5">Lt 5</button></div>
+<div class="zm"><button type="button" data-zoom="1" aria-label="Perbesar">+</button><button type="button" data-zoom="-1" aria-label="Perkecil">-</button></div><button id="jw-money" hidden></button><button id="jw-flr" hidden></button><div id="jw-lantai" hidden><button data-lt="1">Lt 1</button><button data-lt="2">Lt 2</button><button data-lt="3">Lt 3</button><button data-lt="4">Lt 4</button><button data-lt="5">Lt 5</button></div>
 <div class="nav"><button data-open="man"><span>🏢</span>Manajemen<i class="dot" id="jw-b-stok" hidden>📦</i></button><button data-open="lap"><span>📋</span>Laporan</button><button data-open="menu"><span>📜</span>Menu<i class="dot" id="jw-b-menu" hidden>!</i></button><button data-open="hp"><span>📱</span>HP<i class="dot" id="jw-b-hp" hidden>!</i></button><button data-open="akun"><span>👤</span>Akun<i class="dot" id="jw-b-akun" hidden>!</i></button></div>
 <div class="sheet" id="jw-sheet" hidden><div class="sc"><div class="sh"><b id="jw-sh-t"></b><button id="jw-sh-x">✕</button></div><div class="sb" id="jw-sh-b"></div></div></div>
 <div class="mod" id="jw-rep" hidden><div class="mc"><div id="jw-rep-b"></div><button class="btn go" id="jw-rep-ok">Buka warnet besok ☀️</button></div></div>
@@ -2784,7 +2784,7 @@ function nightFx(t){var m=G.min,k=m>=18*60?Math.min(1,(m-18*60)/120):0;if(G.pada
 /* ---- FX koin terbang ---- */
 var _drawFrame=drawFrame;drawFrame=function(t){_drawFrame(t);FX.forEach(function(f){if(!f.coin||f.cx==null||VIEW!==1)return;var q=ws(f.cx,f.cy,f.cz);ctx.font='16px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('💰',q.x,q.y)});tutDraw(t)};
 /* ---- zoom ---- */
-var ZOOMS=[1],ZI=0,ZM=1,ZMIN=.35,ZMAX=1.8;
+var ZOOMS=[1],ZI=0,ZM=1,ZMIN=.18,ZMAX=1.8;
 function zoomAt(z,fx,fy,tx,ty){z=Math.max(ZMIN,Math.min(ZMAX,z));var c=sw(fx,fy);ZM=z;ZOOMS[0]=z;resize();var q=wc(c[0],0,c[1]);PAN.x=q.x-(tx==null?fx:tx);PAN.y=q.y-(ty==null?fy:ty);clampPan()}
 function setZoom(i){zoomAt(ZM*(i>ZI?1.25:.8),W/2,H/2)}
 var _resize=resize;resize=function(){D=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;S=Math.max(18,Math.min(W/9.2,H/17))*ZM;buildAll();if(!resize._init){resize._init=1;var c=wc(0,.6,.6);PAN.x=c.x-W/2;PAN.y=c.y-H*.5}clampPan()};
