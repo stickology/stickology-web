@@ -2930,7 +2930,7 @@ var _resize=resize;resize=function(){D=Math.min(2,window.devicePixelRatio||1);W=
   addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=[e.clientX,e.clientY];var t=two();if(!P||!t)return;drag=null;
     var d=Math.hypot(t[0][0]-t[1][0],t[0][1]-t[1][1]),k=Math.max(ZMIN/ZM,Math.min(ZMAX/ZM,d/P.d0)),cx=(t[0][0]+t[1][0])/2,cy=(t[0][1]+t[1][1])/2;P.k=k;P.mx=cx;P.my=cy;
     cv.style.transform='translate('+(cx-P.cx*k)+'px,'+(cy-P.cy*k)+'px) scale('+k+')'},{passive:true});
-  function end(e){if(P&&Object.keys(pts).length<=2){var p=P;P=null;cv.style.transform='';if(Math.abs(p.k-1)>.02||p.mx)zoomAt(ZM*p.k,p.cx,p.cy,p.mx||p.cx,p.my||p.cy)}delete pts[e.pointerId];if(!Object.keys(pts).length)P=null}
+  function end(e){if(P&&Object.keys(pts).length<=2){var p=P;P=null;cv.style.transform='';if(Math.abs(p.k-1)>.02)zoomAt(ZM*p.k,p.cx,p.cy,p.mx||p.cx,p.my||p.cy)}delete pts[e.pointerId];if(!Object.keys(pts).length)P=null}
   addEventListener('pointerup',end);addEventListener('pointercancel',end)})();
 /* ---- cegah browser ikut nge-zoom halaman ---- */
 function jwIn(){return JW_ON&&(!JW_SITE||document.documentElement.classList.contains('jw-on'))}
