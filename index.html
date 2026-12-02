@@ -2879,7 +2879,7 @@ function ciHtml(){var td=wibDay(),done=G.ci&&G.ci.d===td,st=ciStreak(),pos=done?
   var h='<div class="ci">'+CI.map(function(c,i){var cls=i<pos||(done&&i===pos)?'done':(!done&&i===pos)?'next':'';return'<div class="'+cls+'"><small>H'+(i+1)+'</small><b>'+(c.ber?'💎 '+c.ber:rp(c.uang))+'</b></div>'}).join('')+'</div>';
   return h+(done?'<p style="text-align:center;font-weight:800">✅ Udah check-in hari ini. Balik lagi besok!</p>':B('🎁 Check-in sekarang','ci','','go'))}
 function doCheckin(){if(!ciReady())return;var st=ciStreak(),rw=CI[st%7];if(NET.ci){NET.ci(function(ok){if(ok)apply()});return}apply();
-  function apply(){G.ci={d:wibDay(),s:st+1};if(typeof passXp==='function')passXp(30);if(rw.ber&&!NET.online)addBer(rw.ber);if(rw.uang)G.uang+=rw.uang;toast('Check-in hari ke-'+(st+1)+': '+(rw.ber?'+'+rw.ber+' 💎':'+'+rp(rw.uang)));sfx('up');save();ui();renderSheet(true)}}
+  function apply(){G.ci={d:wibDay(),s:st+1};if(typeof passXp==='function')passXp(30);if(rw.ber)addBer(rw.ber);if(rw.uang)G.uang+=rw.uang;toast('Check-in hari ke-'+(st+1)+': '+(rw.ber?'+'+rw.ber+' 💎':'+'+rp(rw.uang)));sfx('up');save();ui();renderSheet(true)}}
 /* ---- event harian ---- */
 var EVENTS=[{k:'hujan',n:'🌧️ Hujan deras',d:'Banyak yang neduh, ojol & mahasiswa rame, toilet cepat kotor.'},{k:'libur',n:'🎒 Libur sekolah',d:'Bocil membludak dari pagi!'},{k:'rilis',n:'🔥 Update game',d:''},{k:'malming',n:'🌙 Malam minggu',d:'Gamer rame banget habis magrib.'},{k:'tua',n:'💸 Tanggal tua',d:'Pelanggan lagi irit, agak sepi.'}];
 function rollEvent(){if(G.day<2){G.ev=null;return}var dow=(G.day+4)%7;if(dow===6&&Math.random()<.8){G.ev=EVENTS[3];return}if(Math.random()<.45){G.ev=null;return}var e=Object.assign({},EVENTS[[0,1,2,4][Math.floor(Math.random()*4)]]);
