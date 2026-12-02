@@ -2990,7 +2990,7 @@ var JW_ON=true,JW_STARTED=false;
 function jwStart(){if(JW_STARTED)return;JW_STARTED=true;if(G&&G.mulai&&G.jobs&&G.jobs.length){var el0=(Date.now()-(window.__jwBootSaveAt||G.saveAt||Date.now()))/1000;if(el0>0)catchUpJobs(el0)}
 Object.keys(G.rusak||{}).forEach(function(k){addIcon(null,'rusak',+k)});
 Object.keys(G.mouse||{}).forEach(function(k){addIcon(null,'mouse',+k)});
-Object.keys(G.virus||{}).forEach(function(k){addIcon(null,'virus',+k)});lockVP(true);if(!JW_SITE){var xq=document.querySelector('.xq');if(xq)xq.remove()}resize();if(G.zoom)zoomAt(G.zoom,W/2,H/2);ui();requestAnimationFrame(loop);addEventListener('resize',function(){if(JW_ON)resize()});setInterval(function(){if(!JW_ON)return;ui();save()},1000);
+Object.keys(G.virus||{}).forEach(function(k){addIcon(null,'virus',+k)});lockVP(true);if(!JW_SITE){var xq=document.querySelector('.xq');if(xq)xq.remove()}resize();if(G.zoom)zoomAt(G.zoom,W/2,H/2);ui();requestAnimationFrame(loop);addEventListener('resize',function(){if(JW_ON)resize()});setInterval(function(){if(!JW_ON)return;G.detik=(G.detik||0)+1;ui();save()},1000);
   if(!G.mulai)welcome();else{offline();if(G.min>=24*60)nextDay()}}
 
 /* ===== UPDATE 2.0 · Juragan Naik Kelas: cerita, kota & cabang, tim e-sport & liga, Juragan Pass, Kartu Juragan, dekor & tema ===== */
