@@ -2995,7 +2995,7 @@ Object.keys(G.virus||{}).forEach(function(k){addIcon(null,'virus',+k)});lockVP(t
 
 /* ===== UPDATE 2.0 · Juragan Naik Kelas: cerita, kota & cabang, tim e-sport & liga, Juragan Pass, Kartu Juragan, dekor & tema ===== */
 /* ---- state ---- */
-function v2Def(){return{cab:{},tim:[],talent:null,liga:null,lh:{main:0,win:0,top3:0,juara:0},timN:'',bc:0,
+function v2Def(){return{cab:{},tim:[],talent:null,liga:null,ligaS:null,lh:{main:0,win:0,top3:0,juara:0},timN:'',bc:0,
   pass:{s:0,xp:0,f:[],p:[]},prem:0,kartu:0,kd:0,dk:{own:{},pos:{}},tema:'',temaOwn:{},bj:[],
   cer:{bab:0,st:0,c:{},ff:0},cxp:{}}}
 function V(){if(!G.v2||typeof G.v2!=='object')G.v2=v2Def();var d=v2Def(),v=G.v2;Object.keys(d).forEach(function(k){if(v[k]==null)v[k]=d[k]});
@@ -3204,6 +3204,7 @@ function ligaDaftar(){var v=V();if(!timOk()||v.tim.length<3){toast('Butuh minima
     v.liga={wk:wk,pw:pw,tn:timName(),s0:s0,opp:opp,seed:me+'|'+wk,seen:{},done:0};v.lh.main++;save();ligaPub();toast('✅ '+timName()+' terdaftar di Liga Minggu ke-'+(wk%52+1)+'!');sfx('up');renderSheet(true)})}
 function ligaPub(){var db=JWNET.db&&JWNET.db(),u=JWNET.uid&&JWNET.uid(),L=V().liga;if(!db||!u||!L)return;db.doc('ligawn/'+u).set({nm:String(G.nama||'').slice(0,16),nw:String(G.namaW||'Warnet').slice(0,20),tn:L.tn,pw:L.pw,wk:L.wk,fc:JWNET.fcode(u),at:Date.now(),jr:V().lh.juara||0}).catch(function(){})}
 var LPRIZE=[{u:3750000,b:2,dk:'pialae'},{u:2250000,b:2,dk:'pialap'},{u:1500000,b:1,dk:'pialab'},{u:600000},{u:375000},{u:375000},{u:225000},{u:225000}];
+                      var SULTAN_FEE=25,LPRIZE_S=[{u:5000000,dk:'pialas'},{u:3000000},{u:2000000}];
 function ligaTick(){var v=V(),L=v.liga;if(!L||vis())return;var news=[];
   for(var r=L.s0;r<7;r++){if(L.seen[r])continue;var m=ligaRound(L,r)[0],s=ligaGame(L,r,m[0],m[1]);if(!s)continue;L.seen[r]=1;var win=s[0]>s[1];if(win){v.lh.win++;cnt('win');G.uang+=150000;passXp(40)}else passXp(15);news.push((win?'🏆 MENANG ':'😓 Kalah ')+s[0]+'-'+s[1]+' lawan '+m[1].tn+(win?' · +Rp150rb':''))}
   if(news.length){toast(news[news.length-1]);logm('Liga: '+news.join(' | '));sfx(news[news.length-1].indexOf('MENANG')>=0?'up':'pop');save()}
@@ -3274,7 +3275,7 @@ var DEKOR={
  mobil:{n:'Mobil sport',ic:'🏎️',m:function(){box(-.9,.2,-.4,.9,.5,.4,'#E5484D');box(-.4,.5,-.35,.4,.78,.35,'#C0392B');box(-.38,.52,-.36,.38,.74,-.34,'#BFE3F2');[-.55,.55].forEach(function(x){[-1,1].forEach(function(k){cyl(x,.2,k*.42,.2,.08,10,'#1B1E24','z')})})}},
  pialae:{n:'Piala emas liga',ic:'🏆',m:function(){box(-.3,0,-.3,.3,.4,.3,'#3A3F46');cyl(0,.4,0,.1,.3,8,'#D4A017');cyl(0,.7,0,.12,.45,10,'#F2C230','y','#F2C230',.32);sph(0,1.25,0,.12,'#F2C230')}},
  pialap:{n:'Piala perak liga',ic:'🥈',m:function(){box(-.3,0,-.3,.3,.4,.3,'#3A3F46');cyl(0,.4,0,.1,.3,8,'#A9B1BA');cyl(0,.7,0,.12,.42,10,'#C9D1DA','y','#C9D1DA',.3)}},
- pialab:{n:'Piala perunggu liga',ic:'🥉',m:function(){box(-.3,0,-.3,.3,.4,.3,'#3A3F46');cyl(0,.4,0,.1,.3,8,'#A0683A');cyl(0,.7,0,.12,.4,10,'#C98A4B','y','#C98A4B',.28)}}};
+ pialab:{n:'Piala perunggu liga',ic:'🥉',m:function(){box(-.3,0,-.3,.3,.4,.3,'#3A3F46');cyl(0,.4,0,.1,.3,8,'#A0683A');cyl(0,.7,0,.12,.4,10,'#C98A4B','y','#C98A4B',.28)}},pialas:{n:'Piala Sultan',ic:'👑',c:0,m:function(){box(-.3,0,-.3,.3,.4,.3,'#3A3F46');cyl(0,.4,0,.1,.38,'#D4A017');cyl(0,.7,0,.12,.45,10,'#F2C230','y','#F2C230',.32);sph(0,1.25,0,.12,'#F2C230');cyl(0,1.42,0,.16,.08,8,'#FFD700');box(-.13,1.5,-.02,-.07,1.62,.02,'#FFD700');box(-.03,1.5,-.02,.03,1.66,.02,'#FFD700');box(.07,1.5,-.02,.13,1.62,.02,'#FFD700');sph(0,1.56,0,.04,'#E5484D')}}};
 var DSPOT=[[-12.6,2.3],[-11.2,4.4],[-5.9,4.7],[7.3,4.7],[8.7,4.7],[13.5,4.85],[14.9,4.7],[16.3,4.7]];
 function dkPlaced(){var n=0,P=V().dk.pos;Object.keys(P).forEach(function(i){if(P[i]&&DEKOR[P[i]]&&DSPOT[i])n++});return n}
 function dkFree(k){var v=V().dk,used=0;Object.keys(v.pos).forEach(function(i){if(v.pos[i]===k&&DSPOT[i])used++});return(v.own[k]||0)-used}
