@@ -2922,7 +2922,7 @@ function nightFx(t){var m=G.min,k=m>=18*60?Math.min(1,(m-18*60)/120):0;if(G.pada
 var _drawFrame=drawFrame;drawFrame=function(t){_drawFrame(t);FX.forEach(function(f){if(!f.coin||f.cx==null||VIEW!==1)return;var q=ws(f.cx,f.cy,f.cz);ctx.font='16px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('💰',q.x,q.y)});tutDraw(t)};
 /* ---- zoom ---- */
 var ZOOMS=[1],ZI=0,ZM=1,ZMIN=.18,ZMAX=1.8;
-function zoomAt(z,fx,fy,tx,ty){z=Math.max(ZMIN,Math.min(ZMAX,z));var c=sw(fx,fy);ZM=z;ZOOMS[0]=z;G.zoom=ZM;resize();var q=wc(c[0],0,c[1]);PAN.x=q.x-(tx==null?fx:tx);PAN.y=q.y-(ty==null?fy:ty);clampPan()}
+function zoomAt(z,fx,fy,tx,ty){z=Math.max(ZMIN,Math.min(ZMAX,z));var c=sw(fx,fy);ZM=z;ZOOMS[0]=z;G.zoom=ZM;try{localStorage.setItem('jw_zoom',String(ZM))}catch(e){}resize();var q=wc(c[0],0,c[1]);PAN.x=q.x-(tx==null?fx:tx);PAN.y=q.y-(ty==null?fy:ty);clampPan()}
 function setZoom(i){zoomAt(ZM*(i>ZI?1.25:.8),W/2,H/2)}
 var _resize=resize;resize=function(){D=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;S=Math.max(18,Math.min(W/9.2,H/17))*ZM;buildAll();if(!resize._init){resize._init=1;var c=wc(0,.6,.6);PAN.x=c.x-W/2;PAN.y=c.y-H*.5}clampPan()};
 (function(){var pts={},P=null;function two(){var k=Object.keys(pts);return k.length>=2?[pts[k[0]],pts[k[1]]]:null}
@@ -2990,7 +2990,7 @@ var JW_ON=true,JW_STARTED=false;
 function jwStart(){if(JW_STARTED)return;JW_STARTED=true;if(G&&G.mulai&&G.jobs&&G.jobs.length){var el0=(Date.now()-(window.__jwBootSaveAt||G.saveAt||Date.now()))/1000;if(el0>0)catchUpJobs(el0)}
 Object.keys(G.rusak||{}).forEach(function(k){addIcon(null,'rusak',+k)});
 Object.keys(G.mouse||{}).forEach(function(k){addIcon(null,'mouse',+k)});
-Object.keys(G.virus||{}).forEach(function(k){addIcon(null,'virus',+k)});lockVP(true);if(!JW_SITE){var xq=document.querySelector('.xq');if(xq)xq.remove()}resize();if(G.zoom)zoomAt(G.zoom,W/2,H/2);ui();requestAnimationFrame(loop);addEventListener('resize',function(){if(JW_ON)resize()});setInterval(function(){if(!JW_ON)return;G.detik=(G.detik||0)+1;ui();save()},1000);
+Object.keys(G.virus||{}).forEach(function(k){addIcon(null,'virus',+k)});lockVP(true);if(!JW_SITE){var xq=document.querySelector('.xq');if(xq)xq.remove()}resize();if(G.zoom)zoomAt(G.zoom,W/2,H/2);else{var _z=0;try{_z=parseFloat(localStorage.getItem('jw_zoom')||'0')||0}catch(e){}if(_z)zoomAt(_z,W/2,H/2)}ui();requestAnimationFrame(loop);addEventListener('resize',function(){if(JW_ON)resize()});setInterval(function(){if(!JW_ON)return;G.detik=(G.detik||0)+1;ui();save()},1000);
   if(!G.mulai)welcome();else{offline();if(G.min>=24*60)nextDay()}}
 
 /* ===== UPDATE 2.0 · Juragan Naik Kelas: cerita, kota & cabang, tim e-sport & liga, Juragan Pass, Kartu Juragan, dekor & tema ===== */
