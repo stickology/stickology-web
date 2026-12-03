@@ -2869,7 +2869,7 @@ var last=0;function loop(ts){requestAnimationFrame(loop);if(!JW_ON){last=ts;retu
 var NET={online:false,spend:null,ci:null,topupHtml:null,save:null};
 function addBer(n){n=Math.round(n);if(n<=0)return;G.ber+=n;if(NET.earn)NET.earn(n)}
 function spendBer(n,why){if(G.ber<n){toast('Berlian kurang 💎');sfx('no');return false}G.ber-=n;if(NET.spend)NET.spend(n,why);return true}
-function topupHtml(){if(NET.topupHtml)return NET.topupHtml();return'<div class="topup"><b>💎 '+G.ber+' berlian</b><p>Top up berlian lewat Saweria (Rp100 = 1 💎, bonus 2× top up pertama) cuma bisa di situs Stickology. Di sini berlian didapat dari check-in harian, misi, dan naik level.</p></div>'}
+function topupHtml(){if(NET.topupHtml)return NET.topupHtml();return'<div class="topup"><b>💎 '+G.ber+' berlian</b><p>Top up berlian lewat Saweria (Rp100 = 1 💎, bonus 2× top up pertama) cuma bisa di situs Stickology. Top up pertama ≥Rp10rb dapat bonus tier: Rp10rb→+10💎, Rp25rb→+35💎, Rp50rb→+100💎, Rp100rb→+250💎, plus badge 🎁, 3 tiket gacha & tema eksklusif. Di sini berlian didapat dari check-in harian, misi, dan naik level.</p></div>'}
 /* ---- check-in harian (hari asli WIB) ---- */
 var CI=[{uang:100000},{ber:1},{uang:187500},{uang:225000},{uang:300000},{uang:375000},{ber:2}];
 function wibDay(){return Math.floor((Date.now()+7*3600e3)/864e5)}
