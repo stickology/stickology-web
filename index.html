@@ -2871,7 +2871,7 @@ function addBer(n){n=Math.round(n);if(n<=0)return;G.ber+=n;if(NET.earn)NET.earn(
 function spendBer(n,why){if(G.ber<n){toast('Berlian kurang 💎');sfx('no');return false}G.ber-=n;if(NET.spend)NET.spend(n,why);return true}
 function topupHtml(){if(NET.topupHtml)return NET.topupHtml();return'<div class="topup"><b>💎 '+G.ber+' berlian</b><p>Top up berlian lewat Saweria (Rp100 = 1 💎, bonus 2× top up pertama) cuma bisa di situs Stickology. Di sini berlian didapat dari check-in harian, misi, dan naik level.</p></div>'}
 /* ---- check-in harian (hari asli WIB) ---- */
-var CI=[{uang:75000},{ber:1},{uang:187500},{uang:225000},{uang:300000},{uang:375000},{ber:2}];
+var CI=[{uang:100000},{ber:1},{uang:187500},{uang:225000},{uang:300000},{uang:375000},{ber:2}];
 function wibDay(){return Math.floor((Date.now()+7*3600e3)/864e5)}
 function ciReady(){return !G.ci||G.ci.d!==wibDay()}
 function ciStreak(){if(!G.ci)return 0;return G.ci.d>=wibDay()-1?G.ci.s:0}
