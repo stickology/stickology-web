@@ -3232,7 +3232,7 @@ function ligaTick(){var v=V(),L=v.liga,LS=v.ligaS;if(vis())return;var news=[];if
                    }
 function ligaHtml(){var v=V(),L=v.liga,wk=wkNow(),h='';
   if(v.lastLiga&&(!L||L.wk!==wk)&&v.lastLiga.wk===wk-1)h+='<div class="mis win"><b>🏁 Hasil liga minggu lalu: peringkat '+v.lastLiga.rank+'</b><small>Hadiah: '+v.lastLiga.rw+'</small></div>';
-                    h+='<div class="tabs">'+[['biasa','🏆 Liga Biasa'],['sultan','👑 Liga Sultan']].map(function(x){return'<button class="tab'+(LSTAB===x[0]?' on':'')+'" data-v2="lstab" data-k="'+x[0]+'">+x[1]+'</button>'}).join('')+'</div>';
+                    h+='<div class="tabs">'+[['biasa','🏆 Liga Biasa'],['sultan','👑 Liga Sultan']].map(function(x){return'<button class="tab'+(LSTAB===x[0]?' on':'')+'" data-v2="lstab" data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
                        if(LSTAB==='sultan')return h+ligaSHtml();
                                                                                                                  if(!timOk())return h+'<div class="mis"><b>🔒 Liga Mingguan</b><small>Bangun Ruang VIP & bikin tim dulu.</small></div>';
   if(!L||L.wk!==wk){h+='<div class="mis"><b>⚔️ Liga Mingguan</b><small>8 tim, tiap hari 1 pertandingan Bo3 jam 19.00 WIB (Senin–Minggu). Hadiah: juara 1 Rp3,75jt + 2 💎 + piala emas · juara 2 Rp2,25jt + 2 💎 · juara 3 Rp1,5jt + 1 💎. Tiap menang +Rp150rb.</small>'+
