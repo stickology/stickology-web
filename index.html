@@ -160,7 +160,7 @@ html.jw-on,html.jw-on body{overflow:hidden!important;touch-action:pan-x pan-y}
 #jw .sw button[aria-pressed=true]{box-shadow:0 0 0 3px #F28C28}
 #jw .zm{position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 280px);z-index:6;display:grid;gap:6px;background:#FFF8EA;border:2px solid #fff;border-radius:24px;padding:6px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 #jw.fl .side2{top:calc(env(safe-area-inset-top,0px) + 240px)}#jw.fl .zm{top:calc(env(safe-area-inset-top,0px) + 316px)}
-#jw .zm .rot{display:none}#jw.d3 .zm .rot{display:block}
+#jw .zm .rot{display:none}#jw.d3 .zm .rot{display:block}#jw.sheet-open .zm{display:none!important}
 #jw .zm button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:#FFF8EA;font:800 20px system-ui;color:#4A3B2A;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 #jw .rate{font-size:22px;font-weight:800;text-align:center;background:#4A3B2A;color:#FFD45C;border-radius:12px;padding:6px}
 #jw .promo{background:#FFE2D6;border-radius:12px;padding:8px 10px;font-weight:700;font-size:14px;color:#C0392B}
@@ -2756,8 +2756,8 @@ var NOTIF=[{d:'5 Des 2026',t:'💡 Ruang Usulan Ide Map sudah dibuka!',x:'Punya 
 var MISI=[{t:'Layani 12 pelanggan',k:'tamu',n:12,rw:{uang:112500}},{t:'Jual 6 makanan/minuman',k:'kantin',n:6,rw:{uang:75000}},{t:'Benerin 2 masalah PC',k:'fix',n:2,rw:{uang:75000}}];
 function misReady(){return MISI.some(function(m,i){return !G.mis.got[i]&&G.mis[m.k]>=m.n})}
 var sheet=null,sarg=null,stab=null;
-function openSheet(k,a){if(k==='dev'&&(!isPresNow()||!devOn()))return;sheet=k;sarg=a;if(k==='notif'){G.notifSeen=NOTIF.length;try{localStorage.setItem('jw-notif-seen',NOTIF.length)}catch(e){}save();ui()}if(k==='man'&&!stab)stab='bangun';$('jw-sheet').hidden=false;renderSheet(true);sfx('pop')}
-function closeSheet(){sheet=null;$('jw-sheet').hidden=true}
+function openSheet(k,a){if(k==='dev'&&(!isPresNow()||!devOn()))return;sheet=k;sarg=a;if(k==='notif'){G.notifSeen=NOTIF.length;try{localStorage.setItem('jw-notif-seen',NOTIF.length)}catch(e){}save();ui()}if(k==='man'&&!stab)stab='bangun';$('jw-sheet').hidden=false;$('jw').classList.add('sheet-open');renderSheet(true);sfx('pop')}
+function closeSheet(){sheet=null;$('jw-sheet').hidden=true;$('jw').classList.remove('sheet-open')}
 $('jw-sheet').addEventListener('click',function(e){if(e.target.id==='sheet')closeSheet()});
 function B(label,act,arg,cls,dis){return'<button class="btn '+(cls||'')+'"'+(dis?' disabled':'')+' data-act="'+act+'" data-arg="'+(arg==null?'':arg)+'">'+label+'</button>'}
 function renderSheet(force){if(!sheet)return;var h='',t='';
