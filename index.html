@@ -3835,7 +3835,7 @@ document.addEventListener('click',function(e){if(!e.__jw)return;var b=e.target.c
   if(a==='chdel'&&CH.own){CH.db.doc('chatwn/'+k).delete().then(function(){toast('🗑️ Pesan dihapus')},function(){toast('Gagal hapus')});return}
   if(a==='chvisit'){if(k===CH.uid)return;closeSheet();if(JWNET.visit)JWNET.visit(k)}});
                       /* ===== RUANG USULAN IDE (G1: daftar read-only) ===== */
-                      var US={on:0,db:null,list:[],err:'',f:'semua',dr:{j:'',t:'',s:'lain'}};
+                      var US={on:0,db:null,list:[],err:'',f:'semua',dr:{j:'',t:'',s:'distrik'}};
                       function usKatI(k){return{distrik:'🏘️',usaha:'🏪',dekorasi:'🎨',bangunan:'🏗️',lain:'💡'}[k]||'💡'}
                       function usKat(k){return{distrik:'Distrik',usaha:'Usaha',dekorasi:'Dekorasi',bangunan:'Bangunan',lain:'Lain'}[k]||'Lain'}
                       function usSt(s){return{baru:'🆕 Baru',dipilih:'⭐ Dipilih',didanai:'💎 Didanai',dibangun:'✅ Dibangun',ditolak:'⛔️ Ditolak',hapus:'🗑️ Dihapus',lapor:'&#128681; Ditinjau'}[s]||s}
