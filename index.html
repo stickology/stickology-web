@@ -2615,19 +2615,19 @@ function tapIcon(ic,staff){var cost=staff?0:({lapar:1,haus:1,virus:2,rusak:2,wc:
   else if(ic.k==='rusak'){if(G.uang<25000){toast('Uang tidak cukup');return}G.uang-=25000;G.hari.keluar+=25000;delete G.rusak[ic.s];G.mis.fix++}
   else if(ic.k==='mouse'){if(G.uang<20000){toast('Uang tidak cukup');return}G.uang-=20000;G.hari.keluar+=20000;delete G.mouse[ic.s];G.mis.fix++}
   else if(ic.k==='wc'){G.wc=0}
-  G.energi-=cost;if(staff&&ic.p&&ic.p.hap!=null){}sfx('pop');ICONS=ICONS.filter(function(x){return x!==ic});ui()}
+  G.energi-=cost;if(staff==='barista'&&ic.p&&ic.p.hap!=null){ic.p.hap=Math.min(100,ic.p.hap+5)}sfx('pop');ICONS=ICONS.filter(function(x){return x!==ic});ui()}
 /* ---- waktu ---- */
 var acc=0,MINS=.25;
 function tick(dt){mskTick(dt);jobsTick(dt);
   if(G.min>=24*60)return;
   acc+=dt;while(acc>=MINS&&G.min<24*60){acc-=MINS;G.min++;minute()}
   PEOPLE.forEach(function(p){move(p,dt)});PEOPLE=PEOPLE.filter(function(p){return !p.gone});
-Object.keys(STAFFMV).forEach(function(k){var m=STAFFMV[k],dx=m.tx-m.x,dz=m.tz-m.z,l=Math.hypot(dx,dz),mv=2.6*dt;if(l<=Math.max(mv,.4)){m.x=m.tx;m.z=m.tz;if(!m.back){if(ICONS.indexOf(m.ic)>=0)tapIcon(m.ic,1);var home=STAFFPOS[k];m.tx=home[0];m.tz=home[1];m.back=true}else delete STAFFMV[k]}else{var f=mv/l;m.x+=dx*f;m.z+=dz*f}});
+Object.keys(STAFFMV).forEach(function(k){var m=STAFFMV[k],dx=m.tx-m.x,dz=m.tz-m.z,l=Math.hypot(dx,dz),mv=2.6*dt;if(l<=Math.max(mv,.4)){m.x=m.tx;m.z=m.tz;if(!m.back){if(ICONS.indexOf(m.ic)>=0)tapIcon(m.ic,k);var home=STAFFPOS[k];m.tx=home[0];m.tz=home[1];m.back=true}else delete STAFFMV[k]}else{var f=mv/l;m.x+=dx*f;m.z+=dz*f}});
   ICONS.forEach(function(i){if(i.life<999){i.life-=dt;if(i.life<=0&&i.p){i.p.hap-=18;if(i.k==='virus')i.life=8;else i.dead=1}}});ICONS=ICONS.filter(function(i){return !i.dead});
   BUBS.forEach(function(b){b.life-=dt});BUBS=BUBS.filter(function(b){return b.life>0});
   FX.forEach(function(f){f.life-=dt});FX=FX.filter(function(f){return f.life>0});
   if(Math.random()<dt/20&&G.energi<G.emax)G.energi++;
-  ICONS.forEach(function(ic){ic.age=(ic.age||0)+dt;var S2=G.staff;if((ic.k==='lapar'||ic.k==='haus')&&S2.pelayan&&ic.age>3&&(stokFor(ic)>0)&&staffIdle('pelayan'))staffSend('pelayan',ic);else if((ic.k==='virus'||ic.k==='rusak'||ic.k==='mouse')&&S2.teknisi&&ic.age>5&&(ic.k==='virus'||G.uang>=50000)&&staffIdle('teknisi'))staffSend('teknisi',ic);else if(ic.k==='wc'&&S2.ob&&ic.age>4&&staffIdle('ob'))staffSend('ob',ic)})}
+  ICONS.forEach(function(ic){ic.age=(ic.age||0)+dt;var S2=G.staff;if((ic.k==='lapar'||ic.k==='haus')&&S2.barista&&ic.age>1.5&&(stokFor(ic)>0)&&staffIdle('barista'))staffSend('barista',ic);else if((ic.k==='lapar'||ic.k==='haus')&&S2.pelayan&&ic.age>3&&(stokFor(ic)>0)&&staffIdle('pelayan'))staffSend('pelayan',ic);else if((ic.k==='virus'||ic.k==='rusak'||ic.k==='mouse')&&S2.teknisi2&&ic.age>2.5&&(ic.k==='virus'||G.uang>=50000)&&staffIdle('teknisi2'))staffSend('teknisi2',ic);else if((ic.k==='virus'||ic.k==='rusak'||ic.k==='mouse')&&S2.teknisi&&ic.age>5&&(ic.k==='virus'||G.uang>=50000)&&staffIdle('teknisi'))staffSend('teknisi',ic);else if(ic.k==='wc'&&S2.ob&&ic.age>4&&staffIdle('ob'))staffSend('ob',ic)})}
 function minute(){var B=G.bld,h=Math.floor(G.min/60),base=h<10?.035:h<15?.06:h<22?.09:.05,tf=Math.max(.3,Math.min(1.6,1.6-(G.tarif-2200)/5000*1.1)),open=Object.keys(G.pcs).filter(function(k){return slotOpen(SLOTS[k])}).length,cap=open+3;
   var mult=(G.rating/3)*tf*(G.rame>0?2:1)*(B.fas.musala?1.1:1)*(B.fas.parkir?1.2:1)*(1+beauty()*.03)*(B.lebar?1.15:1)*evMult();
   if(G.min<23*60+30&&PEOPLE.filter(function(p){return p.st!=='pulang'}).length<cap&&Math.random()<base*mult)spawn();
