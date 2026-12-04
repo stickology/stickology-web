@@ -2632,7 +2632,7 @@ Object.keys(STAFFMV).forEach(function(k){var m=STAFFMV[k],dx=m.tx-m.x,dz=m.tz-m.
   FX.forEach(function(f){f.life-=dt});FX=FX.filter(function(f){return f.life>0});
   if(Math.random()<dt/20&&G.energi<G.emax)G.energi++;
   ICONS.forEach(function(ic){ic.age=(ic.age||0)+dt;var S2=G.staff;if((ic.k==='lapar'||ic.k==='haus')&&S2.barista&&ic.age>1.5&&(stokFor(ic)>0)&&staffIdle('barista'))staffSend('barista',ic);else if((ic.k==='lapar'||ic.k==='haus')&&S2.pelayan&&ic.age>3&&(stokFor(ic)>0)&&staffIdle('pelayan'))staffSend('pelayan',ic);else if((ic.k==='virus'||ic.k==='rusak'||ic.k==='mouse')&&S2.teknisi2&&ic.age>2.5&&(ic.k==='virus'||G.uang>=50000)&&staffIdle('teknisi2'))staffSend('teknisi2',ic);else if((ic.k==='virus'||ic.k==='rusak'||ic.k==='mouse')&&S2.teknisi&&ic.age>5&&(ic.k==='virus'||G.uang>=50000)&&staffIdle('teknisi'))staffSend('teknisi',ic);else if(ic.k==='wc'&&S2.ob&&ic.age>4&&staffIdle('ob'))staffSend('ob',ic)})}
-function minute(){var B=G.bld,h=Math.floor(G.min/60),base=h<10?.035:h<15?.06:h<22?.09:.05,tf=Math.max(.3,Math.min(1.6,1.6-(G.tarif-2200)/5000*1.1)),open=Object.keys(G.pcs).filter(function(k){return slotOpen(SLOTS[k])}).length,cap=open+3;
+function sultanDaily(){if(NET.visiting&&NET.visiting())return;if(Math.floor(G.min/60)!==10)return;G.sultans=G.sultans||{};SULTANS.forEach(function(S){var o=G.sultans[S.id];if(!o)return;if(o.lastDay>=G.day)return;if(freeSlot('sultan')<0)return;var n=PEOPLE.length;spawn();if(PEOPLE.length<=n)return;var p=PEOPLE[PEOPLE.length-1];delete p.reg;p.t='sultan';p.v=S.v;p.vip=1;p.vipId=S.id;p.game=pick(TIPE.sultan.game.filter(function(g){return G.games[g]}))||'dota';p.dur=TIPE.sultan.jam[1];o.lastDay=G.day})}function minute(){var B=G.bld,h=Math.floor(G.min/60),base=h<10?.035:h<15?.06:h<22?.09:.05,tf=Math.max(.3,Math.min(1.6,1.6-(G.tarif-2200)/5000*1.1)),open=Object.keys(G.pcs).filter(function(k){return slotOpen(SLOTS[k])}).length,cap=open+3;
   var mult=(G.rating/3)*tf*(G.rame>0?2:1)*(B.fas.musala?1.1:1)*(B.fas.parkir?1.2:1)*(1+beauty()*.03)*(B.lebar?1.15:1)*evMult();
   inflTick();if(G.min<23*60+30&&PEOPLE.filter(function(p){return p.st!=='pulang'}).length<cap&&Math.random()<base*mult)spawn();
   if(G.rame>0)G.rame--;
@@ -2653,7 +2653,7 @@ function minute(){var B=G.bld,h=Math.floor(G.min/60),base=h<10?.035:h<15?.06:h<2
     if(SLOTS[s].area.indexOf('lt')!==0&&Math.random()<.1/60&&!TOILBUSY){if(G.wc>=(B.fas.toilet?10:5)){p.hap-=10}else{TOILBUSY=p.id;p.st='keWC';p.path=routeToilet(s)}}
     if(p.played>=p.dur)finish(p)});
   if(G.wc>=(B.fas.toilet?10:5)&&!ICONS.some(function(i){return i.k==='wc'}))addIcon(null,'wc',-1);
-  if(G.min>=24*60)endDay()}
+  if(G.min>=24*60)endDay();sultanDaily()}
 function move(p,dt){if(p.st==='daftar'){p.t0-=dt;if(p.t0<=0)arrive(p);return}if(p.st==='antri'){p.wait-=dt;var s=freeSlot(p.t);if(s>=0){sit(p,s);return}if(p.wait<=0){say(p,pick(TALK.penuh));leave(p,-4,true)}return}
   if(p.st==='main'||p.st==='wc')return wcTick(p,dt);
   if(p.st==='kabur'&&!p.checked&&p.z>4.4&&p.x<DOOR[0]+1){p.checked=1;if(G.staff.satpam&&!p.preman&&Math.random()<(G.bld.fas.cctv?.95:.8)){catchThief(p,'satpam');return}}
