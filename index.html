@@ -303,7 +303,7 @@ html.jw-on,html.jw-on body{overflow:hidden!important;touch-action:pan-x pan-y}
   var userP=ready?new Promise(function(res){
     var first=true;
     auth.onAuthStateChanged(function(u){
-      if(!first)return;
+      if(!first){var nu=u?u.uid:null;if(nu!==wsUid){try{if(ws)ws.close()}catch(e){}}return}
       if(u){first=false;res(u);return}
       auth.signInAnonymously().catch(function(e){console.error(e);first=false;res(null)});
     });
@@ -312,10 +312,11 @@ html.jw-on,html.jw-on body{overflow:hidden!important;touch-action:pan-x pan-y}
   function uidNow(){var u=auth&&auth.currentUser;return u?u.uid:null}
 
   /* ---------- koneksi WebSocket ---------- */
-  var ws=null,open=false,rq=0,pend={},subs={},sq=0,queue=[],retry=0,pingT=null,WSC=window.__KampungWS||window.WebSocket;
+  var ws=null,open=false,rq=0,pend={},subs={},sq=0,queue=[],retry=0,pingT=null,wsUid=null,WSC=window.__KampungWS||window.WebSocket;
   function mapErr(e){e=e||{};var c=e.code||'unavailable';return{code:c==='denied'?'denied':c,message:String(e.message||'')}}
   function connect(){
     var u=auth&&auth.currentUser;
+     wsUid=u?u.uid:null;
     (u?u.getIdToken():Promise.resolve('')).then(function(tok){
       var url=API.replace(/^http/,'ws')+'/ws?t='+encodeURIComponent(tok||'');
       try{ws=new WSC(url)}catch(e){return later()}
